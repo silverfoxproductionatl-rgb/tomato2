@@ -208,6 +208,8 @@ h2{font-family:var(--serif);font-size:clamp(34px,5vw,58px);line-height:1.02;lett
 .feature .body p{-webkit-line-clamp:5;font-size:16px}
 .pull{border-left:3px solid var(--red);padding:2px 0 2px 16px;font-size:clamp(17px,1.8vw,20px);font-weight:600;letter-spacing:-.01em;margin:6px 0 0;color:var(--ink)}
 .stack{display:grid;gap:var(--gap)}
+.feature.sy{min-height:300px}
+.feature.sy .body p{-webkit-line-clamp:3}
 @media (max-width:760px){
   .feature{grid-template-columns:1fr;min-height:0}
   .feature .ph{aspect-ratio:4/3;min-height:0}
@@ -333,7 +335,7 @@ footer h4{color:#fff;margin:0 0 12px;font-size:12px;letter-spacing:.12em;text-tr
       </div>
       <div class="hero-photo reveal" role="button" tabindex="0" aria-label="Open: Made fresh, every morning" data-open="story-chef">
         <img src="https://sushiyokoatl.com/images/chef_tuna.jpeg" alt="Chef Tomo smiling while breaking down a whole tuna at SushiYOKO" width="1750" height="2187" fetchpriority="high">
-        <div class="badge"><span><b>Chef Tomo</b>35+ years of Japanese cooking</span><span class="plus" aria-hidden="true">+</span></div>
+        <div class="badge"><span><b>Chef Tomo · Since 1996</b>35+ years of Japanese cooking</span><span class="plus" aria-hidden="true">+</span></div>
       </div>
     </div>
   </section>
@@ -477,18 +479,11 @@ footer h4{color:#fff;margin:0 0 12px;font-size:12px;letter-spacing:.12em;text-tr
   <section class="block" id="sushiyoko" aria-labelledby="sy-h">
     <div class="wrap">
       <div class="head reveal"><div><h2 id="sy-h">From the SushiYOKO kitchen</h2></div></div>
-      <div class="grid two">
-        <article class="card reveal" data-group="sy" tabindex="0" role="button" aria-haspopup="dialog" data-link="https://sushiyokoatl.com/menu" data-link-label="See the full menu">
-          <div class="art t-ink"><span class="glyph">寿司YOKO</span></div>
+      <article class="card feature sy reveal" data-group="sy" tabindex="0" role="button" aria-haspopup="dialog" data-link="https://sushiyokoatl.com/menu" data-link-label="See the full menu">
+          <div class="ph art t-ink"><span class="glyph">寿司YOKO</span></div>
           <div class="body"><span class="kicker">Sit Down</span><h3>SushiYOKO Restaurant</h3><p>Lunch sets, katsu, bowls, noodles, and sushi. See the full menu.</p><span class="more">Read more</span></div>
           <div class="detail"><p>Lunch sets, katsu, bowls, noodles, and sushi. See the full menu.</p></div>
         </article>
-        <article class="card reveal" data-group="sy" tabindex="0" role="button" aria-haspopup="dialog" data-link="https://sushiyokoatl.com/story" data-link-label="Read our story">
-          <div class="art t-red"><span class="glyph">Since 1996</span></div>
-          <div class="body"><span class="kicker">Since 1996</span><h3>Our Story</h3><p>The chef, the move, and how it all fits together.</p><span class="more">Read more</span></div>
-          <div class="detail"><p>The chef, the move, and how it all fits together.</p></div>
-        </article>
-      </div>
     </div>
   </section>
 </main>
