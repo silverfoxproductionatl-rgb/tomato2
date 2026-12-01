@@ -263,6 +263,7 @@ footer h4{color:#fff;margin:0 0 12px;font-size:12px;letter-spacing:.12em;text-tr
 .sheet .content{padding:24px 26px 28px}
 .sheet h3{font-family:var(--serif);font-weight:600;font-size:clamp(30px,4.4vw,38px);letter-spacing:-.01em;line-height:1.1;margin:8px 0 12px}
 .sheet .content p{margin:0 0 14px;font-size:16px;color:#3e3a36}
+.sheet .btns[hidden]{display:none}
 .sheet .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
 .sheet .count{display:flex;align-items:center;justify-content:space-between;margin-top:22px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
 .dots{display:flex;gap:6px}
@@ -572,9 +573,7 @@ footer h4{color:#fff;margin:0 0 12px;font-size:12px;letter-spacing:.12em;text-tr
     const btn=(href,label,cls,ext)=>`<a class="btn ${cls}" href="${href}"${ext?' target="_blank" rel="noopener"':''}>${label}</a>`;
     let b='';
     if(card.dataset.link) b+=btn(card.dataset.link,card.dataset.linkLabel+' →','btn-red',false);
-    else if(card.dataset.cta==='instagram') b+=btn(IG,'Follow @sushiyoko_tomato2','btn-red',true)+btn(ORDER,'Order Online','btn-ghost',true);
-    else b+=btn(ORDER,'Order Online','btn-red',true)+btn(IG,"See today's items →",'btn-ghost',true);
-    vBtns.innerHTML=b;
+    vBtns.innerHTML=b; vBtns.hidden=!b;
     vCount.textContent=(idx+1)+' / '+list.length;
     vDots.innerHTML=list.map((_,i)=>`<i class="${i===idx?'on':''}"></i>`).join('');
     prevB.disabled=idx===0; nextB.disabled=idx===list.length-1;
