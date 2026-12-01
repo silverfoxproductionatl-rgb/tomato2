@@ -187,7 +187,9 @@ h2{font-size:clamp(30px,4.6vw,52px);line-height:1.04;letter-spacing:-.035em;marg
 /* typographic "art" panels (the shop has no product photos online yet) */
 .art{position:relative;overflow:hidden;display:grid;place-items:center;background:var(--c,var(--red));color:var(--t,#fff)}
 .art .glyph{font-family:var(--jp);font-weight:900;font-size:clamp(30px,5.2vw,58px);letter-spacing:.02em;line-height:1;position:relative;z-index:1;text-align:center;padding:0 10px}
-.art .glyph.sm{font-size:clamp(24px,3.8vw,42px)}
+.art .glyph.sm{font-size:clamp(22px,3.6vw,40px)}
+.art .glyph[lang=ja]{white-space:nowrap}
+@media (max-width:560px){.art .glyph{font-size:clamp(26px,8vw,34px)}.art .glyph.sm{font-size:clamp(17px,5.4vw,24px)}.card h3 .jp{display:none}}
 .art::before{content:"";position:absolute;width:62%;aspect-ratio:1;border-radius:50%;background:var(--o,rgba(255,255,255,.14));right:-16%;top:-22%}
 .art::after{content:"";position:absolute;width:16%;aspect-ratio:1;border-radius:50%;background:var(--dot,var(--ink));left:10%;bottom:12%;opacity:.9}
 .t-red{--c:var(--red);--t:#fff;--dot:#fff}
@@ -248,7 +250,9 @@ footer h4{color:#fff;margin:0 0 12px;font-size:12px;letter-spacing:.12em;text-tr
 .sheet{position:relative;z-index:1;width:min(560px,100%);max-height:100%;overflow-y:auto;overscroll-behavior:contain;background:var(--paper);border-radius:26px;box-shadow:0 40px 90px -30px rgba(0,0,0,.55);will-change:transform;-webkit-overflow-scrolling:touch}
 .sheet .media{position:relative}
 .sheet .media .art{aspect-ratio:16/10}
-.sheet .media .art .glyph{font-size:clamp(46px,10vw,78px)}
+.sheet .media .art .glyph{font-size:clamp(40px,10vw,74px)}
+.sheet .media .art .glyph.sm{font-size:clamp(30px,7.5vw,56px)}
+.sheet h3 .jp{display:inline!important}
 .sheet .media img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 28%;background:#e9e3d9}
 .x{position:absolute;top:14px;right:14px;z-index:3;width:44px;height:44px;border-radius:50%;border:0;cursor:pointer;display:grid;place-items:center;background:rgba(28,26,25,.5);color:#fff;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:background .2s,transform .2s var(--ease)}
 .x:hover{background:rgba(28,26,25,.72);transform:scale(1.06)}
