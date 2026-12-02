@@ -214,6 +214,8 @@ h2{font-family:var(--serif);font-size:clamp(34px,5vw,58px);line-height:1.02;lett
 .pull{border-left:3px solid var(--red);padding:2px 0 2px 16px;font-size:clamp(17px,1.8vw,20px);font-weight:600;letter-spacing:-.01em;margin:6px 0 0;color:var(--ink)}
 .stack{display:grid;gap:var(--gap)}
 .feature.sy{min-height:260px}
+.ph-title{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--jp);font-weight:600;font-size:clamp(44px,7vw,92px);letter-spacing:.18em;color:#f6efe4;text-shadow:0 2px 24px rgba(0,0,0,.45);background:linear-gradient(180deg,rgba(20,18,16,.15),rgba(20,18,16,.45));z-index:1;pointer-events:none;padding-left:.18em}
+
 .feature .ph.art{background:var(--c)}
 .feature.sy .body p{-webkit-line-clamp:3}
 @media (max-width:760px){
@@ -480,7 +482,7 @@ footer h4{color:#fff;margin:0 0 12px;font-size:12px;letter-spacing:.12em;text-tr
     <div class="wrap">
       <div class="head reveal"><div><h2 id="sy-h">From the SushiYOKO kitchen</h2></div></div>
       <article class="card feature sy reveal" data-group="sy" tabindex="0" role="button" aria-haspopup="dialog" data-link="https://sushiyokoatl.com/menu" data-link-label="See the full menu">
-          <div class="ph art t-ink"><span class="glyph">寿司YOKO</span></div>
+          <div class="ph"><picture><source type="image/webp" srcset="images/sushiyoko-720.webp 720w, images/sushiyoko-1400.webp 1400w" sizes="(max-width:760px) 100vw, 640px"><img src="images/sushiyoko-1400.jpg" alt="SushiYOKO dining room with the sushi counter and the Tomato2 grocery behind it" width="1400" height="1050" loading="lazy" decoding="async" style="object-position:50% 60%"></picture><span class="ph-title" lang="ja" aria-hidden="true">寿司横</span></div>
           <div class="body"><span class="kicker">Sit Down</span><h3>SushiYOKO Restaurant</h3><p>Lunch sets, katsu, bowls, noodles, and sushi. See the full menu.</p><span class="more">Read more</span></div>
           <div class="detail"><p>Lunch sets, katsu, bowls, noodles, and sushi. See the full menu.</p></div>
         </article>
