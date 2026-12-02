@@ -170,6 +170,11 @@ h2{font-family:var(--serif);font-size:clamp(34px,5vw,58px);line-height:1.02;lett
 .card:hover{transform:translateY(-5px) scale(1.01);box-shadow:0 1px 0 var(--line),0 26px 44px -26px rgba(28,26,25,.5)}
 .card:active{transform:scale(.985)}
 .card .art{aspect-ratio:4/3}
+.grid.items .card .art{aspect-ratio:3/2}
+.card .photo{aspect-ratio:3/2;overflow:hidden;background:#e4ddd2}
+.card .photo img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
+.card:hover .photo img{transform:scale(1.045)}
+
 .card .body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
 .kicker{font-size:10.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--red)}
 .card h3{margin:0;font-size:19px;line-height:1.2;letter-spacing:-.02em}
@@ -372,42 +377,42 @@ footer h4{color:#fff;margin:0 0 12px;font-size:12px;letter-spacing:.12em;text-tr
       </div>
       <div class="grid items">
         <article class="card reveal" data-group="items" tabindex="0" role="button" aria-haspopup="dialog">
-          <div class="art t-red"><span class="glyph" lang="ja">おにぎり</span></div>
+          <div class="photo"><picture><source type="image/webp" srcset="images/onigiri-720.webp 720w, images/onigiri-1400.webp 1400w" sizes="(max-width:760px) 50vw, (max-width:1000px) 33vw, 290px"><img src="images/onigiri-1400.jpg" alt="Onigiri wrapped in nori, labeled A5 Wagyu shigureni, at Tomato2" width="1400" height="933" loading="lazy" decoding="async"></picture></div>
           <div class="body"><span class="kicker">Atlanta's Onigiri</span><h3>Onigiri <span class="jp" lang="ja">おにぎり</span></h3><p>Hand-pressed Japanese rice balls with classic fillings, made fresh each morning.</p><span class="more">Read more</span></div>
           <div class="detail"><p>Hand-pressed Japanese rice balls with classic fillings, made fresh each morning. If you have been searching for real onigiri in Atlanta, this is it.</p></div>
         </article>
         <article class="card reveal" data-group="items" tabindex="0" role="button" aria-haspopup="dialog">
-          <div class="art t-ink"><span class="glyph" lang="ja">お弁当</span></div>
+          <div class="photo"><picture><source type="image/webp" srcset="images/bento-720.webp 720w, images/bento-1400.webp 1400w" sizes="(max-width:760px) 50vw, (max-width:1000px) 33vw, 290px"><img src="images/bento-1400.jpg" alt="Fried shrimp bento box with rice, tamagoyaki and sides" width="1400" height="933" loading="lazy" decoding="async"></picture></div>
           <div class="body"><span class="kicker">Grab &amp; Go</span><h3>Bento Boxes <span class="jp" lang="ja">お弁当</span></h3><p>House-made bento boxes with the same cooking, and the same homemade sauces, as the restaurant.</p><span class="more">Read more</span></div>
           <div class="detail"><p>House-made bento boxes with the same cooking, and the same homemade sauces, as the restaurant. A full Japanese lunch, ready to take with you.</p></div>
         </article>
         <article class="card reveal" data-group="items" tabindex="0" role="button" aria-haspopup="dialog">
-          <div class="art t-butter"><span class="glyph sm" lang="ja">玉子サンド</span></div>
+          <div class="photo"><picture><source type="image/webp" srcset="images/egg-sando-720.webp 720w, images/egg-sando-1400.webp 1400w" sizes="(max-width:760px) 50vw, (max-width:1000px) 33vw, 290px"><img src="images/egg-sando-1400.jpg" alt="Japanese egg sandos (tamago sando) on soft milk bread" width="1400" height="933" loading="lazy" decoding="async"></picture></div>
           <div class="body"><span class="kicker">Japanese Sandwich</span><h3>Egg Sando <span class="jp" lang="ja">玉子サンド</span></h3><p>The tamago sando done right: rich Japanese egg salad on soft, fluffy milk bread.</p><span class="more">Read more</span></div>
           <div class="detail"><p>The tamago sando done right: rich Japanese egg salad on soft, fluffy milk bread. One of the best egg sandos you will find around Atlanta.</p></div>
         </article>
         <article class="card reveal" data-group="items" tabindex="0" role="button" aria-haspopup="dialog">
-          <div class="art t-rice"><span class="glyph sm" lang="ja">フルーツサンド</span></div>
+          <div class="photo"><picture><source type="image/webp" srcset="images/fruit-sando-720.webp 720w, images/fruit-sando-1400.webp 1400w" sizes="(max-width:760px) 50vw, (max-width:1000px) 33vw, 290px"><img src="images/fruit-sando-1400.jpg" alt="Fruit sandos with strawberry, mandarin and kiwi in whipped cream" width="1400" height="933" loading="lazy" decoding="async"></picture></div>
           <div class="body"><span class="kicker">Japanese Sandwich</span><h3>Fruit Sando <span class="jp" lang="ja">フルーツサンド</span></h3><p>Fresh fruit and lightly sweet cream between pillowy shokupan.</p><span class="more">Read more</span></div>
           <div class="detail"><p>Fresh fruit and lightly sweet cream between pillowy shokupan. A proper Japanese fruits sando, made in Alpharetta.</p></div>
         </article>
         <article class="card reveal" data-group="items" tabindex="0" role="button" aria-haspopup="dialog">
-          <div class="art t-leaf"><span class="glyph" lang="ja">お惣菜</span></div>
+          <div class="photo"><picture><source type="image/webp" srcset="images/osozai-720.webp 720w, images/osozai-1400.webp 1400w" sizes="(max-width:760px) 50vw, (max-width:1000px) 33vw, 290px"><img src="images/osozai-1400.jpg" alt="Packaged Japanese small dishes including kinpira gobo and spinach shiraae" width="1400" height="933" loading="lazy" decoding="async"></picture></div>
           <div class="body"><span class="kicker">Made by Hand</span><h3>Small Dishes <span class="jp" lang="ja">お惣菜</span></h3><p>The daily home-style sides Chef Tomo prepares each morning.</p><span class="more">Read more</span></div>
           <div class="detail"><p>The daily home-style sides Chef Tomo prepares each morning. They change with what is good that day.</p></div>
         </article>
         <article class="card reveal" data-group="items" tabindex="0" role="button" aria-haspopup="dialog">
-          <div class="art t-red"><span class="glyph sm" lang="ja">刺身・寿司</span></div>
+          <div class="photo"><picture><source type="image/webp" srcset="images/sushi-720.webp 720w, images/sushi-1400.webp 1400w" sizes="(max-width:760px) 50vw, (max-width:1000px) 33vw, 290px"><img src="images/sushi-1400.jpg" alt="Assorted nigiri sushi with tuna, salmon and white fish" width="1400" height="933" loading="lazy" decoding="async"></picture></div>
           <div class="body"><span class="kicker">Fresh Fish</span><h3>Sashimi &amp; Sushi</h3><p>Fresh sashimi and sushi to take home, cut from the same quality fish we serve at the SushiYOKO counter.</p><span class="more">Read more</span></div>
           <div class="detail"><p>Fresh sashimi and sushi to take home, cut from the same quality fish we serve at the SushiYOKO counter.</p></div>
         </article>
         <article class="card reveal" data-group="items" tabindex="0" role="button" aria-haspopup="dialog">
-          <div class="art t-ink"><span class="glyph" lang="ja">日本酒</span></div>
+          <div class="photo"><picture><source type="image/webp" srcset="images/sake-720.webp 720w, images/sake-1400.webp 1400w" sizes="(max-width:760px) 50vw, (max-width:1000px) 33vw, 290px"><img src="images/sake-1400.jpg" alt="Shelf of Dassai Blue junmai daiginjo sake bottles" width="1400" height="933" loading="lazy" decoding="async"></picture></div>
           <div class="body"><span class="kicker">Drinks</span><h3>Sake &amp; Japanese Wine</h3><p>A curated selection of sake and Japanese wine to pair with dinner.</p><span class="more">Read more</span></div>
           <div class="detail"><p>A curated selection of sake and Japanese wine to pair with dinner, picked by people who drink it.</p></div>
         </article>
         <article class="card reveal" data-group="items" tabindex="0" role="button" aria-haspopup="dialog">
-          <div class="art t-rice"><span class="glyph" lang="ja">食料品</span></div>
+          <div class="photo"><picture><source type="image/webp" srcset="images/pantry-720.webp 720w, images/pantry-1400.webp 1400w" sizes="(max-width:760px) 50vw, (max-width:1000px) 33vw, 290px"><img src="images/pantry-1400.jpg" alt="Aisles of imported Japanese pantry goods and snacks at Tomato2" width="1400" height="933" loading="lazy" decoding="async"></picture></div>
           <div class="body"><span class="kicker">From Japan</span><h3>Pantry &amp; Snacks</h3><p>Imported Japanese groceries, snacks, and seasonal items.</p><span class="more">Read more</span></div>
           <div class="detail"><p>Imported Japanese groceries, snacks, and seasonal items, the staples that make cooking Japanese food at home actually work.</p></div>
         </article>
@@ -561,7 +566,7 @@ footer h4{color:#fff;margin:0 0 12px;font-size:12px;letter-spacing:.12em;text-tr
   function fill(card){
     const art=card.querySelector('.art'), img=card.querySelector('img');
     vMedia.innerHTML='';
-    if(img){const i=document.createElement('img');i.src=img.currentSrc||img.src;i.alt=img.alt;vMedia.appendChild(i)}
+    if(img){const i=document.createElement('img');i.src=(img.currentSrc||img.src).replace('-720.webp','-1400.webp');i.alt=img.alt;const w=+img.getAttribute('width'),ht=+img.getAttribute('height');if(w>ht){i.style.aspectRatio=w+'/'+ht;i.style.objectPosition='50% 50%'}vMedia.appendChild(i)}
     else if(art){vMedia.appendChild(art.cloneNode(true))}
     // close button always sits on the top-right of this card's photo
     const x=document.createElement('button');x.className='x';x.setAttribute('aria-label','Close');x.innerHTML=xSvg;x.addEventListener('click',close);
