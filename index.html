@@ -511,16 +511,9 @@ footer h4{color:#fff;margin:0 0 12px;font-size:12px;letter-spacing:.12em;text-tr
         <ul class="olist" id="oList"></ul>
         <p class="oempty" id="oEmpty">No platters yet. Tap <b>Add</b> on a platter to start.</p>
         <div class="ototal" id="oTotal" hidden><span>Subtotal</span><b id="oSum"></b></div>
-        <form class="oform" id="oForm" hidden onsubmit="return false">
-          <label>Name<input name="name" autocomplete="name" required></label>
-          <label>Phone<input name="phone" type="tel" autocomplete="tel" required></label>
-          <label>Pickup date<input name="date" type="date" required></label>
-          <label>Pickup time<input name="time" type="time"></label>
-          <label class="full">Notes<textarea name="notes" rows="2" placeholder="Anything we should know"></textarea></label>
-        </form>
+        <p class="muted" id="oNote" style="margin:0 0 16px">Call us with this list to place your order.</p>
         <div class="cta-row" id="oBtns" hidden>
           <a class="btn btn-red" href="tel:7709039348" id="oCall">Call to order · (770) 903-9348</a>
-          <button class="btn btn-ghost" type="button" id="oCopy">Copy order details</button>
         </div>
       </div>
     </div>
@@ -804,7 +797,7 @@ footer h4{color:#fff;margin:0 0 12px;font-size:12px;letter-spacing:.12em;text-tr
     const ids=Object.keys(cart).filter(k=>cart[k]>0&&PL[k]);
     $('oList').innerHTML=ids.map(k=>`<li><span class="nm">${PL[k].name}<small>${money(PL[k].price)} each</small></span><span class="qty"><button type="button" data-dec="${k}" aria-label="Remove one ${PL[k].name}">−</button><span>${cart[k]}</span><button type="button" data-inc="${k}" aria-label="Add one ${PL[k].name}">+</button></span><span class="lt">${money(PL[k].price*cart[k])}</span></li>`).join('');
     const n=ids.reduce((a,k)=>a+cart[k],0), sum=ids.reduce((a,k)=>a+cart[k]*PL[k].price,0);
-    $('oEmpty').hidden=n>0;$('oTotal').hidden=n===0;$('oForm').hidden=n===0;$('oBtns').hidden=n===0;
+    $('oEmpty').hidden=n>0;$('oTotal').hidden=n===0;$('oNote').hidden=n===0;$('oBtns').hidden=n===0;
     $('oSum').textContent=money(sum)+' + tax';$('oCount').textContent=n?n+(n>1?' platters':' platter'):'';
     document.querySelectorAll('.pcard').forEach(c=>{const q=cart[c.dataset.add]||0,b=c.querySelector('.add');b.textContent=q?'Added · '+q:'Add';b.classList.toggle('done',q>0)});
     save();
@@ -817,15 +810,6 @@ footer h4{color:#fff;margin:0 0 12px;font-size:12px;letter-spacing:.12em;text-tr
     const m=e.target.closest('[data-modal-add]');if(m){add(m.dataset.modalAdd,1);m.textContent='Added ✓ · '+cart[m.dataset.modalAdd]+' in order';setTimeout(()=>{if(V.classList.contains('on'))fill(list[idx])},900);return}
     if(e.target.closest('#vBtns a[href="#order"]'))close();
   },true);
-  const today=new Date();today.setMinutes(today.getMinutes()-today.getTimezoneOffset());
-  document.querySelector('#oForm [name=date]').min=today.toISOString().slice(0,10);
-  $('oCopy').addEventListener('click',async()=>{
-    const f=new FormData($('oForm'));
-    const ids=Object.keys(cart).filter(k=>cart[k]>0);
-    const t=['Tomato2 Party Sushi order',...ids.map(k=>`${cart[k]} x ${PL[k].name} (${money(PL[k].price)})`),'Subtotal: '+money(ids.reduce((a,k)=>a+cart[k]*PL[k].price,0))+' + tax','Name: '+(f.get('name')||''),'Phone: '+(f.get('phone')||''),'Pickup: '+(f.get('date')||'')+' '+(f.get('time')||''),f.get('notes')?'Notes: '+f.get('notes'):''].filter(Boolean).join('\n');
-    try{await navigator.clipboard.writeText(t);$('oCopy').textContent='Copied ✓'}catch(e){$('oCopy').textContent='Copy failed'}
-    setTimeout(()=>$('oCopy').textContent='Copy order details',1800);
-  });
   render();
 
   function springBack(){const from=sheet.style.transform;sheet.style.transform='';if(from)sheet.animate([{transform:from},{transform:'none'}],{duration:320,easing:'cubic-bezier(.2,.8,.2,1)'})}
