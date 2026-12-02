@@ -161,7 +161,7 @@ h2{font-family:var(--serif);font-size:clamp(34px,5vw,58px);line-height:1.02;lett
 
 /* ---------- cards ---------- */
 .grid{display:grid;gap:var(--gap)}
-.grid.items{grid-template-columns:repeat(4,1fr)}
+.grid.items{grid-template-columns:repeat(3,1fr)}
 .grid.two{grid-template-columns:repeat(2,1fr)}
 @media (max-width:1000px){.grid.items{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:760px){.grid.items,.grid.two{grid-template-columns:repeat(2,1fr)}}
@@ -249,6 +249,49 @@ footer h4{color:#fff;margin:0 0 12px;font-size:12px;letter-spacing:.12em;text-tr
 .copy{margin-top:34px;padding-top:20px;border-top:1px solid rgba(255,255,255,.12);font-size:12.5px;color:rgba(251,246,238,.55)}
 @media (max-width:760px){.foot{grid-template-columns:1fr 1fr}.foot>div:first-child{grid-column:1/-1}}
 
+
+/* party sushi */
+.grid.three{grid-template-columns:repeat(3,1fr)}
+.photo.round,.photo.box{background:#1f1d1b}
+.pcard .photo{aspect-ratio:7/6}
+.pcard .body{position:relative}
+.pcard .price{font-family:var(--serif);font-size:26px;font-weight:600;line-height:1}
+.add{position:absolute;right:16px;bottom:16px;min-height:40px;padding:0 16px;border-radius:999px;border:0;background:var(--ink);color:#f4efe7;font:600 14px var(--sans);cursor:pointer;transition:background .2s,transform .2s var(--ease)}
+.add:hover{background:var(--red)}
+.add:active{transform:scale(.95)}
+.add.done{background:var(--leaf)}
+.price-lg{font-family:var(--serif);font-size:30px;font-weight:600;color:var(--ink)!important;margin:0 0 8px!important}
+.order{margin-top:var(--gap)}
+.order-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.order-head h3{margin:0}
+.muted{color:var(--muted);font-size:14px}
+.olist{list-style:none;margin:10px 0 0;padding:0}
+.olist li{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+.olist .nm{font-weight:600}
+.olist .nm small{display:block;font-weight:400;color:var(--muted)}
+.qty{display:inline-flex;align-items:center;border-radius:999px;background:rgba(31,29,27,.07)}
+.qty button{width:40px;height:40px;border:0;background:none;font-size:20px;cursor:pointer;color:var(--ink);border-radius:50%}
+.qty span{min-width:24px;text-align:center;font-weight:600}
+.olist .lt{min-width:64px;text-align:right;font-weight:600}
+.oempty{color:var(--muted);margin:12px 0 0}
+.ototal{display:flex;justify-content:space-between;align-items:baseline;padding:14px 0 4px;font-size:15px}
+.ototal b{font-family:var(--serif);font-size:30px}
+.oform{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:14px 0 18px}
+.oform label{display:grid;gap:6px;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.oform .full{grid-column:1/-1}
+.oform input,.oform textarea{font:16px var(--sans);color:var(--ink);text-transform:none;letter-spacing:0;padding:11px 13px;border:1px solid rgba(31,29,27,.16);border-radius:12px;background:#fff;width:100%;min-height:44px}
+.oform input:focus,.oform textarea:focus{outline:2px solid var(--red);outline-offset:1px}
+[hidden]{display:none!important}
+@media (max-width:760px){.oform{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){
+  .grid.three{gap:10px}
+  .grid.three .pcard .price{font-size:19px}
+  .grid.three .pcard h3{font-size:14px}
+  .grid.three .pcard .kicker{display:none}
+  .grid.three .add{position:static;margin-top:8px;min-height:36px;width:100%;padding:0}
+  .pcard .price{font-size:22px}
+}
+
 /* reveal */
 .reveal{opacity:0;transform:translateY(22px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
 .reveal.in{opacity:1;transform:none}
@@ -305,6 +348,7 @@ footer h4{color:#fff;margin:0 0 12px;font-size:12px;letter-spacing:.12em;text-tr
     </a>
     <ul class="links">
       <li><a href="#find">What's Here</a></li>
+      <li><a href="#party">Party Sushi</a></li>
       <li><a href="#story">Our Kitchen</a></li>
       <li><a href="#visit">Visit</a></li>
       <li><a href="#sushiyoko">SushiYOKO</a></li>
@@ -319,6 +363,7 @@ footer h4{color:#fff;margin:0 0 12px;font-size:12px;letter-spacing:.12em;text-tr
 </header>
 <nav class="drawer" id="drawer" aria-label="Mobile">
   <a href="#find">What's Here</a>
+  <a href="#party">Party Sushi</a>
   <a href="#story">Our Kitchen</a>
   <a href="#visit">Visit &amp; Hours</a>
   <a href="#sushiyoko">SushiYOKO Restaurant</a>
@@ -418,6 +463,65 @@ footer h4{color:#fff;margin:0 0 12px;font-size:12px;letter-spacing:.12em;text-tr
           <div class="body"><span class="kicker">From Japan</span><h3>Pantry &amp; Snacks</h3><p>Imported Japanese groceries, snacks, and seasonal items.</p><span class="more">Read more</span></div>
           <div class="detail"><p>Imported Japanese groceries, snacks, and seasonal items, the staples that make cooking Japanese food at home actually work.</p></div>
         </article>
+        <article class="card reveal" data-group="items" tabindex="0" role="button" aria-haspopup="dialog">
+          <div class="photo"><picture><source type="image/webp" srcset="images/bread-720.webp 720w, images/bread-1400.webp 1400w" sizes="(max-width:760px) 50vw, 380px"><img src="images/bread-1400.jpg" alt="Japanese shokupan loaves and soft bread rolls from La Petite Cuisine Bakery" width="1400" height="1050" loading="lazy" decoding="async"></picture></div>
+          <div class="body"><span class="kicker">Bakery</span><h3>Shokupan &amp; Bread</h3><p>Japanese shokupan from La Petite Cuisine Bakery, soft and subtly sweet.</p><span class="more">Read more</span></div>
+          <div class="detail"><p>Japanese shokupan from La Petite Cuisine Bakery: soft and subtly sweet, perfect for daily toast and sandwiches. Soft bread rolls, too.</p></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- PARTY SUSHI -->
+  <section class="block" id="party" aria-labelledby="party-h">
+    <div class="wrap">
+      <div class="head reveal"><div><span class="eyebrow">Now accepting orders</span><h2 id="party-h">Party Sushi</h2><p>Choose your platters, then call us to place the order.</p></div></div>
+      <div class="grid three">
+          <article class="card pcard reveal" data-group="party" data-add="p40" data-name="Platter 1" data-price="40" tabindex="0" role="button" aria-haspopup="dialog">
+            <div class="photo round"><picture><source type="image/webp" srcset="images/party-40.webp"><img src="images/party-40.jpg" alt="Party sushi Platter 1: Inari, maki rolls and tamago nigiri." width="1050" height="900" loading="lazy" decoding="async"></picture></div>
+            <div class="body"><span class="kicker">Inari & rolls</span><h3>Platter 1</h3><span class="price">$40</span><button class="add" type="button" data-quick="p40" aria-label="Add Platter 1 to order">Add</button></div>
+            <div class="detail"><p class="price-lg">$40</p><p>Inari, maki rolls and tamago nigiri.</p></div>
+          </article>
+          <article class="card pcard reveal" data-group="party" data-add="p60" data-name="Platter 2" data-price="60" tabindex="0" role="button" aria-haspopup="dialog">
+            <div class="photo round"><picture><source type="image/webp" srcset="images/party-60.webp"><img src="images/party-60.jpg" alt="Party sushi Platter 2: Nigiri with tamago, shrimp, salmon and tuna, plus tuna rolls." width="1050" height="900" loading="lazy" decoding="async"></picture></div>
+            <div class="body"><span class="kicker">Nigiri & rolls</span><h3>Platter 2</h3><span class="price">$60</span><button class="add" type="button" data-quick="p60" aria-label="Add Platter 2 to order">Add</button></div>
+            <div class="detail"><p class="price-lg">$60</p><p>Nigiri with tamago, shrimp, salmon and tuna, plus tuna rolls.</p></div>
+          </article>
+          <article class="card pcard reveal" data-group="party" data-add="p75" data-name="Platter 3" data-price="75" tabindex="0" role="button" aria-haspopup="dialog">
+            <div class="photo round"><picture><source type="image/webp" srcset="images/party-75.webp"><img src="images/party-75.jpg" alt="Party sushi Platter 3: Nigiri with tuna, salmon, white fish and tamago, plus tuna rolls." width="1050" height="900" loading="lazy" decoding="async"></picture></div>
+            <div class="body"><span class="kicker">Nigiri & rolls</span><h3>Platter 3</h3><span class="price">$75</span><button class="add" type="button" data-quick="p75" aria-label="Add Platter 3 to order">Add</button></div>
+            <div class="detail"><p class="price-lg">$75</p><p>Nigiri with tuna, salmon, white fish and tamago, plus tuna rolls.</p></div>
+          </article>
+      </div>
+      <div class="grid two" style="margin-top:var(--gap)">
+          <article class="card pcard reveal" data-group="party" data-add="p185" data-name="Platter 4" data-price="185" tabindex="0" role="button" aria-haspopup="dialog">
+            <div class="photo box"><picture><source type="image/webp" srcset="images/party-185.webp"><img src="images/party-185.jpg" alt="Party sushi Platter 4: A large box of premium nigiri: tuna, salmon, shrimp and more." width="900" height="900" loading="lazy" decoding="async"></picture></div>
+            <div class="body"><span class="kicker">Premium nigiri box</span><h3>Platter 4</h3><span class="price">$185</span><button class="add" type="button" data-quick="p185" aria-label="Add Platter 4 to order">Add</button></div>
+            <div class="detail"><p class="price-lg">$185</p><p>A large box of premium nigiri: tuna, salmon, shrimp and more.</p></div>
+          </article>
+          <article class="card pcard reveal" data-group="party" data-add="p200" data-name="Platter 5" data-price="200" tabindex="0" role="button" aria-haspopup="dialog">
+            <div class="photo box"><picture><source type="image/webp" srcset="images/party-200.webp"><img src="images/party-200.jpg" alt="Party sushi Platter 5: A large box of premium nigiri: tuna, sweet shrimp, uni and more." width="900" height="900" loading="lazy" decoding="async"></picture></div>
+            <div class="body"><span class="kicker">Premium nigiri box</span><h3>Platter 5</h3><span class="price">$200</span><button class="add" type="button" data-quick="p200" aria-label="Add Platter 5 to order">Add</button></div>
+            <div class="detail"><p class="price-lg">$200</p><p>A large box of premium nigiri: tuna, sweet shrimp, uni and more.</p></div>
+          </article>
+      </div>
+      <div class="order panel reveal" id="order" aria-live="polite">
+        <div class="order-head"><h3>Your order</h3><span class="muted" id="oCount"></span></div>
+        <ul class="olist" id="oList"></ul>
+        <p class="oempty" id="oEmpty">No platters yet. Tap <b>Add</b> on a platter to start.</p>
+        <div class="ototal" id="oTotal" hidden><span>Subtotal</span><b id="oSum"></b></div>
+        <form class="oform" id="oForm" hidden onsubmit="return false">
+          <label>Name<input name="name" autocomplete="name" required></label>
+          <label>Phone<input name="phone" type="tel" autocomplete="tel" required></label>
+          <label>Pickup date<input name="date" type="date" required></label>
+          <label>Pickup time<input name="time" type="time"></label>
+          <label class="full">Notes<textarea name="notes" rows="2" placeholder="Anything we should know"></textarea></label>
+        </form>
+        <div class="cta-row" id="oBtns" hidden>
+          <a class="btn btn-red" href="tel:7709039348" id="oCall">Call to order · (770) 903-9348</a>
+          <button class="btn btn-ghost" type="button" id="oCopy">Copy order details</button>
+        </div>
       </div>
     </div>
   </section>
@@ -568,7 +672,7 @@ footer h4{color:#fff;margin:0 0 12px;font-size:12px;letter-spacing:.12em;text-tr
   function fill(card){
     const art=card.querySelector('.art'), img=card.querySelector('img');
     vMedia.innerHTML='';
-    if(img){const i=document.createElement('img');i.src=(img.currentSrc||img.src).replace('-720.webp','-1400.webp');i.alt=img.alt;const w=+img.getAttribute('width'),ht=+img.getAttribute('height');if(w>ht){i.style.aspectRatio=w+'/'+ht;i.style.objectPosition='50% 50%'}vMedia.appendChild(i)}
+    if(img){const i=document.createElement('img');i.src=(img.currentSrc||img.src).replace('-720.webp','-1400.webp');i.alt=img.alt;const w=+img.getAttribute('width'),ht=+img.getAttribute('height');if(w>=ht){i.style.aspectRatio=w+'/'+ht;i.style.objectPosition='50% 50%'}vMedia.appendChild(i)}
     else if(art){vMedia.appendChild(art.cloneNode(true))}
     // close button always sits on the top-right of this card's photo
     const x=document.createElement('button');x.className='x';x.setAttribute('aria-label','Close');x.innerHTML=xSvg;x.addEventListener('click',close);
@@ -581,6 +685,7 @@ footer h4{color:#fff;margin:0 0 12px;font-size:12px;letter-spacing:.12em;text-tr
     const btn=(href,label,cls,ext)=>`<a class="btn ${cls}" href="${href}"${ext?' target="_blank" rel="noopener"':''}>${label}</a>`;
     let b='';
     if(card.dataset.link) b+=btn(card.dataset.link,card.dataset.linkLabel+' →','btn-red',false);
+    if(card.dataset.add) b+=`<button class="btn btn-red" type="button" data-modal-add="${card.dataset.add}">Add to order · $${card.dataset.price}</button>`+(cart[card.dataset.add]?`<a class="btn btn-ghost" href="#order">View order (${cart[card.dataset.add]})</a>`:'');
     vBtns.innerHTML=b; vBtns.hidden=!b;
     vCount.textContent=(idx+1)+' / '+list.length;
     vDots.innerHTML=list.map((_,i)=>`<i class="${i===idx?'on':''}"></i>`).join('');
@@ -633,7 +738,7 @@ footer h4{color:#fff;margin:0 0 12px;font-size:12px;letter-spacing:.12em;text-tr
   function bounce(d){ if(busy)return; sheet.animate([{transform:'none'},{transform:`translateX(${-d*14}px)`},{transform:'none'}],{duration:260,easing:'ease-out'}); sheet.style.transform='' }
 
   document.querySelectorAll('.card[data-group]').forEach(c=>{
-    c.addEventListener('click',e=>{if(e.target.closest('a'))return;open(c)});
+    c.addEventListener('click',e=>{if(e.target.closest('a,button.add'))return;open(c)});
     c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open(c)}});
   });
   document.querySelectorAll('[data-open]').forEach(el=>{
@@ -683,6 +788,41 @@ footer h4{color:#fff;margin:0 0 12px;font-size:12px;letter-spacing:.12em;text-tr
     }
     axis=null;
   });
+
+  // ---------- party sushi order ----------
+  const PL={};document.querySelectorAll('.pcard').forEach(c=>PL[c.dataset.add]={name:c.dataset.name,price:+c.dataset.price});
+  let cart={};try{cart=JSON.parse(localStorage.getItem('t2cart')||'{}')}catch(e){cart={}}
+  const save=()=>{try{localStorage.setItem('t2cart',JSON.stringify(cart))}catch(e){}};
+  const $=id=>document.getElementById(id);
+  const money=n=>'$'+n.toLocaleString('en-US');
+  function render(){
+    const ids=Object.keys(cart).filter(k=>cart[k]>0&&PL[k]);
+    $('oList').innerHTML=ids.map(k=>`<li><span class="nm">${PL[k].name}<small>${money(PL[k].price)} each</small></span><span class="qty"><button type="button" data-dec="${k}" aria-label="Remove one ${PL[k].name}">−</button><span>${cart[k]}</span><button type="button" data-inc="${k}" aria-label="Add one ${PL[k].name}">+</button></span><span class="lt">${money(PL[k].price*cart[k])}</span></li>`).join('');
+    const n=ids.reduce((a,k)=>a+cart[k],0), sum=ids.reduce((a,k)=>a+cart[k]*PL[k].price,0);
+    $('oEmpty').hidden=n>0;$('oTotal').hidden=n===0;$('oForm').hidden=n===0;$('oBtns').hidden=n===0;
+    $('oSum').textContent=money(sum)+' + tax';$('oCount').textContent=n?n+(n>1?' platters':' platter'):'';
+    document.querySelectorAll('.pcard').forEach(c=>{const q=cart[c.dataset.add]||0,b=c.querySelector('.add');b.textContent=q?'Added · '+q:'Add';b.classList.toggle('done',q>0)});
+    save();
+  }
+  function add(k,d){cart[k]=Math.max(0,(cart[k]||0)+d);if(!cart[k])delete cart[k];render()}
+  document.addEventListener('click',e=>{
+    const q=e.target.closest('[data-quick]');if(q){e.stopPropagation();add(q.dataset.quick,1);return}
+    const i=e.target.closest('[data-inc]');if(i){add(i.dataset.inc,1);return}
+    const d=e.target.closest('[data-dec]');if(d){add(d.dataset.dec,-1);return}
+    const m=e.target.closest('[data-modal-add]');if(m){add(m.dataset.modalAdd,1);m.textContent='Added ✓ · '+cart[m.dataset.modalAdd]+' in order';setTimeout(()=>{if(V.classList.contains('on'))fill(list[idx])},900);return}
+    if(e.target.closest('#vBtns a[href="#order"]'))close();
+  },true);
+  const today=new Date();today.setMinutes(today.getMinutes()-today.getTimezoneOffset());
+  document.querySelector('#oForm [name=date]').min=today.toISOString().slice(0,10);
+  $('oCopy').addEventListener('click',async()=>{
+    const f=new FormData($('oForm'));
+    const ids=Object.keys(cart).filter(k=>cart[k]>0);
+    const t=['Tomato2 Party Sushi order',...ids.map(k=>`${cart[k]} x ${PL[k].name} (${money(PL[k].price)})`),'Subtotal: '+money(ids.reduce((a,k)=>a+cart[k]*PL[k].price,0))+' + tax','Name: '+(f.get('name')||''),'Phone: '+(f.get('phone')||''),'Pickup: '+(f.get('date')||'')+' '+(f.get('time')||''),f.get('notes')?'Notes: '+f.get('notes'):''].filter(Boolean).join('\n');
+    try{await navigator.clipboard.writeText(t);$('oCopy').textContent='Copied ✓'}catch(e){$('oCopy').textContent='Copy failed'}
+    setTimeout(()=>$('oCopy').textContent='Copy order details',1800);
+  });
+  render();
+
   function springBack(){const from=sheet.style.transform;sheet.style.transform='';if(from)sheet.animate([{transform:from},{transform:'none'}],{duration:320,easing:'cubic-bezier(.2,.8,.2,1)'})}
 })();
 </script>
