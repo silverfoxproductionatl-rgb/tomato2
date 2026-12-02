@@ -260,7 +260,7 @@ footer h4{color:#fff;margin:0 0 12px;font-size:12px;letter-spacing:.12em;text-tr
 .add:hover{background:var(--red)}
 .add:active{transform:scale(.95)}
 .add.done{background:var(--leaf)}
-.price-lg{font-family:var(--serif);font-size:30px;font-weight:600;color:var(--ink)!important;margin:0 0 8px!important}
+.sheet .content .price-lg,.price-lg{font-family:var(--serif);font-size:30px;font-weight:600;color:var(--ink)!important;margin:0 0 8px!important}
 .order{margin-top:var(--gap)}
 .order-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
 .order-head h3{margin:0}
@@ -664,6 +664,10 @@ footer h4{color:#fff;margin:0 0 12px;font-size:12px;letter-spacing:.12em;text-tr
   const V=document.getElementById('viewer'), sheet=document.getElementById('sheet'), scrim=document.getElementById('scrim');
   const vMedia=document.getElementById('vMedia'), vKicker=document.getElementById('vKicker'), vTitle=document.getElementById('vTitle'), vBody=document.getElementById('vBody'), vBtns=document.getElementById('vBtns'), vCount=document.getElementById('vCount'), vDots=document.getElementById('vDots');
   const prevB=document.getElementById('prev'), nextB=document.getElementById('next');
+  // make animation callbacks reliable even when the tab is throttled
+  const _anim=sheet.animate.bind(sheet);
+  sheet.animate=(k,o)=>{const a=_anim(k,o);let fn=null,done=0;const g=()=>{if(done||!fn)return;done=1;fn.call(a)};
+    Object.defineProperty(a,'onfinish',{configurable:true,set(f){fn=f;a.addEventListener('finish',g);setTimeout(g,((o&&o.duration)||0)+120)},get(){return fn}});return a};
   const ORDER='https://cash.app/order/$sushiyokotomato', IG='https://www.instagram.com/sushiyoko_tomato2/';
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const xSvg='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
