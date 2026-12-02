@@ -717,7 +717,8 @@ footer h4{color:#fff;margin:0 0 12px;font-size:12px;letter-spacing:.12em;text-tr
     sheet.focus({preventScroll:true});
   }
   function close(){
-    if(!V.classList.contains('on')||busy)return;
+    if(!V.classList.contains('on'))return;
+    if(busy){setTimeout(close,120);return}
     const target=list[idx]; V.classList.remove('shown');
     const done=()=>{V.classList.remove('on');V.setAttribute('aria-hidden','true');root.style.overflow='';sheet.style.transform='';busy=false;(target||lastFocus)?.focus?.({preventScroll:true})};
     if(reduce){done();return}
