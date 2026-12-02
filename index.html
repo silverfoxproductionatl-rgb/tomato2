@@ -238,6 +238,11 @@ h2{font-family:var(--serif);font-size:clamp(34px,5vw,58px);line-height:1.02;lett
 .panel.dark p{color:rgba(251,246,238,.78);margin:0 0 22px}
 @media (max-width:760px){.visit{grid-template-columns:1fr}.info div{grid-template-columns:76px 1fr}}
 
+.storefront{position:relative;margin:0 0 var(--gap);border-radius:var(--radius);overflow:hidden;aspect-ratio:2/1;background:#e4ddd2;box-shadow:0 1px 0 var(--line),0 10px 30px -22px rgba(28,26,25,.4)}
+.storefront img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.storefront figcaption{position:absolute;left:16px;bottom:16px;display:grid;gap:2px;background:rgba(255,255,255,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-radius:14px;padding:10px 14px;font-size:13px;color:var(--muted)}
+.storefront figcaption b{color:var(--ink);font-size:15px}
+@media (max-width:760px){.storefront{aspect-ratio:4/3}.storefront img{object-position:45% 40%}}
 /* footer */
 footer{margin-top:clamp(56px,8vw,100px);background:#1a1817;color:rgba(251,246,238,.8);padding:44px 0 calc(34px + env(safe-area-inset-bottom));font-size:14px}
 .foot{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:28px}
@@ -552,6 +557,10 @@ footer h4{color:#fff;margin:0 0 12px;font-size:12px;letter-spacing:.12em;text-tr
   <section class="block" id="visit" aria-labelledby="visit-h">
     <div class="wrap">
       <div class="head reveal"><div><h2 id="visit-h">Visit Tomato2</h2></div></div>
+      <figure class="storefront reveal">
+        <picture><source type="image/webp" srcset="images/storefront-900.webp 900w, images/storefront-1800.webp 1800w" sizes="(max-width:1180px) 100vw, 1100px"><img src="images/storefront-1800.jpg" alt="SushiYOKO &amp; Tomato2 storefront at 8560 Holcomb Bridge Rd, with the Grocery Since 1996 sign" width="1800" height="1200" loading="lazy" decoding="async"></picture>
+        <figcaption><b>SushiYOKO &amp; Tomato2</b><span>8560 Holcomb Bridge Rd Ste 108 · Alpharetta</span></figcaption>
+      </figure>
       <div class="visit">
         <div class="panel reveal">
           <h3>Find us</h3>
