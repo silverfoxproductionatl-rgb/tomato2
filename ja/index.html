@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>トマト2 | アルファレッタ・ロズウェルの日本食料品店 – おにぎり・お弁当・サンド（アトランタ近郊）</title>
+<meta name="description" content="トマト2は、アトランタ近郊アルファレッタ（ロズウェル地域）にある家族経営の日本食料品店です。SushiYOKOのシェフ・トモが毎朝つくるおにぎり、お弁当、玉子サンド、フルーツサンド、刺身、日本酒、日本からの輸入食材をそろえています。">
+<meta name="theme-color" content="#f4efe7">
+<link rel="canonical" href="https://tomato-2.com/ja/">
+<link rel="alternate" hreflang="en" href="https://tomato-2.com/">
+<link rel="alternate" hreflang="ja" href="https://tomato-2.com/ja/">
+<link rel="alternate" hreflang="x-default" href="https://tomato-2.com/">
+<meta property="og:url" content="https://tomato-2.com/ja/">
+<meta property="og:type" content="business.business">
+<meta property="og:title" content="トマト2 | アトランタ近郊の日本食料品店 – おにぎり・お弁当・サンド">
+<meta property="og:description" content="おにぎり、お弁当、玉子サンド、フルーツサンド、刺身、日本酒、日本からの輸入食材。アルファレッタで毎朝つくりたて。">
+<meta property="og:image" content="https://sushiyokoatl.com/images/tomato2-SushiYOKO-logo.png">
+<meta property="og:locale" content="ja_JP">
+<link rel="icon" type="image/png" href="https://sushiyokoatl.com/images/tomato2-SushiYOKO-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://sushiyokoatl.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Shippori+Mincho:wght@500;600;700&family=Cormorant+Garamond:wght@500;600&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "GroceryStore",
+  "name": "Tomato2",
+  "description": "アルファレッタの家族経営の日本食料品店。SushiYOKOのシェフ・トモが毎朝つくるおにぎり、お弁当、玉子サンド、フルーツサンド、刺身、日本酒、日本からの輸入食材。",
+  "image": "https://sushiyokoatl.com/images/tomato2-SushiYOKO-logo.png",
+  "url": "https://tomato-2.com/ja/",
+  "telephone": "+1-770-903-9348",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "8560 Holcomb Bridge Rd Ste 108",
+    "addressLocality": "Alpharetta",
+    "addressRegion": "GA",
+    "postalCode": "30022",
+    "addressCountry": "US"
+  },
+  "openingHoursSpecification": [{
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": ["Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"]
+  }],
+  "sameAs": ["https://www.instagram.com/sushiyoko_tomato2/"],
+  "parentOrganization": {"@type": "Restaurant", "name": "SushiYOKO", "url": "https://sushiyokoatl.com/"}
+}
+</script>
+<style>
+:root{
+  --red:#a3322a;          /* deep tomato / 朱 */
+  --red-deep:#82251f;
+  --ink:#1f1d1b;          /* logo outline black */
+  --rice:#f4efe7;         /* warm washi background */
+  --paper:#ffffff;
+  --leaf:#3d4a3a;         /* deep olive */
+  --butter:#c9b089;       /* sand / roasted sesame */
+  --muted:#77706a;
+  --line:rgba(28,26,25,.09);
+  --radius:22px;
+  --radius-sm:16px;
+  --gap:20px;
+  --pad:clamp(18px,4vw,40px);
+  --nav-h:64px;
+  --sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --jp:"Shippori Mincho","Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --serif:"Cormorant Garamond","Shippori Mincho",Georgia,serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-h) + 12px);scrollbar-gutter:stable;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--rice);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;padding-top:var(--nav-h)}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px;border-radius:8px}
+.skip{position:absolute;left:-9999px;top:0}
+.skip:focus{left:12px;top:12px;z-index:200;background:#fff;padding:8px 14px;border-radius:10px}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(var(--pad),env(safe-area-inset-left));padding-right:max(var(--pad),env(safe-area-inset-right))}
+.jp{font-family:var(--jp)}
+
+/* ---------- fixed header ---------- */
+.nav{position:fixed;inset:0 0 auto 0;z-index:100;padding-top:env(safe-area-inset-top);background:rgba(251,246,238,.82);backdrop-filter:saturate(180%) blur(18px);-webkit-backdrop-filter:saturate(180%) blur(18px);border-bottom:1px solid var(--line)}
+.nav-in{height:64px;display:flex;align-items:center;gap:18px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--serif);font-weight:600;letter-spacing:0;font-size:23px;flex-shrink:0}
+.brand img{width:38px;height:38px;border-radius:50%;background:#e9e6e1}
+.brand small{display:block;font-family:var(--sans);font-size:10px;font-weight:600;letter-spacing:.08em;color:var(--muted);text-transform:uppercase;line-height:1}
+.brand span{line-height:1.05}
+.links{display:flex;gap:4px;margin-left:auto;list-style:none;padding:0;margin-top:0;margin-bottom:0}
+.links a{display:block;text-decoration:none;font-size:14px;font-weight:500;padding:8px 12px;border-radius:999px;transition:background .2s}
+.links a:hover{background:rgba(28,26,25,.06)}
+.links a.nav-event{color:#8e211a;font-weight:600}
+.links a.nav-event::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#c0392b;margin-right:6px;vertical-align:middle;animation:gp-bob 2s infinite}
+.actions{display:flex;gap:8px;align-items:center}
+.lang{display:flex;align-items:center;gap:2px;font-size:12.5px;font-weight:600;letter-spacing:.06em;margin-right:6px}
+.lang a{text-decoration:none;color:var(--muted);padding:6px 4px;border-radius:6px}
+.lang a[aria-current]{color:var(--ink)}
+.lang a:hover{color:var(--red)}
+.lang span{color:var(--line);color:rgba(31,29,27,.25)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;border:0;cursor:pointer;font-family:inherit;transition:transform .2s var(--ease),background .2s,box-shadow .2s;white-space:nowrap}
+.btn:active{transform:scale(.97)}
+.btn-red{background:var(--ink);color:#fff;box-shadow:none}
+.btn-red:hover{background:var(--red)}
+.btn-ghost{background:rgba(28,26,25,.07);color:var(--ink)}
+.btn-ghost:hover{background:rgba(28,26,25,.12)}
+.btn-light{background:#fff;color:var(--ink)}
+.nav .btn{min-height:38px;padding:0 16px;font-size:14px}
+.icon-btn{width:42px;height:42px;display:inline-grid;place-items:center;border-radius:50%;background:rgba(28,26,25,.07);border:0;cursor:pointer;color:var(--ink);text-decoration:none}
+.icon-btn svg{width:20px;height:20px}
+.menu-btn,.call-mini{display:none}
+.drawer{display:none}
+@media (max-width:900px){
+  .links,.nav .btn-ghost{display:none}
+  .menu-btn,.call-mini{display:inline-grid}
+  .actions{margin-left:auto}
+  .drawer{display:block;position:fixed;left:0;right:0;top:var(--nav-h);z-index:99;background:rgba(251,246,238,.97);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid var(--line);padding:8px max(var(--pad),env(safe-area-inset-left)) 18px;transform:translateY(-8px);opacity:0;visibility:hidden;transition:opacity .25s,transform .25s var(--ease),visibility .25s}
+  .drawer.open{opacity:1;transform:none;visibility:visible}
+  .drawer a{display:block;padding:13px 4px;font-size:17px;font-weight:600;text-decoration:none;border-bottom:1px solid var(--line)}
+  .drawer a:last-child{border:0}
+}
+@media (max-width:420px){ .brand small{display:none} .nav .btn{padding:0 13px} }
+
+@media (max-width:480px){.lang{margin-right:0;font-size:11.5px}.lang a{padding:6px 2px}.nav .btn{padding:0 12px;font-size:13px}.brand{font-size:20px;gap:8px}.brand img{width:34px;height:34px}.nav-in{gap:8px}.icon-btn{width:38px;height:38px}}
+/* ---------- hero ---------- */
+.hero{padding-top:clamp(18px,3.5vw,40px);padding-bottom:clamp(28px,5vw,56px)}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(20px,4vw,48px);align-items:center}
+.eyebrow{font-size:11.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin:0 0 12px}
+h1{font-family:var(--serif);font-size:clamp(52px,9vw,112px);line-height:.92;letter-spacing:-.02em;margin:0 0 18px;font-weight:600}
+h1 .dot{color:var(--red)}
+.hero p.sub{font-size:clamp(17px,2vw,21px);color:#3b3734;max-width:30em;margin:0 0 26px}
+.cta-row{display:flex;flex-wrap:wrap;gap:10px}
+.meta-row{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:22px;font-size:14px;color:var(--muted)}
+.meta-row b{color:var(--ink);font-weight:600}
+.hero-photo{position:relative;border-radius:28px;overflow:hidden;aspect-ratio:4/5;background:#e9e3d9;box-shadow:0 30px 60px -30px rgba(28,26,25,.45);cursor:pointer}
+.hero-photo img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.hero-photo:hover img{transform:scale(1.03)}
+.badge{position:absolute;left:16px;bottom:16px;right:16px;display:flex;align-items:center;justify-content:space-between;gap:10px;background:rgba(255,255,255,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-radius:16px;padding:12px 14px;font-size:14px}
+.badge b{display:block;font-size:15px}
+.badge .plus{width:32px;height:32px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;flex-shrink:0;font-size:20px;line-height:1}
+@media (max-width:760px){
+  .hero-grid{grid-template-columns:1fr}
+  .hero-photo{aspect-ratio:4/3.4}
+  .hero-photo img{object-position:50% 30%}
+}
+
+/* ---------- quick actions (small cards: 3 per row on phones) ---------- */
+.quick{display:grid;grid-template-columns:repeat(6,1fr);gap:var(--gap)}
+.q{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:18px;border-radius:var(--radius-sm);background:var(--paper);text-decoration:none;box-shadow:0 1px 0 var(--line),0 8px 22px -18px rgba(28,26,25,.35);transition:transform .3s var(--ease),box-shadow .3s;min-height:112px}
+.q:hover{transform:translateY(-3px);box-shadow:0 1px 0 var(--line),0 18px 30px -20px rgba(28,26,25,.4)}
+.q .ico{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:var(--rice);color:var(--red)}
+.q .ico svg{width:19px;height:19px}
+.q b{font-size:14.5px;line-height:1.25}
+.q small{font-size:12px;color:var(--muted);line-height:1.3;margin-top:-6px}
+.q.red{background:var(--ink);color:#f4efe7}
+.q.red .ico{background:rgba(255,255,255,.18);color:#fff}
+.q.red small{color:rgba(255,255,255,.8)}
+@media (max-width:1000px){.quick{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:560px){
+  :root{--gap:12px}
+  .quick{gap:10px}
+  .q{padding:13px 12px;min-height:98px;gap:8px}
+  .q b{font-size:13px}
+  .q small{display:none}
+  .q .ico{width:32px;height:32px}
+}
+
+/* ---------- sections ---------- */
+section.block{padding:clamp(44px,7vw,88px) 0 0}
+.head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:clamp(18px,3vw,30px)}
+h2{font-family:var(--serif);font-size:clamp(34px,5vw,58px);line-height:1.02;letter-spacing:-.01em;margin:0;font-weight:600}
+.head p{margin:10px 0 0;color:#4a4541;max-width:38em;font-size:clamp(15px,1.6vw,17px)}
+.lead{font-family:var(--serif);font-size:clamp(23px,2.8vw,32px);line-height:1.35;letter-spacing:0;font-weight:500;max-width:34em;margin:0}
+.lead em{font-style:normal;color:var(--red)}
+
+/* ---------- cards ---------- */
+.grid{display:grid;gap:var(--gap)}
+.grid.items{grid-template-columns:repeat(3,1fr)}
+.grid.two{grid-template-columns:repeat(2,1fr)}
+@media (max-width:1000px){.grid.items{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:760px){.grid.items,.grid.two{grid-template-columns:repeat(2,1fr)}}
+
+.card{position:relative;display:flex;flex-direction:column;border-radius:var(--radius);background:var(--paper);overflow:hidden;cursor:pointer;text-align:left;border:0;padding:0;font:inherit;color:inherit;box-shadow:0 1px 0 var(--line),0 10px 30px -22px rgba(28,26,25,.4);transition:transform .45s var(--ease),box-shadow .45s var(--ease);-webkit-tap-highlight-color:transparent}
+.card:hover{transform:translateY(-5px) scale(1.01);box-shadow:0 1px 0 var(--line),0 26px 44px -26px rgba(28,26,25,.5)}
+.card:active{transform:scale(.985)}
+.card .art{aspect-ratio:4/3}
+.grid.items .card .art{aspect-ratio:3/2}
+.card .photo{aspect-ratio:3/2;overflow:hidden;background:#e4ddd2}
+.card .photo img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
+.card:hover .photo img{transform:scale(1.045)}
+
+.card .body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
+.kicker{font-size:10.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--red)}
+.card h3{margin:0;font-size:19px;line-height:1.2;letter-spacing:-.02em}
+.card .body p{margin:0;font-size:14.5px;color:#57514c;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card .more{margin-top:auto;padding-top:10px;font-size:13px;font-weight:600;color:var(--ink);display:flex;align-items:center;gap:6px}
+.card .more::after{content:"";width:18px;height:18px;border-radius:50%;background:var(--rice) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231c1a19' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M12 6v12M6 12h12'/%3E%3C/svg%3E") center/11px no-repeat}
+.detail{display:none}
+@media (max-width:560px){
+  .card .body{padding:12px 13px 14px;gap:4px}
+  .card h3{font-size:15.5px}
+  .card .body p{font-size:13px}
+  .kicker{font-size:9.5px}
+  .card .more{font-size:12px;padding-top:6px}
+}
+
+/* typographic "art" panels (the shop has no product photos online yet) */
+.art{position:relative;overflow:hidden;display:grid;place-items:center;background:var(--c,var(--red));color:var(--t,#fff)}
+.art .glyph{font-family:var(--jp);font-weight:600;font-size:clamp(30px,5.2vw,58px);letter-spacing:.02em;line-height:1;position:relative;z-index:1;text-align:center;padding:0 10px}
+.art .glyph.sm{font-size:clamp(20px,2.5vw,32px);letter-spacing:0}
+.art .glyph[lang=ja]{white-space:nowrap}
+@media (max-width:560px){.art .glyph{font-size:clamp(26px,8vw,34px)}.art .glyph.sm{font-size:clamp(17px,5.4vw,24px)}.card h3 .jp{display:none}}
+.art::before{content:"";position:absolute;width:58%;aspect-ratio:1;border-radius:50%;border:1px solid var(--o,rgba(255,255,255,.22));right:-14%;top:-24%}
+.art::after{content:"";position:absolute;width:7px;height:7px;border-radius:50%;background:var(--dot,var(--red));left:20px;bottom:18px}
+.t-red{--c:var(--red);--t:#f6efe4;--dot:#f6efe4}
+.t-rice{--c:#e9e1d4;--t:var(--ink);--o:rgba(31,29,27,.16);--dot:var(--red)}
+.t-ink{--c:var(--ink);--t:#efe7da;--o:rgba(255,255,255,.14);--dot:#c0473c}
+.t-leaf{--c:var(--leaf);--t:#efe7da;--o:rgba(255,255,255,.16);--dot:var(--butter)}
+.t-butter{--c:var(--butter);--t:var(--ink);--o:rgba(31,29,27,.16);--dot:var(--red)}
+
+/* feature (photo) card */
+.feature{display:grid;grid-template-columns:1.1fr 1fr;min-height:420px}
+.feature .ph{position:relative;min-height:100%;background:#e9e3d9}
+.feature .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 28%}
+.feature .body{padding:clamp(22px,4vw,48px);justify-content:center;gap:12px}
+.feature h3{font-family:var(--serif);font-weight:600;font-size:clamp(32px,3.8vw,46px);letter-spacing:-.01em}
+.feature .body p{-webkit-line-clamp:5;font-size:16px}
+.pull{border-left:3px solid var(--red);padding:2px 0 2px 16px;font-size:clamp(17px,1.8vw,20px);font-weight:600;letter-spacing:-.01em;margin:6px 0 0;color:var(--ink)}
+.stack{display:grid;gap:var(--gap)}
+.feature.sy{min-height:260px}
+.ph-title{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--jp);font-weight:600;font-size:clamp(44px,7vw,92px);letter-spacing:.18em;color:#f6efe4;text-shadow:0 2px 24px rgba(0,0,0,.45);background:linear-gradient(180deg,rgba(20,18,16,.15),rgba(20,18,16,.45));z-index:1;pointer-events:none;padding-left:.18em}
+
+.feature .ph.art{background:var(--c)}
+.feature.sy .body p{-webkit-line-clamp:3}
+@media (max-width:760px){
+  .feature{grid-template-columns:1fr;min-height:0}
+  .feature .ph{aspect-ratio:4/3;min-height:0}
+  .feature .body p{-webkit-line-clamp:3;font-size:14.5px}
+}
+
+/* visit */
+.visit{display:grid;grid-template-columns:1.2fr 1fr;gap:var(--gap)}
+.panel{background:var(--paper);border-radius:var(--radius);padding:clamp(22px,3.4vw,38px);box-shadow:0 1px 0 var(--line),0 10px 30px -22px rgba(28,26,25,.4)}
+.panel.dark{background:var(--ink);color:#fbf6ee}
+.panel h3{margin:0 0 14px;font-family:var(--serif);font-weight:600;font-size:clamp(26px,3vw,36px);letter-spacing:-.01em;line-height:1.1}
+.info{display:grid;gap:14px;margin:0}
+.info div{display:grid;grid-template-columns:88px 1fr;gap:12px;font-size:15.5px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.info div:last-child{border:0;padding-bottom:0}
+.info dt{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding-top:3px}
+.info dd{margin:0}
+.info a{font-weight:600}
+.panel.dark p{color:rgba(251,246,238,.78);margin:0 0 22px}
+@media (max-width:760px){.visit{grid-template-columns:1fr}.info div{grid-template-columns:76px 1fr}}
+
+.storefront{position:relative;margin:0 0 var(--gap);border-radius:var(--radius);overflow:hidden;aspect-ratio:2/1;background:#e4ddd2;box-shadow:0 1px 0 var(--line),0 10px 30px -22px rgba(28,26,25,.4)}
+.storefront img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.storefront figcaption{position:absolute;left:16px;bottom:16px;display:grid;gap:2px;background:rgba(255,255,255,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-radius:14px;padding:10px 14px;font-size:13px;color:var(--muted)}
+.storefront figcaption b{color:var(--ink);font-size:15px}
+@media (max-width:760px){.storefront{aspect-ratio:4/3}.storefront img{object-position:45% 40%}}
+/* footer */
+footer{margin-top:clamp(56px,8vw,100px);background:#1a1817;color:rgba(251,246,238,.8);padding:44px 0 calc(34px + env(safe-area-inset-bottom));font-size:14px}
+.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:28px}
+footer a{text-decoration:none}
+footer a:hover{color:#fff;text-decoration:underline}
+footer ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+footer .brand{color:#fff;margin-bottom:12px}
+footer h4{color:#fff;margin:0 0 12px;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.copy{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;margin-top:34px;padding-top:20px;border-top:1px solid rgba(255,255,255,.12);font-size:12.5px;color:rgba(251,246,238,.55)}
+.credit{font-size:11.5px;margin-left:auto;text-align:right}
+.credit a{text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
+.nw{white-space:nowrap}
+@media (max-width:760px){.foot{grid-template-columns:1fr 1fr}.foot>div:first-child{grid-column:1/-1}}
+
+
+/* party sushi */
+.grid.three{grid-template-columns:repeat(3,1fr)}
+.photo.round,.photo.box{background:#fff}
+.pcard .photo{aspect-ratio:7/6}
+.pcard .photo.box{aspect-ratio:1/1}
+.pcard .photo img{object-position:50% 50%}
+.pcard .body{position:relative}
+.pcard .price{font-family:var(--serif);font-size:26px;font-weight:600;line-height:1}
+.add{position:absolute;right:16px;bottom:16px;min-height:40px;padding:0 16px;border-radius:999px;border:0;background:var(--ink);color:#f4efe7;font:600 14px var(--sans);cursor:pointer;transition:background .2s,transform .2s var(--ease)}
+.add:hover{background:var(--red)}
+.add:active{transform:scale(.95)}
+.add.done{background:var(--leaf)}
+.sheet .content .price-lg,.price-lg{font-family:var(--serif);font-size:30px;font-weight:600;color:var(--ink)!important;margin:0 0 8px!important}
+.order{margin-top:var(--gap)}
+.order-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.order-head h3{margin:0}
+.muted{color:var(--muted);font-size:14px}
+.olist{list-style:none;margin:10px 0 0;padding:0}
+.olist li{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+.olist .nm{font-weight:600}
+.olist .nm small{display:block;font-weight:400;color:var(--muted)}
+.qty{display:inline-flex;align-items:center;border-radius:999px;background:rgba(31,29,27,.07)}
+.qty button{width:40px;height:40px;border:0;background:none;font-size:20px;cursor:pointer;color:var(--ink);border-radius:50%}
+.qty span{min-width:24px;text-align:center;font-weight:600}
+.olist .lt{min-width:64px;text-align:right;font-weight:600}
+.oempty{color:var(--muted);margin:12px 0 0}
+.ototal{display:flex;justify-content:space-between;align-items:baseline;padding:14px 0 4px;font-size:15px}
+.ototal b{font-family:var(--serif);font-size:30px}
+.oform{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:14px 0 18px}
+.oform label{display:grid;gap:6px;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.oform .full{grid-column:1/-1}
+.oform input,.oform textarea{font:16px var(--sans);color:var(--ink);text-transform:none;letter-spacing:0;padding:11px 13px;border:1px solid rgba(31,29,27,.16);border-radius:12px;background:#fff;width:100%;min-height:44px}
+.oform input:focus,.oform textarea:focus{outline:2px solid var(--red);outline-offset:1px}
+[hidden]{display:none!important}
+@media (max-width:760px){.oform{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){
+  .grid.three{gap:10px}
+  .grid.three .pcard .price{font-size:19px}
+  .grid.three .pcard h3{font-size:14px}
+  .grid.three .pcard .kicker{display:none}
+  .pcard .add{position:static;margin-top:8px;min-height:38px;width:100%;padding:0}
+  .pcard .price{font-size:22px}
+}
+
+
+/* year-end raffle */
+.event-wrap{padding-bottom:clamp(24px,4vw,40px)}
+.event{position:relative;overflow:hidden;display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(16px,3vw,40px);align-items:center;border-radius:28px;padding:clamp(20px,3.5vw,44px);color:#fff8ec;
+  background:repeating-linear-gradient(90deg,rgba(255,255,255,.06) 0 46px,rgba(255,255,255,0) 46px 92px),radial-gradient(120% 90% at 20% 20%,#b8372c,#8e211a 70%);box-shadow:0 30px 60px -34px rgba(120,20,10,.7)}
+.event::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(#f3d27a 1.2px,transparent 1.6px);background-size:26px 26px;opacity:.28}
+.ev-art,.ev-text{position:relative;z-index:1}
+.garapon{display:block;width:100%;max-width:400px;margin:0 auto;position:relative}
+.garapon svg{width:100%;height:auto;display:block;filter:drop-shadow(0 18px 24px rgba(0,0,0,.25))}
+.garapon .drum{transform-box:view-box;transform-origin:160px 120px;animation:gp-spin 5s cubic-bezier(.45,0,.3,1) infinite}
+.garapon .ball{transform-box:view-box;opacity:0;animation:gp-ball 5s infinite}
+.garapon .confetti rect{transform-box:fill-box;animation:gp-conf 5s infinite}
+.garapon .confetti rect:nth-child(2){animation-delay:.15s}.garapon .confetti rect:nth-child(3){animation-delay:.3s}.garapon .confetti rect:nth-child(4){animation-delay:.1s}.garapon .confetti rect:nth-child(5){animation-delay:.25s}
+.garapon.go .drum{animation:gp-spin-fast 1.6s cubic-bezier(.3,0,.2,1) 1}
+.garapon.go .ball{animation:gp-ball-fast 1.6s 1}
+.garapon.go .confetti rect{animation:gp-conf-fast 1.6s 1}
+@keyframes gp-spin{0%{transform:rotate(0)}45%{transform:rotate(720deg)}100%{transform:rotate(720deg)}}
+@keyframes gp-spin-fast{0%{transform:rotate(0)}70%{transform:rotate(1080deg)}100%{transform:rotate(1080deg)}}
+@keyframes gp-ball{0%,44%{opacity:0;transform:translate(0,-6px)}48%{opacity:1;transform:translate(0,0)}60%{transform:translate(6px,58px)}66%{transform:translate(14px,50px)}72%{transform:translate(22px,60px)}90%{opacity:1;transform:translate(40px,62px)}100%{opacity:0;transform:translate(40px,62px)}}
+@keyframes gp-ball-fast{0%,62%{opacity:0;transform:translate(0,-6px)}68%{opacity:1;transform:translate(0,0)}80%{transform:translate(6px,58px)}86%{transform:translate(14px,50px)}92%{transform:translate(22px,60px)}100%{opacity:1;transform:translate(40px,62px)}}
+@keyframes gp-conf{0%,46%{opacity:0;transform:translateY(-10px) rotate(0)}52%{opacity:1}80%{opacity:1;transform:translateY(40px) rotate(160deg)}100%{opacity:0;transform:translateY(60px) rotate(220deg)}}
+@keyframes gp-conf-fast{0%,64%{opacity:0;transform:translateY(-10px) rotate(0)}70%{opacity:1}100%{opacity:0;transform:translateY(60px) rotate(220deg)}}
+.tap{position:absolute;right:6%;top:4%;background:#f3d27a;color:#5b2a08;font:700 13px var(--sans);padding:7px 12px;border-radius:999px;transform:rotate(6deg);box-shadow:0 6px 14px -6px rgba(0,0,0,.4);animation:gp-bob 2.4s ease-in-out infinite}
+@keyframes gp-bob{50%{transform:rotate(6deg) translateY(-4px)}}
+.ev-eyebrow{margin:0 0 10px;font-size:12.5px;font-weight:600;letter-spacing:.08em;color:#f3d27a}
+.event h2{margin:0 0 16px;color:#fff8ec;line-height:1}
+.ev-jp{display:block;font-family:var(--jp);font-weight:700;font-size:clamp(38px,6.4vw,72px);letter-spacing:.04em;color:#f3d27a;text-shadow:0 3px 0 #6e1a12}
+.ev-en{display:block;font-family:var(--serif);font-size:clamp(20px,2.4vw,28px);font-weight:600;margin-top:8px}
+.prize{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:16px;align-items:center;background:#fff8ec;color:var(--ink);border-radius:18px;padding:14px 18px;margin:0 0 16px;max-width:460px}
+.pz-label{grid-column:1/-1;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+.prize b{font-family:var(--serif);font-size:clamp(40px,5vw,56px);line-height:1;color:#8e211a}
+.pz-what{font-weight:600;font-size:15px;line-height:1.35}.pz-what span{font-weight:500;font-size:13px;color:var(--muted)}
+.steps{list-style:none;counter-reset:s;margin:0 0 18px;padding:0;display:grid;gap:10px}
+.steps li{counter-increment:s;position:relative;padding-left:38px;font-size:15px;line-height:1.45}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;background:#f3d27a;color:#6e1a12;font-weight:800;font-size:13px;display:grid;place-items:center}
+.fine{font-size:12.5px;line-height:1.5;color:rgba(255,248,236,.8);margin:0 0 16px;max-width:46em}
+.steps li span{display:block;font-size:12.5px;color:rgba(255,248,236,.72);margin-top:2px}
+@media (max-width:760px){.event{grid-template-columns:1fr}.garapon{max-width:300px}}
+@media (prefers-reduced-motion:reduce){.garapon .drum,.garapon .ball,.garapon .confetti rect,.tap{animation:none!important}.garapon .ball{opacity:1;transform:translate(40px,62px)}}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+
+/* ---------- card viewer (modal) ---------- */
+.viewer{position:fixed;left:0;right:0;bottom:0;top:var(--nav-h);z-index:90;display:none;align-items:center;justify-content:center;padding:16px max(16px,env(safe-area-inset-left)) max(16px,env(safe-area-inset-bottom))}
+.viewer.on{display:flex}
+.scrim{position:fixed;inset:0;background:rgba(28,26,25,.42);backdrop-filter:blur(14px) saturate(120%);-webkit-backdrop-filter:blur(14px) saturate(120%);opacity:0;transition:opacity .38s var(--ease)}
+.viewer.shown .scrim{opacity:1}
+.sheet{position:relative;z-index:1;width:min(560px,100%);max-height:100%;overflow-y:auto;overscroll-behavior:contain;background:var(--paper);border-radius:26px;box-shadow:0 40px 90px -30px rgba(0,0,0,.55);will-change:transform;-webkit-overflow-scrolling:touch}
+.sheet .media{position:relative}
+.sheet .media .art{aspect-ratio:16/10}
+.sheet .media .art .glyph{font-size:clamp(40px,10vw,74px)}
+.sheet .media .art .glyph.sm{font-size:clamp(30px,7.5vw,56px)}
+.sheet h3 .jp{display:inline!important}
+.sheet .media img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 28%;background:#e9e3d9}
+.x{position:absolute;top:14px;right:14px;z-index:3;width:44px;height:44px;border-radius:50%;border:0;cursor:pointer;display:grid;place-items:center;background:rgba(28,26,25,.5);color:#fff;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:background .2s,transform .2s var(--ease)}
+.x:hover{background:rgba(28,26,25,.72);transform:scale(1.06)}
+.x svg{width:18px;height:18px}
+.sheet .content{padding:24px 26px 28px}
+.sheet h3{font-family:var(--serif);font-weight:600;font-size:clamp(30px,4.4vw,38px);letter-spacing:-.01em;line-height:1.1;margin:8px 0 12px}
+.sheet .content p{margin:0 0 14px;font-size:16px;color:#3e3a36}
+.sheet .btns[hidden]{display:none}
+.sheet .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.sheet .count{display:flex;align-items:center;justify-content:space-between;margin-top:22px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+.dots{display:flex;gap:6px}
+.dots i{width:6px;height:6px;border-radius:50%;background:rgba(28,26,25,.18);transition:width .3s var(--ease),background .3s}
+.dots i.on{width:18px;border-radius:3px;background:var(--red)}
+.grab{display:none}
+.arrow{position:absolute;top:50%;z-index:2;width:52px;height:52px;margin-top:-26px;border-radius:50%;border:0;cursor:pointer;background:rgba(255,255,255,.92);color:var(--ink);display:grid;place-items:center;box-shadow:0 10px 30px -12px rgba(0,0,0,.4);transition:transform .2s var(--ease),opacity .2s}
+.arrow:hover{transform:scale(1.07)}
+.arrow[disabled]{opacity:0;pointer-events:none}
+.arrow svg{width:22px;height:22px}
+.arrow.prev{left:max(24px,calc(50% - 280px - 84px))}
+.arrow.next{right:max(24px,calc(50% - 280px - 84px))}
+@media (max-width:760px){
+  .arrow{display:none}
+  .viewer{padding:10px 10px max(10px,env(safe-area-inset-bottom))}
+  .grab{display:block;position:absolute;top:8px;left:50%;width:38px;height:5px;margin-left:-19px;border-radius:3px;background:rgba(255,255,255,.75);z-index:3}
+  .sheet .content{padding:20px 20px 24px}
+  .x{top:12px;right:12px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">本文へスキップ</a>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="トマト2 ホーム">
+      <img src="https://sushiyokoatl.com/images/tomato2-SushiYOKO-logo.png" alt="SushiYOKO · Tomato2 logo" width="38" height="38">
+      <span>Tomato2<small>by SushiYOKO</small></span>
+    </a>
+    <ul class="links">
+      <li><a href="#raffle" class="nav-event">ガラポン抽選会</a></li>
+      <li><a href="#find">商品紹介</a></li>
+      <li><a href="#party">パーティー寿司</a></li>
+      <li><a href="#story">キッチン</a></li>
+      <li><a href="#visit">アクセス</a></li>
+      <li><a href="#sushiyoko">SushiYOKO</a></li>
+    </ul>
+    <div class="actions">
+      <div class="lang" aria-label="言語"><a href="../" lang="en" hreflang="en">ENG</a><span aria-hidden="true">/</span><a href="./" aria-current="true" lang="ja">JAP</a></div>
+            <a class="btn btn-red" href="tel:7709039348">電話で注文</a>
+      <button class="icon-btn menu-btn" id="menuBtn" aria-label="メニューを開く" aria-expanded="false" aria-controls="drawer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<nav class="drawer" id="drawer" aria-label="モバイルメニュー">
+  <a href="#raffle">歳末ガラポン抽選会 🎉</a>
+  <a href="#find">商品紹介</a>
+  <a href="#party">パーティー寿司</a>
+  <a href="#story">キッチン</a>
+  <a href="#visit">アクセス・営業日</a>
+  <a href="#sushiyoko">レストラン SushiYOKO</a>
+  <a href="https://www.instagram.com/sushiyoko_tomato2/" target="_blank" rel="noopener">Instagram @sushiyoko_tomato2</a>
+</nav>
+
+<main id="main">
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div class="reveal">
+        <p class="eyebrow">日本食料品店 · アルファレッタ · ロズウェル · アトランタ</p>
+        <h1>Tomato2<span class="dot">.</span></h1>
+        <p class="sub">アトランタで、できたてのおにぎり・お弁当・サンドを。SushiYOKOのシェフが毎朝つくっています。</p>
+        <div class="cta-row">
+          <a class="btn btn-red" href="tel:7709039348">電話で注文</a>
+          <a class="btn btn-ghost" href="#find">商品を見る</a>
+        </div>
+        <div class="meta-row">
+          <span><b>火〜日</b> ・月曜定休</span>
+          <span><b>8560 Holcomb Bridge Rd</b> ・アルファレッタ</span>
+        </div>
+      </div>
+      <div class="hero-photo reveal" role="button" tabindex="0" aria-label="開く：毎朝、つくりたて" data-open="story-chef">
+        <img src="https://sushiyokoatl.com/images/chef_tuna.jpeg" alt="SushiYOKOでまぐろを一本さばきながら笑顔を見せるシェフ・トモ" width="1750" height="2187" fetchpriority="high">
+        <div class="badge"><span><b>シェフ・トモ · 1996年から</b>日本料理ひとすじ35年以上</span><span class="plus" aria-hidden="true">+</span></div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- YEAR-END GARAPON RAFFLE (seasonal: hides itself after 12/31) -->
+  <section class="event-wrap" id="raffle" aria-labelledby="raffle-h" data-ends="2027-01-01T00:00:00-05:00">
+    <div class="wrap">
+      <div class="event reveal">
+        <div class="ev-art">
+          <div class="garapon" id="garapon" aria-hidden="true">
+            <svg viewBox="0 0 320 300" role="img" aria-hidden="true">
+              <defs>
+                <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3d27a"/><stop offset=".55" stop-color="#d9a441"/><stop offset="1" stop-color="#b37d22"/></linearGradient>
+                <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e7b862"/><stop offset="1" stop-color="#c48b33"/></linearGradient>
+              </defs>
+              <!-- stand -->
+              <path d="M160 140 L128 262 L146 262 L160 196 L174 262 L192 262 Z" fill="#e9e4da" stroke="#bdb4a6" stroke-width="2"/>
+              <!-- tray -->
+              <path d="M40 262 L280 262 L262 288 L58 288 Z" fill="url(#wood)"/>
+              <rect x="70" y="246" width="150" height="18" rx="4" fill="#f6efe4" stroke="#c48b33" stroke-width="3"/>
+              <circle cx="100" cy="255" r="7" fill="#c0392b"/><circle cx="122" cy="256" r="7" fill="#2e7d5b"/><circle cx="144" cy="255" r="7" fill="#3b5bdb"/>
+              <!-- drum + crank rotate together -->
+              <g class="drum">
+                <polygon points="160,40 217,63 240,120 217,177 160,200 103,177 80,120 103,63" fill="url(#gold)" stroke="#9a6a1a" stroke-width="3"/>
+                <polygon points="160,62 201,79 218,120 201,161 160,178 119,161 102,120 119,79" fill="none" stroke="#fff3c9" stroke-opacity=".55" stroke-width="3"/>
+                <g stroke="#9a6a1a" stroke-opacity=".35" stroke-width="2"><line x1="160" y1="40" x2="160" y2="200"/><line x1="80" y1="120" x2="240" y2="120"/><line x1="103" y1="63" x2="217" y2="177"/><line x1="217" y1="63" x2="103" y2="177"/></g>
+                <circle cx="160" cy="120" r="14" fill="#f6efe4" stroke="#9a6a1a" stroke-width="3"/>
+                <rect x="160" y="114" width="78" height="12" rx="6" fill="#8a5a17"/>
+                <rect x="230" y="96" width="14" height="40" rx="7" fill="#5b3a0e"/>
+              </g>
+              <!-- outlet + falling ball -->
+              <rect x="88" y="168" width="22" height="12" rx="4" fill="#9a6a1a"/>
+              <circle class="ball" id="gBall" cx="99" cy="182" r="9" fill="#d9a441" stroke="#9a6a1a" stroke-width="2"/>
+              <!-- confetti -->
+              <g class="confetti"><rect x="60" y="40" width="7" height="12" fill="#c0392b"/><rect x="250" y="30" width="7" height="12" fill="#d9a441"/><rect x="40" y="110" width="6" height="10" fill="#2e7d5b"/><rect x="270" y="150" width="6" height="10" fill="#c0392b"/><rect x="110" y="20" width="6" height="10" fill="#3b5bdb"/></g>
+            </svg>
+          </div>
+        </div>
+        <div class="ev-text">
+          <p class="ev-eyebrow">大好評！恒例 歳末大売り出し企画</p>
+          <h2 id="raffle-h"><span class="ev-jp">ガラポン抽選会</span><span class="ev-en">12/4スタート</span></h2>
+          <div class="prize"><span class="pz-label">特賞</span><b>$500</b><span class="pz-what">デルタ航空ギフトカード</span></div>
+          <ol class="steps">
+            <li>お店で<b>申し込みカードに記入</b>いただいた方には、補助券1枚プレゼント。</li>
+            <li><b>12/4から、お買い上げ$10につき補助券1枚</b>進呈。</li>
+            <li><b>補助券10枚で1回</b>ガラポンができます。抽選は<b>12/20〜12/31</b>、トマト2にて。</li>
+          </ol>
+          <p class="fine">購入は必須ではありません。購入により当選確率が上がることはありません。無料での参加方法はカスタマーサービスでご案内しています。</p>
+          <div class="cta-row"><a class="btn btn-light" href="https://www.instagram.com/sushiyoko_tomato2/" target="_blank" rel="noopener">最新情報はInstagramで</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUICK ACTIONS -->
+  <div class="wrap">
+    <nav class="quick reveal" aria-label="クイックメニュー">
+      <a class="q red" href="tel:7709039348"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg></span><b>電話で注文</b><small>(770) 903-9348</small></a>
+      <a class="q" href="#party"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg></span><b>パーティー寿司</b><small>盛り合わせ $40〜$200</small></a>
+      <a class="q" href="https://www.google.com/maps/search/?api=1&amp;query=8560+Holcomb+Bridge+Rd+Ste+108+Alpharetta+GA+30022" target="_blank" rel="noopener"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span><b>道順</b><small>Alpharetta, GA</small></a>
+      <a class="q" href="#visit"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><b>営業日</b><small>火〜日</small></a>
+      <a class="q" href="https://www.instagram.com/sushiyoko_tomato2/" target="_blank" rel="noopener"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></span><b>Instagram</b><small>今日の入荷情報</small></a>
+      <a class="q" href="https://sushiyokoatl.com/menu"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3v8a3 3 0 0 0 3 3v7M7 3v8M10 3v8a3 3 0 0 1-3 3M17 21V3c-2 0-4 3-4 7s2 4 4 4"/></svg></span><b>レストランメニュー</b><small>SushiYOKO</small></a>
+    </nav>
+  </div>
+
+  <!-- INTRO -->
+  <section class="block">
+    <div class="wrap reveal">
+      <p class="lead">トマト2は、アトランタからすぐ、ロズウェル地域にあるアルファレッタの日本食料品店です。SushiYOKOの日常版として、<em>気軽に買って帰れる本物の日本の味</em>をそろえています。</p>
+    </div>
+  </section>
+
+  <!-- WHAT YOU WILL FIND -->
+  <section class="block" id="find" aria-labelledby="find-h">
+    <div class="wrap">
+      <div class="head reveal">
+        <div>
+          <h2 id="find-h">取り扱い商品</h2>
+          <p>すぐ食べられる日本のお惣菜やお弁当、厳選した日本酒とワイン、そして普通のスーパーでは手に入らない輸入食材。リピーターに人気の品々をご紹介します。</p>
+        </div>
+      </div>
+      <div class="grid items">
+        <article class="card reveal" data-group="items" tabindex="0" role="button" aria-haspopup="dialog">
+          <div class="photo"><picture><source type="image/webp" srcset="../images/onigiri-720.webp 720w, ../images/onigiri-1400.webp 1400w" sizes="(max-width:760px) 50vw, (max-width:1000px) 33vw, 290px"><img src="../images/onigiri-1400.jpg" alt="トマト2の棚に並ぶおにぎり（スパイシーツナマヨ、明太子、うな玉など）" width="1400" height="1050" style="object-position:50% 60%" loading="lazy" decoding="async"></picture></div>
+          <div class="body"><span class="kicker">アトランタのおにぎり</span><h3>おにぎり</h3><p>定番の具を手で握ったおにぎり。毎朝つくりたてです。</p><span class="more">詳しく見る</span></div>
+          <div class="detail"><p>定番の具を手で握ったおにぎり。毎朝つくりたてです。アトランタで本物のおにぎりをお探しなら、ここです。</p></div>
+        </article>
+        <article class="card reveal" data-group="items" tabindex="0" role="button" aria-haspopup="dialog">
+          <div class="photo"><picture><source type="image/webp" srcset="../images/bento-720.webp 720w, ../images/bento-1400.webp 1400w" sizes="(max-width:760px) 50vw, (max-width:1000px) 33vw, 290px"><img src="../images/bento-1400.jpg" alt="トマト2の棚に並ぶお弁当（カレー弁当、焼き鮭弁当など）" width="1400" height="1050" style="object-position:55% 62%" loading="lazy" decoding="async"></picture></div>
+          <div class="body"><span class="kicker">テイクアウト</span><h3>お弁当</h3><p>レストランと同じ調理、同じ自家製ソースでつくるお弁当。</p><span class="more">詳しく見る</span></div>
+          <div class="detail"><p>レストランと同じ調理、同じ自家製ソースでつくるお弁当。日本のランチをそのままお持ち帰りいただけます。</p></div>
+        </article>
+        <article class="card reveal" data-group="items" tabindex="0" role="button" aria-haspopup="dialog">
+          <div class="photo"><picture><source type="image/webp" srcset="../images/egg-sando-720.webp 720w, ../images/egg-sando-1400.webp 1400w" sizes="(max-width:760px) 50vw, (max-width:1000px) 33vw, 290px"><img src="../images/egg-sando-1400.jpg" alt="やわらかいミルクパンの玉子サンド" width="1400" height="933" loading="lazy" decoding="async"></picture></div>
+          <div class="body"><span class="kicker">日本のサンドイッチ</span><h3>玉子サンド</h3><p>ふわふわのミルクパンに、濃厚な玉子サラダをはさんだ本格的な玉子サンド。</p><span class="more">詳しく見る</span></div>
+          <div class="detail"><p>ふわふわのミルクパンに、濃厚な玉子サラダをはさんだ本格的な玉子サンド。アトランタ周辺でも指折りの玉子サンドです。</p></div>
+        </article>
+        <article class="card reveal" data-group="items" tabindex="0" role="button" aria-haspopup="dialog">
+          <div class="photo"><picture><source type="image/webp" srcset="../images/fruit-sando-720.webp 720w, ../images/fruit-sando-1400.webp 1400w" sizes="(max-width:760px) 50vw, (max-width:1000px) 33vw, 290px"><img src="../images/fruit-sando-1400.jpg" alt="いちご・みかん・キウイのフルーツサンド" width="1400" height="933" loading="lazy" decoding="async"></picture></div>
+          <div class="body"><span class="kicker">日本のサンドイッチ</span><h3>フルーツサンド</h3><p>ふんわりした食パンに、新鮮なフルーツと甘さ控えめのクリーム。</p><span class="more">詳しく見る</span></div>
+          <div class="detail"><p>ふんわりした食パンに、新鮮なフルーツと甘さ控えめのクリーム。アルファレッタでつくる本格的なフルーツサンドです。</p></div>
+        </article>
+        <article class="card reveal" data-group="items" tabindex="0" role="button" aria-haspopup="dialog">
+          <div class="photo"><picture><source type="image/webp" srcset="../images/osozai-720.webp 720w, ../images/osozai-1400.webp 1400w" sizes="(max-width:760px) 50vw, (max-width:1000px) 33vw, 290px"><img src="../images/osozai-1400.jpg" alt="きんぴらごぼう、ほうれん草の白和えなどのお惣菜" width="1400" height="933" loading="lazy" decoding="async"></picture></div>
+          <div class="body"><span class="kicker">手づくり</span><h3>お惣菜</h3><p>シェフ・トモが毎朝つくる日替わりの家庭料理。</p><span class="more">詳しく見る</span></div>
+          <div class="detail"><p>シェフ・トモが毎朝つくる日替わりの家庭料理。その日のおいしい食材で内容が変わります。</p></div>
+        </article>
+        <article class="card reveal" data-group="items" tabindex="0" role="button" aria-haspopup="dialog">
+          <div class="photo"><picture><source type="image/webp" srcset="../images/sushi-720.webp 720w, ../images/sushi-1400.webp 1400w" sizes="(max-width:760px) 50vw, (max-width:1000px) 33vw, 290px"><img src="../images/sushi-1400.jpg" alt="トマト2のケースに並ぶ握り寿司の盛り合わせとミニちらし寿司" width="1400" height="1050" style="object-position:50% 62%" loading="lazy" decoding="async"></picture></div>
+          <div class="body"><span class="kicker">鮮魚</span><h3>刺身・寿司</h3><p>SushiYOKOのカウンターと同じ品質の魚でつくる、お持ち帰り用の刺身と寿司です。</p><span class="more">詳しく見る</span></div>
+          <div class="detail"><p>SushiYOKOのカウンターと同じ品質の魚でつくる、お持ち帰り用の刺身と寿司です。</p></div>
+        </article>
+        <article class="card reveal" data-group="items" tabindex="0" role="button" aria-haspopup="dialog">
+          <div class="photo"><picture><source type="image/webp" srcset="../images/sake-720.webp 720w, ../images/sake-1400.webp 1400w" sizes="(max-width:760px) 50vw, (max-width:1000px) 33vw, 290px"><img src="../images/sake-1400.jpg" alt="獺祭ブルー 純米大吟醸の棚" width="1400" height="933" loading="lazy" decoding="async"></picture></div>
+          <div class="body"><span class="kicker">お酒</span><h3>日本酒・日本ワイン</h3><p>夕食に合わせたい日本酒と日本ワインを厳選しています。</p><span class="more">詳しく見る</span></div>
+          <div class="detail"><p>夕食に合わせたい日本酒と日本ワインを、お酒好きのスタッフが厳選しています。</p></div>
+        </article>
+        <article class="card reveal" data-group="items" tabindex="0" role="button" aria-haspopup="dialog">
+          <div class="photo"><picture><source type="image/webp" srcset="../images/pantry-720.webp 720w, ../images/pantry-1400.webp 1400w" sizes="(max-width:760px) 50vw, (max-width:1000px) 33vw, 290px"><img src="../images/pantry-1400.jpg" alt="トマト2の輸入食材とお菓子の売り場" width="1400" height="933" loading="lazy" decoding="async"></picture></div>
+          <div class="body"><span class="kicker">日本から</span><h3>食料品・お菓子</h3><p>日本からの輸入食材、お菓子、季節の品。</p><span class="more">詳しく見る</span></div>
+          <div class="detail"><p>日本からの輸入食材やお菓子、季節の品。家で日本料理をつくるのに欠かせない定番がそろいます。</p></div>
+        </article>
+        <article class="card reveal" data-group="items" tabindex="0" role="button" aria-haspopup="dialog">
+          <div class="photo"><picture><source type="image/webp" srcset="../images/bread-720.webp 720w, ../images/bread-1400.webp 1400w" sizes="(max-width:760px) 50vw, 380px"><img src="../images/bread-1400.jpg" alt="La Petite Cuisine Bakeryの食パンとロールパン" width="1400" height="1050" loading="lazy" decoding="async"></picture></div>
+          <div class="body"><span class="kicker">ベーカリー</span><h3>食パン・パン</h3><p>La Petite Cuisine Bakeryの日本式食パン。やわらかく、ほんのり甘い味わいです。</p><span class="more">詳しく見る</span></div>
+          <div class="detail"><p>La Petite Cuisine Bakeryの日本式食パン。やわらかくほんのり甘く、毎日のトーストやサンドイッチにぴったりです。ふんわりしたロールパンもあります。</p></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- PARTY SUSHI -->
+  <section class="block" id="party" aria-labelledby="party-h">
+    <div class="wrap">
+      <div class="head reveal"><div><span class="eyebrow">ご注文受付中</span><h2 id="party-h">パーティー寿司</h2><p>盛り合わせを選んで、お電話でご注文ください。</p></div></div>
+      <div class="grid three">
+          <article class="card pcard reveal" data-group="party" data-add="p40" data-name="盛り合わせ 1" data-price="40" tabindex="0" role="button" aria-haspopup="dialog">
+            <div class="photo round"><picture><source type="image/webp" srcset="../images/party-40.webp?v=3"><img src="../images/party-40.jpg?v=3" alt="パーティー寿司 盛り合わせ P" width="1050" height="900" loading="lazy" decoding="async"></picture></div>
+            <div class="body"><span class="kicker">いなり・巻物</span><h3>盛り合わせ 1</h3><span class="price">$40</span><button class="add" type="button" data-quick="p40" aria-label="盛り合わせ 1 を注文に追加">追加</button></div>
+            <div class="detail"><p class="price-lg">$40</p><p>いなり、細巻き、玉子の握り。</p></div>
+          </article>
+          <article class="card pcard reveal" data-group="party" data-add="p60" data-name="盛り合わせ 2" data-price="60" tabindex="0" role="button" aria-haspopup="dialog">
+            <div class="photo round"><picture><source type="image/webp" srcset="../images/party-60.webp?v=2"><img src="../images/party-60.jpg?v=2" alt="パーティー寿司 盛り合わせ P" width="1050" height="900" loading="lazy" decoding="async"></picture></div>
+            <div class="body"><span class="kicker">握り・巻物</span><h3>盛り合わせ 2</h3><span class="price">$60</span><button class="add" type="button" data-quick="p60" aria-label="盛り合わせ 2 を注文に追加">追加</button></div>
+            <div class="detail"><p class="price-lg">$60</p><p>玉子・えび・サーモン・まぐろの握りと鉄火巻き。</p></div>
+          </article>
+          <article class="card pcard reveal" data-group="party" data-add="p75" data-name="盛り合わせ 3" data-price="75" tabindex="0" role="button" aria-haspopup="dialog">
+            <div class="photo round"><picture><source type="image/webp" srcset="../images/party-75.webp?v=2"><img src="../images/party-75.jpg?v=2" alt="パーティー寿司 盛り合わせ P" width="1050" height="900" loading="lazy" decoding="async"></picture></div>
+            <div class="body"><span class="kicker">握り・巻物</span><h3>盛り合わせ 3</h3><span class="price">$75</span><button class="add" type="button" data-quick="p75" aria-label="盛り合わせ 3 を注文に追加">追加</button></div>
+            <div class="detail"><p class="price-lg">$75</p><p>まぐろ・サーモン・白身・玉子の握りと鉄火巻き。</p></div>
+          </article>
+      </div>
+      <div class="grid two" style="margin-top:var(--gap)">
+          <article class="card pcard reveal" data-group="party" data-add="p185" data-name="盛り合わせ 4" data-price="185" tabindex="0" role="button" aria-haspopup="dialog">
+            <div class="photo box"><picture><source type="image/webp" srcset="../images/party-185.webp?v=2"><img src="../images/party-185.jpg?v=2" alt="パーティー寿司 盛り合わせ P" width="900" height="900" loading="lazy" decoding="async"></picture></div>
+            <div class="body"><span class="kicker">特上握り</span><h3>盛り合わせ 4</h3><span class="price">$185</span><button class="add" type="button" data-quick="p185" aria-label="盛り合わせ 4 を注文に追加">追加</button></div>
+            <div class="detail"><p class="price-lg">$185</p><p>まぐろ・サーモン・えびなど、特上握りの大きな箱。</p></div>
+          </article>
+          <article class="card pcard reveal" data-group="party" data-add="p200" data-name="盛り合わせ 5" data-price="200" tabindex="0" role="button" aria-haspopup="dialog">
+            <div class="photo box"><picture><source type="image/webp" srcset="../images/party-200.webp?v=2"><img src="../images/party-200.jpg?v=2" alt="パーティー寿司 盛り合わせ P" width="900" height="900" loading="lazy" decoding="async"></picture></div>
+            <div class="body"><span class="kicker">特上握り</span><h3>盛り合わせ 5</h3><span class="price">$200</span><button class="add" type="button" data-quick="p200" aria-label="盛り合わせ 5 を注文に追加">追加</button></div>
+            <div class="detail"><p class="price-lg">$200</p><p>まぐろ・甘えび・うになど、特上握りの大きな箱。</p></div>
+          </article>
+      </div>
+      <div class="order panel reveal" id="order" aria-live="polite">
+        <div class="order-head"><h3>ご注文内容</h3><span class="muted" id="oCount"></span></div>
+        <ul class="olist" id="oList"></ul>
+        <p class="oempty" id="oEmpty">まだ選ばれていません。盛り合わせの<b>追加</b>を押してください。</p>
+        <div class="ototal" id="oTotal" hidden><span>小計</span><b id="oSum"></b></div>
+        <p class="muted" id="oNote" style="margin:0 0 16px">この内容をお電話でお伝えください。</p>
+        <div class="cta-row" id="oBtns" hidden>
+          <a class="btn btn-red" href="tel:7709039348" id="oCall">電話で注文 · (770) 903-9348</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STORY -->
+  <section class="block" id="story" aria-labelledby="story-h">
+    <div class="wrap">
+      <div class="head reveal"><div><h2 id="story-h">毎朝、つくりたて</h2></div></div>
+      <div class="stack">
+        <article class="card feature reveal" id="story-chef" data-group="story" tabindex="0" role="button" aria-haspopup="dialog">
+          <div class="ph"><img src="https://sushiyokoatl.com/images/chef_tuna.jpeg" alt="SushiYOKOでまぐろを手にするシェフ・トモ" width="1750" height="2187" loading="lazy" decoding="async"></div>
+          <div class="body">
+            <span class="kicker">1996年から</span>
+            <h3>シェフ・トモ</h3>
+            <p>シェフ・トモは35年以上にわたり日本料理をつくり続け、1996年からSushiYOKOと日本食料品店トマト2を営んでいます。今も毎朝早起きして、店頭に並ぶお惣菜を手づくりし、棚のおにぎりやお弁当もこしらえています。</p>
+            <p class="pull">おにぎり、お弁当、サンド。SushiYOKOと同じキッチンで、毎朝つくりたてをご用意しています。</p>
+            <span class="more">詳しく見る</span>
+          </div>
+          <div class="detail" data-title="毎朝、つくりたて">
+            <p>シェフ・トモは35年以上にわたり日本料理をつくり続け、1996年からSushiYOKOと日本食料品店トマト2を営んでいます。今も毎朝早起きして、店頭に並ぶお惣菜を手づくりし、棚のおにぎりやお弁当もこしらえています。</p>
+            <p>トマト2は、それ自体が目的地になるお店です。ランチのテイクアウトに、食材の買い置きに、帰り道の夕食に。</p>
+            <p class="pull">おにぎり、お弁当、サンド。SushiYOKOと同じキッチンで、毎朝つくりたてをご用意しています。</p>
+          </div>
+        </article>
+        <article class="card feature sy reveal" data-group="story" tabindex="0" role="button" aria-haspopup="dialog">
+            <div class="ph"><picture><source type="image/webp" srcset="../images/sale-720.webp 720w, ../images/sale-1400.webp 1400w" sizes="(max-width:760px) 100vw, 640px"><img src="../images/sale-1400.jpg" alt="お〜いお茶、ポッキー、KIMINOゆずスパークリングなどのセール売り場" width="1400" height="933" loading="lazy" decoding="async" style="object-position:50% 50%"></picture></div>
+            <div class="body"><span class="kicker">ご案内</span><h3>地域にやさしい価格</h3><p>問屋さんで在庫が余ったときは、その分をお客様に還元しています。</p><span class="more">詳しく見る</span></div>
+            <div class="detail"><p>問屋さんで在庫が余ったときは、値上げをせず、その分をそのままお客様に還元しています。通ってくださる皆さんへの、ささやかな恩返しです。</p></div>
+          </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- VISIT -->
+  <section class="block" id="visit" aria-labelledby="visit-h">
+    <div class="wrap">
+      <div class="head reveal"><div><h2 id="visit-h">トマト2へのアクセス</h2></div></div>
+      <figure class="storefront reveal">
+        <picture><source type="image/webp" srcset="../images/storefront-900.webp 900w, ../images/storefront-1800.webp 1800w" sizes="(max-width:1180px) 100vw, 1100px"><img src="../images/storefront-1800.jpg" alt="8560 Holcomb Bridge RdにあるSushiYOKO & トマト2の外観" width="1800" height="1200" loading="lazy" decoding="async"></picture>
+        <figcaption><b>SushiYOKO &amp; Tomato2</b><span>8560 Holcomb Bridge Rd Ste 108 · Alpharetta</span></figcaption>
+      </figure>
+      <div class="visit">
+        <div class="panel reveal">
+          <h3>店舗情報</h3>
+          <dl class="info">
+            <div><dt>住所</dt><dd>8560 Holcomb Bridge Rd Ste 108<br>Alpharetta, GA 30022<br><a href="https://www.google.com/maps/search/?api=1&amp;query=8560+Holcomb+Bridge+Rd+Ste+108+Alpharetta+GA+30022" target="_blank" rel="noopener">道順を見る</a></dd></div>
+            <div><dt>営業日</dt><dd>火曜〜日曜<br>月曜定休</dd></div>
+            <div><dt>電話</dt><dd><a href="tel:7709039348">(770) 903-9348</a></dd></div>
+            <div><dt>SNS</dt><dd><a href="https://www.instagram.com/sushiyoko_tomato2/" target="_blank" rel="noopener">@sushiyoko_tomato2</a></dd></div>
+          </dl>
+        </div>
+        <div class="panel dark reveal">
+          <h3>ランチのテイクアウトに、帰り道の夕食に。</h3>
+          <p>トマト2は、それ自体が目的地になるお店です。ランチのテイクアウトに、食材の買い置きに、帰り道の夕食に。</p>
+          <div class="cta-row">
+            <a class="btn btn-red" href="tel:7709039348">電話で注文</a>
+            <a class="btn btn-light" href="tel:7709039348">電話する</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SUSHIYOKO -->
+  <section class="block" id="sushiyoko" aria-labelledby="sy-h">
+    <div class="wrap">
+      <div class="head reveal"><div><h2 id="sy-h">SushiYOKOのキッチンから</h2></div></div>
+      <article class="card feature sy reveal" data-group="sy" tabindex="0" role="button" aria-haspopup="dialog" data-link="https://sushiyokoatl.com/menu" data-link-label="メニューを見る">
+          <div class="ph"><picture><source type="image/webp" srcset="../images/sushiyoko-720.webp 720w, ../images/sushiyoko-1400.webp 1400w" sizes="(max-width:760px) 100vw, 640px"><img src="../images/sushiyoko-1400.jpg" alt="寿司カウンターのあるSushiYOKOの店内と、奥のトマト2" width="1400" height="1050" loading="lazy" decoding="async" style="object-position:50% 60%"></picture><span class="ph-title" lang="ja" aria-hidden="true">寿司横</span></div>
+          <div class="body"><span class="kicker">店内飲食</span><h3>レストラン SushiYOKO</h3><p>ランチセット、カツ、丼、麺類、寿司。メニューはこちらからご覧いただけます。</p><span class="more">詳しく見る</span></div>
+          <div class="detail"><p>ランチセット、カツ、丼、麺類、寿司。メニューはこちらからご覧いただけます。</p></div>
+        </article>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="brand" href="#top"><img src="https://sushiyokoatl.com/images/tomato2-SushiYOKO-logo.png" alt="" width="38" height="38" loading="lazy"><span>Tomato2<small>by SushiYOKO</small></span></a>
+        <p style="margin:0">8560 Holcomb Bridge Rd Ste 108, Alpharetta, GA 30022<br><a href="tel:7709039348">(770) 903-9348</a> · 火〜日 · 月曜定休</p>
+      </div>
+      <div>
+        <h4>SushiYOKO</h4>
+        <ul>
+          <li><a href="https://sushiyokoatl.com/">ホーム</a></li>
+          <li><a href="https://sushiyokoatl.com/story">ストーリー</a></li>
+          <li><a href="https://sushiyokoatl.com/menu">メニュー</a></li>
+          <li><a href="https://sushiyokoatl.com/omakase">おまかせ</a></li>
+          <li><a href="https://sushiyokoatl.com/#reviews">レビュー</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Tomato2</h4>
+        <ul>
+          <li><a href="tel:7709039348">電話で注文</a></li>
+          <li><a href="https://www.instagram.com/sushiyoko_tomato2/" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="#visit">アクセス</a></li>
+          <li><a href="https://sushiyokoatl.com/accessibility">アクセシビリティ</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copy"><span>© 2026 SushiYOKO · Tomato2 · 1996年からアトランタ都市圏の皆さまへ</span><span class="credit">Website designed &amp; developed by <a href="https://silverfoxpro.com/" target="_blank" rel="noopener"><span class="nw">Silver Fox Production ATL</span>, Inc.</a></span></div>
+  </div>
+</footer>
+
+<!-- card viewer -->
+<div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-labelledby="vTitle" aria-hidden="true">
+  <div class="scrim" id="scrim"></div>
+  <button class="arrow prev" id="prev" aria-label="前のカード"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+  <div class="sheet" id="sheet" tabindex="-1">
+    <div class="media" id="vMedia"></div>
+    <div class="content">
+      <span class="kicker" id="vKicker"></span>
+      <h3 id="vTitle"></h3>
+      <div id="vBody"></div>
+      <div class="btns" id="vBtns"></div>
+      <div class="count"><span id="vCount"></span><span class="dots" id="vDots"></span></div>
+    </div>
+  </div>
+  <button class="arrow next" id="next" aria-label="次のカード"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>
+</div>
+
+<script>
+(function(){
+  const root=document.documentElement, nav=document.getElementById('nav');
+  // keep content offset equal to the real header height (no double spacing)
+  const setNav=()=>root.style.setProperty('--nav-h',nav.offsetHeight+'px');
+  setNav(); new ResizeObserver(setNav).observe(nav);
+
+  // mobile drawer
+  const menuBtn=document.getElementById('menuBtn'), drawer=document.getElementById('drawer');
+  const setDrawer=o=>{drawer.classList.toggle('open',o);menuBtn.setAttribute('aria-expanded',o)};
+  menuBtn.addEventListener('click',()=>setDrawer(!drawer.classList.contains('open')));
+  drawer.addEventListener('click',e=>{if(e.target.closest('a'))setDrawer(false)});
+  document.addEventListener('click',e=>{if(drawer.classList.contains('open')&&!e.target.closest('#drawer,#menuBtn'))setDrawer(false)});
+
+  // scroll reveal
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  // ---------- card viewer ----------
+  const V=document.getElementById('viewer'), sheet=document.getElementById('sheet'), scrim=document.getElementById('scrim');
+  const vMedia=document.getElementById('vMedia'), vKicker=document.getElementById('vKicker'), vTitle=document.getElementById('vTitle'), vBody=document.getElementById('vBody'), vBtns=document.getElementById('vBtns'), vCount=document.getElementById('vCount'), vDots=document.getElementById('vDots');
+  const prevB=document.getElementById('prev'), nextB=document.getElementById('next');
+  // make animation callbacks reliable even when the tab is throttled
+  const _anim=sheet.animate.bind(sheet);
+  sheet.animate=(k,o)=>{const a=_anim(k,o);let fn=null,done=0;const g=()=>{if(done||!fn)return;done=1;fn.call(a)};
+    Object.defineProperty(a,'onfinish',{configurable:true,set(f){fn=f;a.addEventListener('finish',g);setTimeout(g,((o&&o.duration)||0)+120)},get(){return fn}});return a};
+  const IG='https://www.instagram.com/sushiyoko_tomato2/';
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const xSvg='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+  let list=[], idx=0, openEl=null, busy=false, lastFocus=null;
+
+  function fill(card){
+    const art=card.querySelector('.art'), img=card.querySelector('img');
+    vMedia.innerHTML='';
+    if(img){const i=document.createElement('img');i.src=(img.currentSrc||img.src).replace('-720.webp','-1400.webp');i.alt=img.alt;const w=+img.getAttribute('width'),ht=+img.getAttribute('height');if(w>=ht){i.style.aspectRatio=w+'/'+ht;i.style.objectPosition='50% 50%'}vMedia.appendChild(i)}
+    else if(art){vMedia.appendChild(art.cloneNode(true))}
+    // close button always sits on the top-right of this card's photo
+    const x=document.createElement('button');x.className='x';x.setAttribute('aria-label','閉じる');x.innerHTML=xSvg;x.addEventListener('click',close);
+    vMedia.appendChild(x);
+    if(matchMedia('(max-width:760px)').matches){const g=document.createElement('span');g.className='grab';vMedia.appendChild(g)}
+    vKicker.textContent=card.querySelector('.kicker')?.textContent||'';
+    const d=card.querySelector('.detail');
+    vTitle.innerHTML=d.dataset.title||card.querySelector('h3').innerHTML;
+    vBody.innerHTML=d.innerHTML;
+    const btn=(href,label,cls,ext)=>`<a class="btn ${cls}" href="${href}"${ext?' target="_blank" rel="noopener"':''}>${label}</a>`;
+    let b='';
+    if(card.dataset.link) b+=btn(card.dataset.link,card.dataset.linkLabel+' →','btn-red',false);
+    if(card.dataset.add) b+=`<button class="btn btn-red" type="button" data-modal-add="${card.dataset.add}">注文に追加 · $${card.dataset.price}</button>`+(cart[card.dataset.add]?`<a class="btn btn-ghost" href="#order">注文を見る（${cart[card.dataset.add]}）</a>`:'');
+    vBtns.innerHTML=b; vBtns.hidden=!b;
+    vCount.textContent=(idx+1)+' / '+list.length;
+    vDots.innerHTML=list.map((_,i)=>`<i class="${i===idx?'on':''}"></i>`).join('');
+    prevB.disabled=idx===0; nextB.disabled=idx===list.length-1;
+    sheet.scrollTop=0;
+  }
+  function flipFrom(rectA){
+    const rectB=sheet.getBoundingClientRect();
+    const sx=rectA.width/rectB.width, sy=rectA.height/rectB.height;
+    const dx=rectA.left-rectB.left, dy=rectA.top-rectB.top;
+    return `translate(${dx}px,${dy}px) scale(${sx},${sy})`;
+  }
+  function open(card){
+    if(busy||V.classList.contains('on'))return;
+    const g=card.dataset.group; list=[...document.querySelectorAll(`.card[data-group="${g}"]`)]; idx=list.indexOf(card); openEl=card; lastFocus=document.activeElement;
+    fill(card);
+    root.style.overflow='hidden';
+    V.classList.add('on'); V.setAttribute('aria-hidden','false');
+    requestAnimationFrame(()=>V.classList.add('shown'));
+    if(!reduce){
+      busy=true;
+      const a=sheet.animate([{transform:flipFrom(card.getBoundingClientRect()),opacity:.6,borderRadius:'22px'},{transform:'none',opacity:1,borderRadius:'26px'}],{duration:480,easing:'cubic-bezier(.2,.8,.2,1)'});
+      a.onfinish=()=>busy=false;
+    }
+    sheet.focus({preventScroll:true});
+  }
+  function close(){
+    if(!V.classList.contains('on'))return;
+    if(busy){setTimeout(close,120);return}
+    const target=list[idx]; V.classList.remove('shown');
+    const done=()=>{V.classList.remove('on');V.setAttribute('aria-hidden','true');root.style.overflow='';sheet.style.transform='';busy=false;(target||lastFocus)?.focus?.({preventScroll:true})};
+    if(reduce){done();return}
+    busy=true;
+    const r=target.getBoundingClientRect();
+    const onScreen=r.bottom>0&&r.top<innerHeight;
+    const cur=getComputedStyle(sheet).transform; const from=cur==='none'?'none':cur;
+    const to=onScreen?flipFrom(r):'translateY(40px) scale(.94)';
+    sheet.animate([{transform:from,opacity:1},{transform:to,opacity:onScreen?.4:0}],{duration:380,easing:'cubic-bezier(.4,0,.2,1)',fill:'forwards'}).onfinish=function(){this.cancel();done()};
+  }
+  function go(d){
+    const n=idx+d; if(busy||n<0||n>=list.length){bounce(d);return}
+    busy=true;
+    const out=sheet.animate([{transform:sheet.style.transform||'none',opacity:1},{transform:`translateX(${-d*60}px)`,opacity:0}],{duration:170,easing:'ease-in',fill:'forwards'});
+    out.onfinish=()=>{
+      idx=n; fill(list[idx]); out.cancel(); sheet.style.transform='';
+      sheet.animate([{transform:`translateX(${d*60}px)`,opacity:0},{transform:'none',opacity:1}],{duration:260,easing:'cubic-bezier(.2,.8,.2,1)'}).onfinish=()=>busy=false;
+      // keep the grid under the viewer in sync so closing returns to the right card
+      list[idx].scrollIntoView({block:'nearest',behavior:'instant'});
+    };
+  }
+  function bounce(d){ if(busy)return; sheet.animate([{transform:'none'},{transform:`translateX(${-d*14}px)`},{transform:'none'}],{duration:260,easing:'ease-out'}); sheet.style.transform='' }
+
+  document.querySelectorAll('.card[data-group]').forEach(c=>{
+    c.addEventListener('click',e=>{if(e.target.closest('a,button.add'))return;open(c)});
+    c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open(c)}});
+  });
+  document.querySelectorAll('[data-open]').forEach(el=>{
+    const t=()=>open(document.getElementById(el.dataset.open));
+    el.addEventListener('click',t); el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();t()}});
+  });
+  // outside click/tap closes
+  V.addEventListener('click',e=>{if(!e.target.closest('.sheet,.arrow'))close()});
+  prevB.addEventListener('click',()=>go(-1)); nextB.addEventListener('click',()=>go(1));
+  document.addEventListener('keydown',e=>{
+    if(!V.classList.contains('on'))return;
+    if(e.key==='Escape')close(); else if(e.key==='ArrowLeft')go(-1); else if(e.key==='ArrowRight')go(1);
+    else if(e.key==='Tab'){const f=[...V.querySelectorAll('button:not([disabled]),a[href]')].filter(x=>x.offsetParent);if(!f.length)return;const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}
+  });
+  // nav links close the viewer first
+  nav.addEventListener('click',e=>{if(e.target.closest('a')&&V.classList.contains('on'))close()});
+
+  // touch gestures: horizontal = switch cards, downward at top of content = close.
+  // Normal vertical scrolling inside the card is left to the browser.
+  let sx=0,sy=0,axis=null,dx=0,dy=0,startTop=0,t0=0;
+  sheet.addEventListener('touchstart',e=>{if(busy||e.touches.length>1)return;const t=e.touches[0];sx=t.clientX;sy=t.clientY;axis=null;dx=dy=0;startTop=sheet.scrollTop;t0=Date.now()},{passive:true});
+  sheet.addEventListener('touchmove',e=>{
+    if(busy||e.touches.length>1)return; const t=e.touches[0]; dx=t.clientX-sx; dy=t.clientY-sy;
+    if(!axis){ if(Math.abs(dx)<8&&Math.abs(dy)<8)return;
+      if(Math.abs(dx)>Math.abs(dy)*1.2) axis='x';
+      else if(dy>0&&startTop<=0&&sheet.scrollTop<=0) axis='y';
+      else axis='scroll';
+    }
+    if(axis==='x'){e.preventDefault();const edge=(idx===0&&dx>0)||(idx===list.length-1&&dx<0);sheet.style.transform=`translateX(${edge?dx*.25:dx}px) rotate(${dx*.012}deg)`}
+    else if(axis==='y'){e.preventDefault();const y=Math.max(0,dy);sheet.style.transform=`translateY(${y}px) scale(${1-Math.min(y,400)/2400})`;scrim.style.opacity=String(1-Math.min(y,400)/600)}
+  },{passive:false});
+  sheet.addEventListener('touchend',()=>{
+    const fast=Date.now()-t0<250;
+    if(axis==='x'){
+      const d=dx<0?1:-1, n=idx+d;
+      if((Math.abs(dx)>70||(fast&&Math.abs(dx)>30))&&n>=0&&n<list.length){
+        busy=true; const w=sheet.offsetWidth;
+        sheet.animate([{transform:sheet.style.transform},{transform:`translateX(${-d*w}px)`,opacity:.3}],{duration:200,easing:'ease-in',fill:'forwards'}).onfinish=function(){
+          idx=n; fill(list[idx]); this.cancel(); sheet.style.transform='';
+          sheet.animate([{transform:`translateX(${d*w*.6}px)`,opacity:.3},{transform:'none',opacity:1}],{duration:300,easing:'cubic-bezier(.2,.8,.2,1)'}).onfinish=()=>busy=false;
+          list[idx].scrollIntoView({block:'nearest',behavior:'instant'});
+        };
+      } else springBack();
+    } else if(axis==='y'){
+      scrim.style.opacity='';
+      if(dy>110||(fast&&dy>40)){close()} else springBack();
+    }
+    axis=null;
+  });
+
+
+  // ---------- year-end raffle ----------
+  const raffle=document.getElementById('raffle');
+  if(raffle){
+    if(Date.now()>=Date.parse(raffle.dataset.ends)){raffle.remove();document.querySelectorAll('a[href="#raffle"]').forEach(a=>a.closest('li')?a.closest('li').remove():a.remove())}
+  }
+
+  // ---------- party sushi order ----------
+  const PL={};document.querySelectorAll('.pcard').forEach(c=>PL[c.dataset.add]={name:c.dataset.name,price:+c.dataset.price});
+  let cart={};try{cart=JSON.parse(localStorage.getItem('t2cart')||'{}')}catch(e){cart={}}
+  const save=()=>{try{localStorage.setItem('t2cart',JSON.stringify(cart))}catch(e){}};
+  const $=id=>document.getElementById(id);
+  const money=n=>'$'+n.toLocaleString('en-US');
+  function render(){
+    const ids=Object.keys(cart).filter(k=>cart[k]>0&&PL[k]);
+    $('oList').innerHTML=ids.map(k=>`<li><span class="nm">${PL[k].name}<small>${money(PL[k].price)} / 1つ</small></span><span class="qty"><button type="button" data-dec="${k}" aria-label="${PL[k].name}を1つ減らす">−</button><span>${cart[k]}</span><button type="button" data-inc="${k}" aria-label="${PL[k].name}を1つ増やす">+</button></span><span class="lt">${money(PL[k].price*cart[k])}</span></li>`).join('');
+    const n=ids.reduce((a,k)=>a+cart[k],0), sum=ids.reduce((a,k)=>a+cart[k]*PL[k].price,0);
+    $('oEmpty').hidden=n>0;$('oTotal').hidden=n===0;$('oNote').hidden=n===0;$('oBtns').hidden=n===0;
+    $('oSum').textContent=money(sum)+'＋税';$('oCount').textContent=n?'計'+n+'点':'';
+    document.querySelectorAll('.pcard').forEach(c=>{const q=cart[c.dataset.add]||0,b=c.querySelector('.add');b.textContent=q?'追加済み · '+q:'追加';b.classList.toggle('done',q>0)});
+    save();
+  }
+  function add(k,d){cart[k]=Math.max(0,(cart[k]||0)+d);if(!cart[k])delete cart[k];render()}
+  document.addEventListener('click',e=>{
+    const q=e.target.closest('[data-quick]');if(q){e.stopPropagation();add(q.dataset.quick,1);return}
+    const i=e.target.closest('[data-inc]');if(i){add(i.dataset.inc,1);return}
+    const d=e.target.closest('[data-dec]');if(d){add(d.dataset.dec,-1);return}
+    const m=e.target.closest('[data-modal-add]');if(m){add(m.dataset.modalAdd,1);m.textContent='追加しました ✓ · 計'+cart[m.dataset.modalAdd]+'点';setTimeout(()=>{if(V.classList.contains('on'))fill(list[idx])},900);return}
+    if(e.target.closest('#vBtns a[href="#order"]'))close();
+  },true);
+  render();
+
+  function springBack(){const from=sheet.style.transform;sheet.style.transform='';if(from)sheet.animate([{transform:from},{transform:'none'}],{duration:320,easing:'cubic-bezier(.2,.8,.2,1)'})}
+})();
+</script>
+</body>
+</html>

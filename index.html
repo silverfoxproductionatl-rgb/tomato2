@@ -7,6 +7,9 @@
 <meta name="description" content="Tomato2 is a family-run Japanese grocery in Alpharetta, GA, inside Roswell and minutes from Atlanta. Fresh onigiri, bento boxes, egg sando (tamago sando), fruit sando, sashimi, sake, and imported Japanese goods, made each morning by Chef Tomo of SushiYOKO.">
 <meta name="theme-color" content="#f4efe7">
 <link rel="canonical" href="https://tomato-2.com/">
+<link rel="alternate" hreflang="en" href="https://tomato-2.com/">
+<link rel="alternate" hreflang="ja" href="https://tomato-2.com/ja/">
+<link rel="alternate" hreflang="x-default" href="https://tomato-2.com/">
 <meta property="og:url" content="https://tomato-2.com/">
 <meta property="og:type" content="business.business">
 <meta property="og:title" content="Tomato2 | Japanese Grocery near Atlanta – Onigiri, Bento &amp; Sandos">
@@ -88,6 +91,11 @@ a{color:inherit}
 .links a.nav-event{color:#8e211a;font-weight:600}
 .links a.nav-event::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#c0392b;margin-right:6px;vertical-align:middle;animation:gp-bob 2s infinite}
 .actions{display:flex;gap:8px;align-items:center}
+.lang{display:flex;align-items:center;gap:2px;font-size:12.5px;font-weight:600;letter-spacing:.06em;margin-right:6px}
+.lang a{text-decoration:none;color:var(--muted);padding:6px 4px;border-radius:6px}
+.lang a[aria-current]{color:var(--ink)}
+.lang a:hover{color:var(--red)}
+.lang span{color:var(--line);color:rgba(31,29,27,.25)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;border:0;cursor:pointer;font-family:inherit;transition:transform .2s var(--ease),background .2s,box-shadow .2s;white-space:nowrap}
 .btn:active{transform:scale(.97)}
 .btn-red{background:var(--ink);color:#fff;box-shadow:none}
@@ -111,6 +119,7 @@ a{color:inherit}
 }
 @media (max-width:420px){ .brand small{display:none} .nav .btn{padding:0 13px} }
 
+@media (max-width:480px){.lang{margin-right:0;font-size:11.5px}.lang a{padding:6px 2px}.nav .btn{padding:0 12px;font-size:13px}.brand{font-size:20px;gap:8px}.brand img{width:34px;height:34px}.nav-in{gap:8px}.icon-btn{width:38px;height:38px}}
 /* ---------- hero ---------- */
 .hero{padding-top:clamp(18px,3.5vw,40px);padding-bottom:clamp(28px,5vw,56px)}
 .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(20px,4vw,48px);align-items:center}
@@ -340,6 +349,7 @@ footer h4{color:#fff;margin:0 0 12px;font-size:12px;letter-spacing:.12em;text-tr
 .steps{list-style:none;counter-reset:s;margin:0 0 18px;padding:0;display:grid;gap:10px}
 .steps li{counter-increment:s;position:relative;padding-left:38px;font-size:15px;line-height:1.45}
 .steps li::before{content:counter(s);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;background:#f3d27a;color:#6e1a12;font-weight:800;font-size:13px;display:grid;place-items:center}
+.fine{font-size:12.5px;line-height:1.5;color:rgba(255,248,236,.8);margin:0 0 16px;max-width:46em}
 .steps li span{display:block;font-size:12.5px;color:rgba(255,248,236,.72);margin-top:2px}
 @media (max-width:760px){.event{grid-template-columns:1fr}.garapon{max-width:300px}}
 @media (prefers-reduced-motion:reduce){.garapon .drum,.garapon .ball,.garapon .confetti rect,.tap{animation:none!important}.garapon .ball{opacity:1;transform:translate(40px,62px)}}
@@ -407,9 +417,8 @@ footer h4{color:#fff;margin:0 0 12px;font-size:12px;letter-spacing:.12em;text-tr
       <li><a href="#sushiyoko">SushiYOKO</a></li>
     </ul>
     <div class="actions">
-      <a class="btn btn-ghost" href="tel:7709039348">(770) 903-9348</a>
-      <a class="icon-btn call-mini" href="tel:7709039348" aria-label="Call Tomato2 at (770) 903-9348"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></a>
-      <a class="btn btn-red" href="https://cash.app/order/$sushiyokotomato" target="_blank" rel="noopener">Order Online</a>
+      <div class="lang" aria-label="Language"><a href="./" aria-current="true" lang="en">ENG</a><span aria-hidden="true">/</span><a href="ja/" lang="ja" hreflang="ja">JAP</a></div>
+            <a class="btn btn-red" href="tel:7709039348">Call to Order</a>
       <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></svg></button>
     </div>
   </div>
@@ -433,7 +442,7 @@ footer h4{color:#fff;margin:0 0 12px;font-size:12px;letter-spacing:.12em;text-tr
         <h1>Tomato2<span class="dot">.</span></h1>
         <p class="sub">Atlanta's home for fresh onigiri, bento boxes, and Japanese sandos. Made every morning by the chef behind SushiYOKO.</p>
         <div class="cta-row">
-          <a class="btn btn-red" href="https://cash.app/order/$sushiyokotomato" target="_blank" rel="noopener">Order Online</a>
+          <a class="btn btn-red" href="tel:7709039348">Call to Order</a>
           <a class="btn btn-ghost" href="#find">See what's here</a>
         </div>
         <div class="meta-row">
@@ -484,14 +493,15 @@ footer h4{color:#fff;margin:0 0 12px;font-size:12px;letter-spacing:.12em;text-tr
           </div>
         </div>
         <div class="ev-text">
-          <p class="ev-eyebrow"><span lang="ja">大好評！恒例 歳末大売り出し企画</span> · Year-End Event</p>
-          <h2 id="raffle-h"><span lang="ja" class="ev-jp">ガラポン抽選会</span><span class="ev-en">Year-End Garapon Raffle</span></h2>
-          <div class="prize"><span class="pz-label">Grand Prize <span lang="ja">特賞</span></span><b>$500</b><span class="pz-what">Delta Air Lines gift card<br><span lang="ja">デルタ航空ギフトカード</span></span></div>
+          <p class="ev-eyebrow">Our Traditional Year-End Big Sale!!</p>
+          <h2 id="raffle-h"><span class="ev-jp">Garapon Raffle</span><span class="ev-en">From December 4</span></h2>
+          <div class="prize"><span class="pz-label">Grand Prize</span><b>$500</b><span class="pz-what">Delta Gift Card</span></div>
           <ol class="steps">
-            <li><b>Fill out an entry card in store</b> and get 1 raffle ticket.<span lang="ja">お店で申し込みカードに記入いただいた方には補助券1枚プレゼント</span></li>
-            <li><b>From 12/4, 1 ticket for every $10</b> you spend.<span lang="ja">12/4からお買い上げ$10につき1枚補助券進呈</span></li>
-            <li><b>10 tickets = 1 spin.</b> Spin the garapon <b>12/20 – 12/31</b> at Tomato2.<span lang="ja">補助券10枚で1回ガラポン。抽選は12/20から12/31までトマト2にて</span></li>
+            <li><b>For every $10 purchase</b>, you will receive 1 raffle stamp.</li>
+            <li><b>Collect 10 stamps</b> to play one Garapon draw.</li>
+            <li><b>Drawing period: December 20 – 31</b> at Tomato2.</li>
           </ol>
+          <p class="fine">No purchase necessary. Purchase does not increase chances of winning. Free entry method available at customer service.</p>
           <div class="cta-row"><a class="btn btn-light" href="https://www.instagram.com/sushiyoko_tomato2/" target="_blank" rel="noopener">Check Instagram for updates</a></div>
         </div>
       </div>
@@ -501,8 +511,8 @@ footer h4{color:#fff;margin:0 0 12px;font-size:12px;letter-spacing:.12em;text-tr
   <!-- QUICK ACTIONS -->
   <div class="wrap">
     <nav class="quick reveal" aria-label="Quick actions">
-      <a class="q red" href="https://cash.app/order/$sushiyokotomato" target="_blank" rel="noopener"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg></span><b>Order Online</b><small>Pick up in store</small></a>
-      <a class="q" href="tel:7709039348"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span><b>Call Us</b><small>(770) 903-9348</small></a>
+      <a class="q red" href="tel:7709039348"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg></span><b>Call to Order</b><small>(770) 903-9348</small></a>
+      <a class="q" href="#party"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg></span><b>Party Sushi</b><small>Platters $40–$200</small></a>
       <a class="q" href="https://www.google.com/maps/search/?api=1&amp;query=8560+Holcomb+Bridge+Rd+Ste+108+Alpharetta+GA+30022" target="_blank" rel="noopener"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span><b>Directions</b><small>Alpharetta, GA</small></a>
       <a class="q" href="#visit"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><b>Hours</b><small>Tue–Sun</small></a>
       <a class="q" href="https://www.instagram.com/sushiyoko_tomato2/" target="_blank" rel="noopener"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></span><b>Instagram</b><small>What's fresh today</small></a>
@@ -674,7 +684,7 @@ footer h4{color:#fff;margin:0 0 12px;font-size:12px;letter-spacing:.12em;text-tr
           <h3>Lunch to go, or dinner on the way home.</h3>
           <p>Tomato2 is a destination of its own. Come for lunch to go, stock the pantry, or pick up dinner on the way home.</p>
           <div class="cta-row">
-            <a class="btn btn-red" href="https://cash.app/order/$sushiyokotomato" target="_blank" rel="noopener">Order Online</a>
+            <a class="btn btn-red" href="tel:7709039348">Call to Order</a>
             <a class="btn btn-light" href="tel:7709039348">Call Us</a>
           </div>
         </div>
@@ -715,7 +725,7 @@ footer h4{color:#fff;margin:0 0 12px;font-size:12px;letter-spacing:.12em;text-tr
       <div>
         <h4>Tomato2</h4>
         <ul>
-          <li><a href="https://cash.app/order/$sushiyokotomato" target="_blank" rel="noopener">Order Online</a></li>
+          <li><a href="tel:7709039348">Call to Order</a></li>
           <li><a href="https://www.instagram.com/sushiyoko_tomato2/" target="_blank" rel="noopener">Instagram</a></li>
           <li><a href="#visit">Visit</a></li>
           <li><a href="https://sushiyokoatl.com/accessibility">Accessibility</a></li>
@@ -769,7 +779,7 @@ footer h4{color:#fff;margin:0 0 12px;font-size:12px;letter-spacing:.12em;text-tr
   const _anim=sheet.animate.bind(sheet);
   sheet.animate=(k,o)=>{const a=_anim(k,o);let fn=null,done=0;const g=()=>{if(done||!fn)return;done=1;fn.call(a)};
     Object.defineProperty(a,'onfinish',{configurable:true,set(f){fn=f;a.addEventListener('finish',g);setTimeout(g,((o&&o.duration)||0)+120)},get(){return fn}});return a};
-  const ORDER='https://cash.app/order/$sushiyokotomato', IG='https://www.instagram.com/sushiyoko_tomato2/';
+  const IG='https://www.instagram.com/sushiyoko_tomato2/';
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const xSvg='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
   let list=[], idx=0, openEl=null, busy=false, lastFocus=null;
