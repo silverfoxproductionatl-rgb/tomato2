@@ -44,10 +44,10 @@
     "postalCode": "30022",
     "addressCountry": "US"
   },
-  "openingHoursSpecification": [{
-    "@type": "OpeningHoursSpecification",
-    "dayOfWeek": ["Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"]
-  }],
+  "openingHoursSpecification": [
+    {"@type": "OpeningHoursSpecification","dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens": "10:00","closes": "20:00"},
+    {"@type": "OpeningHoursSpecification","dayOfWeek": "Sunday","opens": "10:00","closes": "18:00"}
+  ],
   "sameAs": ["https://www.instagram.com/sushiyoko_tomato2/"],
   "parentOrganization": {"@type": "Restaurant", "name": "SushiYOKO", "url": "https://sushiyokoatl.com/"}
 }
@@ -417,6 +417,20 @@ footer h4{color:#fff;margin:0 0 12px;font-size:12px;letter-spacing:.12em;text-tr
 @keyframes i-end{to{visibility:hidden;pointer-events:none}}
 @keyframes i-fade{to{opacity:0;visibility:hidden;pointer-events:none}}
 
+
+/* open-now badge */
+.openbadge{display:inline-flex;align-items:center;gap:7px;padding:5px 11px 5px 9px;border-radius:999px;background:#e8f1e6;color:#2d5a2a;font-weight:600;font-size:13px;line-height:1.2}
+.openbadge i{width:8px;height:8px;border-radius:50%;background:#3c9a3a;box-shadow:0 0 0 0 rgba(60,154,58,.5);animation:ob-pulse 2s infinite}
+.openbadge.soon{background:#fdf0dc;color:#8a5208}.openbadge.soon i{background:#e09a26;box-shadow:none;animation:none}
+.openbadge.closed{background:#f3e6e4;color:#8e211a}.openbadge.closed i{background:#c0392b;box-shadow:none;animation:none}
+.openbadge.sm{margin-top:10px}
+@keyframes ob-pulse{70%{box-shadow:0 0 0 7px rgba(60,154,58,0)}100%{box-shadow:0 0 0 0 rgba(60,154,58,0)}}
+.hrs{border-collapse:collapse;font-size:15px}
+.hrs th{text-align:left;font-weight:600;padding:2px 16px 2px 0;vertical-align:top;white-space:nowrap}
+.hrs td{padding:2px 0}
+.sheet .hrs{margin:4px 0 6px}
+@media (prefers-reduced-motion:reduce){.openbadge i{animation:none}}
+
 /* reveal */
 .reveal{opacity:0;transform:translateY(22px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
 .reveal.in{opacity:1;transform:none}
@@ -524,7 +538,7 @@ footer h4{color:#fff;margin:0 0 12px;font-size:12px;letter-spacing:.12em;text-tr
           <a class="btn btn-ghost" href="#find">商品を見る</a>
         </div>
         <div class="meta-row">
-          <span><b>火〜日</b> ・月曜定休</span>
+          <span class="openbadge" id="openBadge" hidden><i></i><span></span></span><span><b>月〜土</b> 10:00〜20:00 · <b>日</b> 10:00〜18:00</span>
           <span><b>8560 Holcomb Bridge Rd</b> ・アルファレッタ</span>
         </div>
       </div>
@@ -592,7 +606,7 @@ footer h4{color:#fff;margin:0 0 12px;font-size:12px;letter-spacing:.12em;text-tr
       <a class="q red" href="tel:7709039348"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg></span><b>電話で注文</b><small>(770) 903-9348</small></a>
       <a class="q" href="#party"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg></span><b>パーティー寿司</b><small>盛り合わせ $40〜$200</small></a>
       <a class="q" href="https://www.google.com/maps/search/?api=1&amp;query=8560+Holcomb+Bridge+Rd+Ste+108+Alpharetta+GA+30022" target="_blank" rel="noopener"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span><b>道順</b><small>Alpharetta, GA</small></a>
-      <a class="q" href="#visit"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><b>営業日</b><small>火〜日</small></a>
+      <a class="q" href="#visit"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><b>営業時間</b><small id="qHours">年中無休</small></a>
       <a class="q" href="https://www.instagram.com/sushiyoko_tomato2/" target="_blank" rel="noopener"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></span><b>Instagram</b><small>今日の入荷情報</small></a>
       <a class="q" href="https://sushiyokoatl.com/menu"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3v8a3 3 0 0 0 3 3v7M7 3v8M10 3v8a3 3 0 0 1-3 3M17 21V3c-2 0-4 3-4 7s2 4 4 4"/></svg></span><b>レストランメニュー</b><small>SushiYOKO</small></a>
     </nav>
@@ -753,7 +767,7 @@ footer h4{color:#fff;margin:0 0 12px;font-size:12px;letter-spacing:.12em;text-tr
           <h3>店舗情報</h3>
           <dl class="info">
             <div><dt>住所</dt><dd>8560 Holcomb Bridge Rd Ste 108<br>Alpharetta, GA 30022<br><a href="https://www.google.com/maps/search/?api=1&amp;query=8560+Holcomb+Bridge+Rd+Ste+108+Alpharetta+GA+30022" target="_blank" rel="noopener">道順を見る</a></dd></div>
-            <div><dt>営業日</dt><dd>火曜〜日曜<br>月曜定休</dd></div>
+            <div><dt>営業時間</dt><dd><table class="hrs"><tr><th>月〜土</th><td>10:00〜20:00</td></tr><tr><th>日曜</th><td>10:00〜18:00</td></tr></table><span class="openbadge sm" data-open-badge hidden><i></i><span></span></span></dd></div>
             <div><dt>電話</dt><dd><a href="tel:7709039348">(770) 903-9348</a></dd></div>
             <div><dt>SNS</dt><dd><a href="https://www.instagram.com/sushiyoko_tomato2/" target="_blank" rel="noopener">@sushiyoko_tomato2</a></dd></div>
           </dl>
@@ -776,8 +790,8 @@ footer h4{color:#fff;margin:0 0 12px;font-size:12px;letter-spacing:.12em;text-tr
       <div class="head reveal"><div><h2 id="sy-h">SushiYOKOのキッチンから</h2></div></div>
       <article class="card feature sy reveal" data-group="sy" tabindex="0" role="button" aria-haspopup="dialog" data-link="https://sushiyokoatl.com/menu" data-link-label="メニューを見る">
           <div class="ph"><picture><source type="image/webp" srcset="../images/sushiyoko-720.webp 720w, ../images/sushiyoko-1400.webp 1400w" sizes="(max-width:760px) 100vw, 640px"><img src="../images/sushiyoko-1400.jpg" alt="寿司カウンターのあるSushiYOKOの店内と、奥のトマト2" width="1400" height="1050" loading="lazy" decoding="async" style="object-position:50% 60%"></picture><span class="ph-title" lang="ja" aria-hidden="true">寿司横</span></div>
-          <div class="body"><span class="kicker">店内飲食</span><h3>レストラン SushiYOKO</h3><p>ランチセット、カツ、丼、麺類、寿司。メニューはこちらからご覧いただけます。</p><span class="more">詳しく見る</span></div>
-          <div class="detail"><p>ランチセット、カツ、丼、麺類、寿司。メニューはこちらからご覧いただけます。</p></div>
+          <div class="body"><span class="kicker">店内飲食</span><h3>レストラン SushiYOKO</h3><p>ランチセット、カツ、丼、麺類、寿司。火〜日、ランチとディナー営業。</p><span class="more">詳しく見る</span></div>
+          <div class="detail"><p>ランチセット、カツ、丼、麺類、寿司。メニューはこちらからご覧いただけます。</p><p><b>SushiYOKOの営業時間</b></p><table class="hrs"><tr><th>火〜土</th><td>ランチ 11:30〜14:00<br>ディナー 17:30〜20:30</td></tr><tr><th>日曜</th><td>ランチ 11:30〜14:00<br>ディナー 17:30〜20:00</td></tr><tr><th>月曜</th><td>定休日</td></tr></table></div>
         </article>
     </div>
   </section>
@@ -788,7 +802,7 @@ footer h4{color:#fff;margin:0 0 12px;font-size:12px;letter-spacing:.12em;text-tr
     <div class="foot">
       <div>
         <a class="brand" href="#top"><img src="https://sushiyokoatl.com/images/tomato2-SushiYOKO-logo.png" alt="" width="38" height="38" loading="lazy"><span>Tomato2<small>by SushiYOKO</small></span></a>
-        <p style="margin:0">8560 Holcomb Bridge Rd Ste 108, Alpharetta, GA 30022<br><a href="tel:7709039348">(770) 903-9348</a> · 火〜日 · 月曜定休</p>
+        <p style="margin:0">8560 Holcomb Bridge Rd Ste 108, Alpharetta, GA 30022<br><a href="tel:7709039348">(770) 903-9348</a> · 月〜土 10:00〜20:00 · 日 10:00〜18:00</p>
       </div>
       <div>
         <h4>SushiYOKO</h4>
@@ -998,6 +1012,26 @@ footer h4{color:#fff;margin:0 0 12px;font-size:12px;letter-spacing:.12em;text-tr
     axis=null;
   });
 
+
+
+  // ---------- open-now badge (Atlanta time) ----------
+  (function(){
+    const T={open:(c,l)=>`営業中 · あと${l}で閉店（${c}まで）`,soon:(c,l)=>`まもなく閉店 · あと${l}（${c}まで）`,before:o=>`本日 ${o} から営業`,after:o=>`本日の営業は終了 · 明日 ${o} から`,h:n=>n+'時間',m:n=>n+'分',fmt:(hh,mm)=>hh+':'+String(mm).padStart(2,'0')};
+    // Tomato2: Mon–Sat 10–20, Sun 10–18
+    const HOURS={0:[10,18],1:[10,20],2:[10,20],3:[10,20],4:[10,20],5:[10,20],6:[10,20]};
+    const els=[document.getElementById('openBadge'),...document.querySelectorAll('[data-open-badge]')].filter(Boolean);
+    if(!els.length)return;
+    function nowATL(){const parts=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',weekday:'short',hour:'numeric',minute:'numeric',hourCycle:'h23'}).formatToParts(new Date());
+      const g=t=>parts.find(p=>p.type===t).value;const wd=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(g('weekday'));return {d:wd,m:(+g('hour'))*60+(+g('minute'))}}
+    function update(){
+      const {d,m}=nowATL();const [o,c]=HOURS[d];const open=o*60,close=c*60;let cls='',txt='';
+      if(m<open){cls='closed';txt=T.before(T.fmt(o,0))}
+      else if(m>=close){const [o2]=HOURS[(d+1)%7];cls='closed';txt=T.after(T.fmt(o2,0))}
+      else{const left=close-m;const l=left>=60?T.h(Math.floor(left/60)):T.m(left);txt=left<=60?T.soon(T.fmt(c,0),l):T.open(T.fmt(c,0),l);cls=left<=60?'soon':''}
+      els.forEach(el=>{el.className='openbadge'+(el.dataset.openBadge!==undefined?' sm':'')+(cls?' '+cls:'');el.querySelector('span').textContent=txt;el.hidden=false});
+    }
+    update();setInterval(update,60000);
+  })();
 
   // ---------- year-end raffle ----------
   const raffle=document.getElementById('raffle');
