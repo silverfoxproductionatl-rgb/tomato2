@@ -85,6 +85,8 @@ a{color:inherit}
 .links{display:flex;gap:4px;margin-left:auto;list-style:none;padding:0;margin-top:0;margin-bottom:0}
 .links a{display:block;text-decoration:none;font-size:14px;font-weight:500;padding:8px 12px;border-radius:999px;transition:background .2s}
 .links a:hover{background:rgba(28,26,25,.06)}
+.links a.nav-event{color:#8e211a;font-weight:600}
+.links a.nav-event::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#c0392b;margin-right:6px;vertical-align:middle;animation:gp-bob 2s infinite}
 .actions{display:flex;gap:8px;align-items:center}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;border:0;cursor:pointer;font-family:inherit;transition:transform .2s var(--ease),background .2s,box-shadow .2s;white-space:nowrap}
 .btn:active{transform:scale(.97)}
@@ -303,6 +305,45 @@ footer h4{color:#fff;margin:0 0 12px;font-size:12px;letter-spacing:.12em;text-tr
   .pcard .price{font-size:22px}
 }
 
+
+/* year-end raffle */
+.event-wrap{padding-bottom:clamp(24px,4vw,40px)}
+.event{position:relative;overflow:hidden;display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(16px,3vw,40px);align-items:center;border-radius:28px;padding:clamp(20px,3.5vw,44px);color:#fff8ec;
+  background:repeating-linear-gradient(90deg,rgba(255,255,255,.06) 0 46px,rgba(255,255,255,0) 46px 92px),radial-gradient(120% 90% at 20% 20%,#b8372c,#8e211a 70%);box-shadow:0 30px 60px -34px rgba(120,20,10,.7)}
+.event::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(#f3d27a 1.2px,transparent 1.6px);background-size:26px 26px;opacity:.28}
+.ev-art,.ev-text{position:relative;z-index:1}
+.garapon{display:block;width:100%;max-width:400px;margin:0 auto;padding:0;border:0;background:none;cursor:pointer;position:relative;-webkit-tap-highlight-color:transparent}
+.garapon svg{width:100%;height:auto;display:block;filter:drop-shadow(0 18px 24px rgba(0,0,0,.25))}
+.garapon .drum{transform-box:view-box;transform-origin:160px 120px;animation:gp-spin 5s cubic-bezier(.45,0,.3,1) infinite}
+.garapon .ball{transform-box:view-box;opacity:0;animation:gp-ball 5s infinite}
+.garapon .confetti rect{transform-box:fill-box;animation:gp-conf 5s infinite}
+.garapon .confetti rect:nth-child(2){animation-delay:.15s}.garapon .confetti rect:nth-child(3){animation-delay:.3s}.garapon .confetti rect:nth-child(4){animation-delay:.1s}.garapon .confetti rect:nth-child(5){animation-delay:.25s}
+.garapon.go .drum{animation:gp-spin-fast 1.6s cubic-bezier(.3,0,.2,1) 1}
+.garapon.go .ball{animation:gp-ball-fast 1.6s 1}
+.garapon.go .confetti rect{animation:gp-conf-fast 1.6s 1}
+@keyframes gp-spin{0%{transform:rotate(0)}45%{transform:rotate(720deg)}100%{transform:rotate(720deg)}}
+@keyframes gp-spin-fast{0%{transform:rotate(0)}70%{transform:rotate(1080deg)}100%{transform:rotate(1080deg)}}
+@keyframes gp-ball{0%,44%{opacity:0;transform:translate(0,-6px)}48%{opacity:1;transform:translate(0,0)}60%{transform:translate(6px,58px)}66%{transform:translate(14px,50px)}72%{transform:translate(22px,60px)}90%{opacity:1;transform:translate(40px,62px)}100%{opacity:0;transform:translate(40px,62px)}}
+@keyframes gp-ball-fast{0%,62%{opacity:0;transform:translate(0,-6px)}68%{opacity:1;transform:translate(0,0)}80%{transform:translate(6px,58px)}86%{transform:translate(14px,50px)}92%{transform:translate(22px,60px)}100%{opacity:1;transform:translate(40px,62px)}}
+@keyframes gp-conf{0%,46%{opacity:0;transform:translateY(-10px) rotate(0)}52%{opacity:1}80%{opacity:1;transform:translateY(40px) rotate(160deg)}100%{opacity:0;transform:translateY(60px) rotate(220deg)}}
+@keyframes gp-conf-fast{0%,64%{opacity:0;transform:translateY(-10px) rotate(0)}70%{opacity:1}100%{opacity:0;transform:translateY(60px) rotate(220deg)}}
+.tap{position:absolute;right:6%;top:4%;background:#f3d27a;color:#5b2a08;font:700 13px var(--sans);padding:7px 12px;border-radius:999px;transform:rotate(6deg);box-shadow:0 6px 14px -6px rgba(0,0,0,.4);animation:gp-bob 2.4s ease-in-out infinite}
+@keyframes gp-bob{50%{transform:rotate(6deg) translateY(-4px)}}
+.ev-eyebrow{margin:0 0 10px;font-size:12.5px;font-weight:600;letter-spacing:.08em;color:#f3d27a}
+.event h2{margin:0 0 16px;color:#fff8ec;line-height:1}
+.ev-jp{display:block;font-family:var(--jp);font-weight:700;font-size:clamp(38px,6.4vw,72px);letter-spacing:.04em;color:#f3d27a;text-shadow:0 3px 0 #6e1a12}
+.ev-en{display:block;font-family:var(--serif);font-size:clamp(20px,2.4vw,28px);font-weight:600;margin-top:8px}
+.prize{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:16px;align-items:center;background:#fff8ec;color:var(--ink);border-radius:18px;padding:14px 18px;margin:0 0 16px;max-width:460px}
+.pz-label{grid-column:1/-1;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+.prize b{font-family:var(--serif);font-size:clamp(40px,5vw,56px);line-height:1;color:#8e211a}
+.pz-what{font-weight:600;font-size:15px;line-height:1.35}.pz-what span{font-weight:500;font-size:13px;color:var(--muted)}
+.steps{list-style:none;counter-reset:s;margin:0 0 18px;padding:0;display:grid;gap:10px}
+.steps li{counter-increment:s;position:relative;padding-left:38px;font-size:15px;line-height:1.45}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;background:#f3d27a;color:#6e1a12;font-weight:800;font-size:13px;display:grid;place-items:center}
+.steps li span{display:block;font-size:12.5px;color:rgba(255,248,236,.72);margin-top:2px}
+@media (max-width:760px){.event{grid-template-columns:1fr}.garapon{max-width:300px}}
+@media (prefers-reduced-motion:reduce){.garapon .drum,.garapon .ball,.garapon .confetti rect,.tap{animation:none!important}.garapon .ball{opacity:1;transform:translate(40px,62px)}}
+
 /* reveal */
 .reveal{opacity:0;transform:translateY(22px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
 .reveal.in{opacity:1;transform:none}
@@ -358,6 +399,7 @@ footer h4{color:#fff;margin:0 0 12px;font-size:12px;letter-spacing:.12em;text-tr
       <span>Tomato2<small>by SushiYOKO</small></span>
     </a>
     <ul class="links">
+      <li><a href="#raffle" class="nav-event">Raffle</a></li>
       <li><a href="#find">What's Here</a></li>
       <li><a href="#party">Party Sushi</a></li>
       <li><a href="#story">Our Kitchen</a></li>
@@ -373,6 +415,7 @@ footer h4{color:#fff;margin:0 0 12px;font-size:12px;letter-spacing:.12em;text-tr
   </div>
 </header>
 <nav class="drawer" id="drawer" aria-label="Mobile">
+  <a href="#raffle">Year-End Raffle 🎉</a>
   <a href="#find">What's Here</a>
   <a href="#party">Party Sushi</a>
   <a href="#story">Our Kitchen</a>
@@ -401,6 +444,57 @@ footer h4{color:#fff;margin:0 0 12px;font-size:12px;letter-spacing:.12em;text-tr
       <div class="hero-photo reveal" role="button" tabindex="0" aria-label="Open: Made fresh, every morning" data-open="story-chef">
         <img src="https://sushiyokoatl.com/images/chef_tuna.jpeg" alt="Chef Tomo smiling while breaking down a whole tuna at SushiYOKO" width="1750" height="2187" fetchpriority="high">
         <div class="badge"><span><b>Chef Tomo · Since 1996</b>35+ years of Japanese cooking</span><span class="plus" aria-hidden="true">+</span></div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- YEAR-END GARAPON RAFFLE (seasonal: hides itself after 12/31) -->
+  <section class="event-wrap" id="raffle" aria-labelledby="raffle-h" data-ends="2027-01-01T00:00:00-05:00">
+    <div class="wrap">
+      <div class="event reveal">
+        <div class="ev-art">
+          <button class="garapon" id="garapon" type="button" aria-label="Spin the garapon">
+            <svg viewBox="0 0 320 300" role="img" aria-hidden="true">
+              <defs>
+                <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3d27a"/><stop offset=".55" stop-color="#d9a441"/><stop offset="1" stop-color="#b37d22"/></linearGradient>
+                <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e7b862"/><stop offset="1" stop-color="#c48b33"/></linearGradient>
+              </defs>
+              <!-- stand -->
+              <path d="M160 140 L128 262 L146 262 L160 196 L174 262 L192 262 Z" fill="#e9e4da" stroke="#bdb4a6" stroke-width="2"/>
+              <!-- tray -->
+              <path d="M40 262 L280 262 L262 288 L58 288 Z" fill="url(#wood)"/>
+              <rect x="70" y="246" width="150" height="18" rx="4" fill="#f6efe4" stroke="#c48b33" stroke-width="3"/>
+              <circle cx="100" cy="255" r="7" fill="#c0392b"/><circle cx="122" cy="256" r="7" fill="#2e7d5b"/><circle cx="144" cy="255" r="7" fill="#3b5bdb"/>
+              <!-- drum + crank rotate together -->
+              <g class="drum">
+                <polygon points="160,40 217,63 240,120 217,177 160,200 103,177 80,120 103,63" fill="url(#gold)" stroke="#9a6a1a" stroke-width="3"/>
+                <polygon points="160,62 201,79 218,120 201,161 160,178 119,161 102,120 119,79" fill="none" stroke="#fff3c9" stroke-opacity=".55" stroke-width="3"/>
+                <g stroke="#9a6a1a" stroke-opacity=".35" stroke-width="2"><line x1="160" y1="40" x2="160" y2="200"/><line x1="80" y1="120" x2="240" y2="120"/><line x1="103" y1="63" x2="217" y2="177"/><line x1="217" y1="63" x2="103" y2="177"/></g>
+                <circle cx="160" cy="120" r="14" fill="#f6efe4" stroke="#9a6a1a" stroke-width="3"/>
+                <rect x="160" y="114" width="78" height="12" rx="6" fill="#8a5a17"/>
+                <rect x="230" y="96" width="14" height="40" rx="7" fill="#5b3a0e"/>
+              </g>
+              <!-- outlet + falling ball -->
+              <rect x="88" y="168" width="22" height="12" rx="4" fill="#9a6a1a"/>
+              <circle class="ball" id="gBall" cx="99" cy="182" r="9" fill="#d9a441" stroke="#9a6a1a" stroke-width="2"/>
+              <!-- confetti -->
+              <g class="confetti"><rect x="60" y="40" width="7" height="12" fill="#c0392b"/><rect x="250" y="30" width="7" height="12" fill="#d9a441"/><rect x="40" y="110" width="6" height="10" fill="#2e7d5b"/><rect x="270" y="150" width="6" height="10" fill="#c0392b"/><rect x="110" y="20" width="6" height="10" fill="#3b5bdb"/></g>
+            </svg>
+            <span class="tap">Tap to spin!</span>
+          </button>
+        </div>
+        <div class="ev-text">
+          <p class="ev-eyebrow"><span lang="ja">大好評！恒例 歳末大売り出し企画</span> · Year-End Event</p>
+          <h2 id="raffle-h"><span lang="ja" class="ev-jp">ガラポン抽選会</span><span class="ev-en">Year-End Garapon Raffle</span></h2>
+          <div class="prize"><span class="pz-label">Grand Prize <span lang="ja">特賞</span></span><b>$500</b><span class="pz-what">Delta Air Lines gift card<br><span lang="ja">デルタ航空ギフトカード</span></span></div>
+          <ol class="steps">
+            <li><b>Fill out an entry card in store</b> and get 1 raffle ticket.<span lang="ja">お店で申し込みカードに記入いただいた方には補助券1枚プレゼント</span></li>
+            <li><b>From 12/4, 1 ticket for every $10</b> you spend.<span lang="ja">12/4からお買い上げ$10につき1枚補助券進呈</span></li>
+            <li><b>10 tickets = 1 spin.</b> Spin the garapon <b>12/20 – 12/31</b> at Tomato2.<span lang="ja">補助券10枚で1回ガラポン。抽選は12/20から12/31までトマト2にて</span></li>
+          </ol>
+          <div class="cta-row"><a class="btn btn-light" href="https://www.instagram.com/sushiyoko_tomato2/" target="_blank" rel="noopener">Check Instagram for updates</a></div>
+        </div>
       </div>
     </div>
   </section>
@@ -801,6 +895,19 @@ footer h4{color:#fff;margin:0 0 12px;font-size:12px;letter-spacing:.12em;text-tr
     }
     axis=null;
   });
+
+
+  // ---------- year-end raffle ----------
+  const raffle=document.getElementById('raffle');
+  if(raffle){
+    if(Date.now()>=Date.parse(raffle.dataset.ends)){raffle.remove();document.querySelectorAll('a[href="#raffle"]').forEach(a=>a.closest('li')?a.closest('li').remove():a.remove())}
+    else{
+      const g=document.getElementById('garapon'),ball=document.getElementById('gBall');
+      const cols=[['#c0392b','#7d1f15'],['#ffffff','#9a8f80'],['#2e7d5b','#1b4d37'],['#3b5bdb','#24398a'],['#d9a441','#9a6a1a']];
+      g.addEventListener('click',()=>{const c=cols[Math.floor(Math.random()*cols.length)];ball.setAttribute('fill',c[0]);ball.setAttribute('stroke',c[1]);g.classList.remove('go');void g.offsetWidth;g.classList.add('go')});
+      g.querySelector('.drum').addEventListener('animationend',()=>{setTimeout(()=>g.classList.remove('go'),900)});
+    }
+  }
 
   // ---------- party sushi order ----------
   const PL={};document.querySelectorAll('.pcard').forEach(c=>PL[c.dataset.add]={name:c.dataset.name,price:+c.dataset.price});
