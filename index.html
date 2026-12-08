@@ -368,6 +368,26 @@ footer h4{color:#fff;margin:0 0 12px;font-size:12px;letter-spacing:.12em;text-tr
 .fine{font-size:12.5px;line-height:1.5;color:var(--muted);margin:0 0 16px;max-width:46em}
 .steps li span{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
 @media (max-width:760px){.event{grid-template-columns:1fr}.garapon{max-width:300px}}
+
+/* ---------- osechi (seasonal) ---------- */
+.osechi-wrap{padding-bottom:clamp(24px,4vw,40px)}
+.osechi{position:relative;overflow:hidden;border-radius:28px;background:#fff4ea;padding:clamp(22px,4vw,48px) clamp(18px,4vw,56px) clamp(22px,3.5vw,40px);box-shadow:0 1px 0 var(--line),0 30px 60px -34px rgba(120,20,10,.45)}
+.osechi::before{content:"";position:absolute;width:280px;height:70px;background:#e0261c;pointer-events:none}
+.osechi::before{top:28px;right:-74px;transform:rotate(40deg)}
+.os-head{position:relative;z-index:1;display:flex;align-items:flex-end;gap:14px 22px;flex-wrap:wrap}
+.os-eyebrow{flex-basis:100%;margin:0;font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#e0261c}
+.osechi h2{margin:0;font-family:"Shippori Mincho","Yu Mincho","Hiragino Mincho ProN",var(--serif);font-weight:700;font-size:clamp(46px,7vw,84px);line-height:1;color:#2b2fa6;letter-spacing:.06em}
+.os-tag{display:inline-block;margin-bottom:.5em;padding:6px 14px;border-radius:999px;background:#1c1a19;color:#fff4ea;font-weight:700;font-size:clamp(14px,1.6vw,17px);letter-spacing:.08em}
+.os-photo{position:relative;z-index:1;margin:clamp(8px,2vw,18px) auto 0;max-width:1100px}
+.os-photo img{display:block;width:100%;height:auto}
+.os-info{position:relative;z-index:1;display:grid;grid-template-columns:auto 1fr auto;gap:14px 28px;align-items:center;margin-top:clamp(14px,2.5vw,26px);padding-top:clamp(14px,2.5vw,24px);border-top:1px solid rgba(28,26,25,.12)}
+.os-price{margin:0;display:flex;flex-direction:column;line-height:1.1}
+.os-price small{font-size:13px;font-weight:700;letter-spacing:.06em;color:#6b625b}
+.os-price b{font-family:var(--serif);font-size:clamp(40px,5vw,54px);font-weight:600;color:var(--ink)}
+.os-notes{margin:0;padding:0;list-style:none;font-size:15px;color:#3b3734}
+.os-notes li{padding:3px 0}
+.os-notes b{color:var(--ink)}
+@media (max-width:760px){.os-info{grid-template-columns:1fr}.os-info .btn{justify-self:start}.osechi::before{width:200px;height:46px;top:18px;right:-62px}}
 @media (prefers-reduced-motion:reduce){.garapon .drum,.garapon .ball,.garapon .confetti rect,.tap{animation:none!important}.garapon .ball{opacity:1;transform:translate(40px,62px)}}
 
 
@@ -601,6 +621,28 @@ footer h4{color:#fff;margin:0 0 12px;font-size:12px;letter-spacing:.12em;text-tr
           </ol>
           <p class="fine">No purchase necessary. Purchase does not increase chances of winning. Free entry method available at customer service.</p>
           <div class="cta-row"><a class="btn btn-red" href="https://www.instagram.com/sushiyoko_tomato2/" target="_blank" rel="noopener">Check Instagram for updates</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OSECHI PRE-ORDER (seasonal: hides itself after 12/31) -->
+  <section class="osechi-wrap" id="osechi" aria-labelledby="osechi-h" data-ends="2027-01-01T00:00:00-05:00">
+    <div class="wrap">
+      <div class="osechi reveal">
+        <div class="os-head">
+          <p class="os-eyebrow">New Year's Osechi</p>
+          <h2 id="osechi-h" lang="ja">おせち</h2>
+          <span class="os-tag">Now taking orders</span>
+        </div>
+        <figure class="os-photo"><picture><source type="image/webp" srcset="images/osechi-900.webp 900w, images/osechi-1500.webp 1500w" sizes="(max-width:1180px) 92vw, 1100px"><img src="images/osechi-1500.jpg" alt="Three-tier osechi box: simmered vegetables, sweet chestnuts, kamaboko, datemaki, and spiny lobster" width="1500" height="674" loading="lazy" decoding="async"></picture></figure>
+        <div class="os-info">
+          <p class="os-price"><small>Three-tier box (sandanjū)</small><b>$375</b></p>
+          <ul class="os-notes">
+            <li>Limited quantity. Please reserve early.</li>
+            <li><b>Pickup: December 31, 10 AM – 6 PM</b></li>
+          </ul>
+          <a class="btn btn-red" href="tel:7702637838">Call to Reserve · (770) 263-7838</a>
         </div>
       </div>
     </div>
@@ -1039,6 +1081,7 @@ footer h4{color:#fff;margin:0 0 12px;font-size:12px;letter-spacing:.12em;text-tr
   })();
 
   // ---------- year-end raffle ----------
+  document.querySelectorAll('section[data-ends]:not(#raffle)').forEach(s=>{if(Date.now()>=Date.parse(s.dataset.ends))s.remove()});
   const raffle=document.getElementById('raffle');
   if(raffle){
     if(Date.now()>=Date.parse(raffle.dataset.ends)){raffle.remove();document.querySelectorAll('a[href="#raffle"]').forEach(a=>a.closest('li')?a.closest('li').remove():a.remove())}
