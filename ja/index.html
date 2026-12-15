@@ -147,6 +147,7 @@ h1,.brandmark{font-family:var(--serif);font-weight:600}
 .meta-row{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:22px;font-size:14px;color:var(--muted)}
 .meta-row b{color:var(--ink);font-weight:600}
 .hero-photo{position:relative;border-radius:28px;overflow:hidden;aspect-ratio:4/5;background:#e9e3d9;box-shadow:0 30px 60px -30px rgba(28,26,25,.45);cursor:pointer}
+.hero-photo picture{display:block;width:100%;height:100%}
 .hero-photo img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
 .hero-photo:hover img{transform:scale(1.03)}
 .badge{position:absolute;left:16px;bottom:16px;right:16px;display:flex;align-items:center;justify-content:space-between;gap:10px;background:rgba(255,255,255,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-radius:16px;padding:12px 14px;font-size:14px}
@@ -266,6 +267,9 @@ h2{font-family:var(--serif);font-size:clamp(34px,5vw,58px);line-height:1.02;lett
 .info dd{margin:0}
 .info a{font-weight:600}
 .panel.dark p{color:rgba(251,246,238,.78);margin:0 0 22px}
+.panel.dark .btn-red{background:var(--red);color:#fff}
+.panel.dark .btn-red:hover{background:#b81f16}
+.panel.dark .cta-row{display:flex;flex-wrap:wrap;gap:10px}
 @media (max-width:760px){.visit{grid-template-columns:1fr}.info div{grid-template-columns:76px 1fr}}
 
 .storefront{position:relative;margin:0 0 var(--gap);border-radius:var(--radius);overflow:hidden;aspect-ratio:2/1;background:#e4ddd2;box-shadow:0 1px 0 var(--line),0 10px 30px -22px rgba(28,26,25,.4)}
@@ -432,6 +436,25 @@ footer h4{color:#fff;margin:0 0 12px;font-size:12px;letter-spacing:.12em;text-tr
 @media (prefers-reduced-motion:reduce){.card .photo img,.tomato,.brand:hover img,.progress .rice.run{animation:none!important}.sparkle{display:none}}
 
 
+/* ---- seasonal garapon cover (first visit, until 12/31) ---- */
+.intro .gp-c{display:none}
+.gp-intro .intro{animation-delay:4s}
+.gp-intro .intro .half{animation-delay:3.2s}
+.gp-intro .intro .intro-c.std{display:none}
+.gp-intro .intro .gp-c{display:grid;animation-delay:2.95s}
+.gp-intro .intro .intro-skip{animation-delay:2.95s}
+.gpi{width:min(64vmin,400px);aspect-ratio:1;border-radius:50%;background:#fffaf3;display:grid;place-items:center;box-shadow:0 20px 50px -18px rgba(0,0,0,.55);animation:gi-pop .45s cubic-bezier(.2,.9,.3,1.3) both}
+.gpi svg{width:86%;height:auto;display:block;overflow:visible}
+.gpi .idrum{transform-box:view-box;transform-origin:160px 120px;animation:gi-spin 1.7s cubic-bezier(.3,0,.2,1) .15s both}
+.gpi .iball{transform-box:view-box;fill:var(--gpb,#f0c24b);animation:gi-ball 1.1s linear 1.7s both}
+.gpi .iconf rect{transform-box:fill-box;animation:gi-conf 1.3s ease-out 1.95s both}
+.gpi .iconf rect:nth-child(2n){animation-delay:2.05s}.gpi .iconf rect:nth-child(3n){animation-delay:2.15s}
+.gp-c .intro-name{font-size:clamp(20px,3.8vmin,32px);animation-delay:2.1s}
+@keyframes gi-pop{from{transform:scale(.3);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes gi-spin{from{transform:rotate(0)}to{transform:rotate(1080deg)}}
+@keyframes gi-ball{0%{opacity:0;transform:translate(0,-6px)}10%{opacity:1;transform:translate(0,0)}45%{opacity:1;transform:translate(6px,58px)}60%{transform:translate(14px,44px)}75%{transform:translate(22px,60px)}87%{transform:translate(31px,54px)}100%{opacity:1;transform:translate(40px,62px)}}
+@keyframes gi-conf{0%{opacity:0;transform:translateY(-14px) rotate(0)}15%{opacity:1}100%{opacity:1;transform:translateY(46px) rotate(220deg)}}
+
 /* ---- opening cover ---- */
 .intro{position:fixed;inset:0;z-index:300;display:grid;place-items:center;overflow:hidden;cursor:pointer;animation:i-end .01s linear 2.9s forwards}
 .no-intro .intro{display:none}
@@ -516,14 +539,43 @@ footer h4{color:#fff;margin:0 0 12px;font-size:12px;letter-spacing:.12em;text-tr
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
 </style>
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-JVD32K25NZ"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-JVD32K25NZ");</script>
 </head>
 <body>
-<script>try{if((sessionStorage.getItem('t2intro')&&!/[?&]scroll\b/.test(location.search))||matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('no-intro')}catch(e){}</script>
+<script>try{var _d=document.documentElement,_rm=matchMedia('(prefers-reduced-motion: reduce)').matches,_g=/[?&]garapon\b/.test(location.search),_on=Date.now()<Date.parse('2027-01-01T00:00:00-05:00');if(_rm&&!_g)_d.classList.add('no-intro');else if(_on){var _n=parseInt(localStorage.getItem('t2gara'),10)||0;if(_g||_n%2===0){_d.classList.add('gp-intro');_d.style.setProperty('--gpb',['#f0c24b','#d42a1f','#2e7d5b','#3b5bdb','#ffffff'][Math.floor(Math.random()*5)])}if(!_g)localStorage.setItem('t2gara',String(_n+1))}else if(sessionStorage.getItem('t2intro')&&!/[?&]scroll\b/.test(location.search))_d.classList.add('no-intro')}catch(e){}</script>
 <div class="intro" id="intro" aria-hidden="true">
   <div class="half l"></div><div class="half r"></div>
-  <div class="intro-c">
+  <div class="intro-c std">
     <img src="../images/logo-512.webp" alt="" width="400" height="400" fetchpriority="high">
     <div class="intro-name">Tomato2<span>.</span></div>
+  </div>
+  <div class="intro-c gp-c">
+    <div class="gpi">
+      <svg viewBox="0 0 320 300" aria-hidden="true">
+        <defs>
+          <linearGradient id="igold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3d27a"/><stop offset=".55" stop-color="#d9a441"/><stop offset="1" stop-color="#b37d22"/></linearGradient>
+          <linearGradient id="iwood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e7b862"/><stop offset="1" stop-color="#c48b33"/></linearGradient>
+        </defs>
+        <path d="M160 140 L128 262 L146 262 L160 196 L174 262 L192 262 Z" fill="#e9e4da" stroke="#bdb4a6" stroke-width="2"/>
+        <path d="M40 262 L280 262 L262 288 L58 288 Z" fill="url(#iwood)"/>
+        <rect x="70" y="246" width="150" height="18" rx="4" fill="#f6efe4" stroke="#c48b33" stroke-width="3"/>
+        <circle cx="178" cy="255" r="7" fill="#c0392b"/><circle cx="196" cy="256" r="7" fill="#2e7d5b"/>
+        <g class="idrum">
+          <polygon points="160,40 217,63 240,120 217,177 160,200 103,177 80,120 103,63" fill="url(#igold)" stroke="#9a6a1a" stroke-width="3"/>
+          <polygon points="160,62 201,79 218,120 201,161 160,178 119,161 102,120 119,79" fill="none" stroke="#fff3c9" stroke-opacity=".55" stroke-width="3"/>
+          <g stroke="#9a6a1a" stroke-opacity=".35" stroke-width="2"><line x1="160" y1="40" x2="160" y2="200"/><line x1="80" y1="120" x2="240" y2="120"/><line x1="103" y1="63" x2="217" y2="177"/><line x1="217" y1="63" x2="103" y2="177"/></g>
+          <circle cx="160" cy="120" r="14" fill="#f6efe4" stroke="#9a6a1a" stroke-width="3"/>
+          <rect x="160" y="114" width="78" height="12" rx="6" fill="#8a5a17"/>
+          <rect x="230" y="96" width="14" height="40" rx="7" fill="#5b3a0e"/>
+          <rect x="88" y="168" width="22" height="12" rx="4" fill="#9a6a1a"/>
+        </g>
+        <circle class="iball" cx="99" cy="182" r="12" stroke="#7a5312" stroke-width="2"/>
+        <g class="iconf"><rect x="52" y="36" width="8" height="13" fill="#c0392b"/><rect x="256" y="26" width="8" height="13" fill="#d9a441"/><rect x="30" y="104" width="7" height="11" fill="#2e7d5b"/><rect x="278" y="140" width="7" height="11" fill="#c0392b"/><rect x="108" y="10" width="7" height="11" fill="#3b5bdb"/><rect x="204" y="6" width="7" height="11" fill="#2e7d5b"/><rect x="14" y="60" width="7" height="11" fill="#d9a441"/><rect x="296" y="70" width="7" height="11" fill="#3b5bdb"/><rect x="150" y="-6" width="8" height="13" fill="#c0392b"/><rect x="284" y="200" width="7" height="11" fill="#d9a441"/><rect x="24" y="170" width="7" height="11" fill="#3b5bdb"/></g>
+      </svg>
+    </div>
+    <div class="intro-name">ガラポン抽選会 <span>12/20〜12/31</span></div>
   </div>
   <div class="intro-skip">タップでスキップ</div>
 </div>
@@ -540,12 +592,12 @@ footer h4{color:#fff;margin:0 0 12px;font-size:12px;letter-spacing:.12em;text-tr
       <li><a href="#raffle" class="nav-event">ガラポン抽選会</a></li>
       <li><a href="#find">商品紹介</a></li>
       <li><a href="#party">パーティー寿司</a></li>
-      <li><a href="#story">キッチン</a></li>
+      <li><a href="#story">シェフ紹介</a></li>
       <li><a href="#visit">アクセス</a></li>
       <li><a href="#sushiyoko">SushiYOKO</a></li>
     </ul>
     <div class="actions">
-      <div class="lang" aria-label="言語"><a href="../" lang="en" hreflang="en">ENG</a><span aria-hidden="true">/</span><a href="./" aria-current="true" lang="ja">JAP</a></div>
+      <div class="lang" aria-label="言語"><a href="../" lang="en" hreflang="en">EN</a><span aria-hidden="true">/</span><a href="./" aria-current="true" lang="ja">JP</a></div>
             <a class="btn btn-red" href="tel:7702637838">電話で注文</a>
       <button class="icon-btn menu-btn" id="menuBtn" aria-label="メニューを開く" aria-expanded="false" aria-controls="drawer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></svg></button>
     </div>
@@ -555,8 +607,8 @@ footer h4{color:#fff;margin:0 0 12px;font-size:12px;letter-spacing:.12em;text-tr
   <a href="#raffle">歳末ガラポン抽選会 🎉</a>
   <a href="#find">商品紹介</a>
   <a href="#party">パーティー寿司</a>
-  <a href="#story">キッチン</a>
-  <a href="#visit">アクセス・営業日</a>
+  <a href="#story">シェフ紹介</a>
+  <a href="#visit">アクセス・営業時間</a>
   <a href="#sushiyoko">レストラン SushiYOKO</a>
   <a href="https://www.instagram.com/sushiyoko_tomato2/" target="_blank" rel="noopener">Instagram @sushiyoko_tomato2</a>
 </nav>
@@ -569,7 +621,7 @@ footer h4{color:#fff;margin:0 0 12px;font-size:12px;letter-spacing:.12em;text-tr
       <div class="reveal">
         <p class="eyebrow">アトランタ · アルファレッタ（ロズウェル・ジョンズクリークからすぐ）</p>
         <div class="brandmark"><span aria-hidden="true">Tomato2</span><span class="tomato" role="button" tabindex="0" aria-label="Tomato"><svg viewBox="0 0 40 40"><circle cx="20" cy="23" r="15" fill="#c9302a"/><ellipse cx="14" cy="18" rx="4" ry="2.6" fill="#fff" opacity=".35" transform="rotate(-30 14 18)"/><path d="M20 9c-3 0-6 1-8 3 3 0 5 1 6 2-2 1-3 3-3 5 2-1 4-2 5-4 1 2 3 3 5 4 0-2-1-4-3-5 1-1 3-2 6-2-2-2-5-3-8-3z" fill="#3f7a3a"/><rect x="19" y="4" width="2.4" height="6" rx="1.2" fill="#3f7a3a"/></svg></span></div>
-        <h1>アトランタの日本食料品店 — できたてのおにぎり・お弁当・サンド</h1>
+        <h1>アトランタの日本食料品店｜できたてのおにぎり・お弁当・サンド</h1>
         <p class="sub">アトランタで、できたてのおにぎり・お弁当・サンドを。SushiYOKOのシェフが毎朝つくっています。</p>
         <div class="cta-row">
           <a class="btn btn-red" href="tel:7702637838">電話で注文</a>
@@ -581,7 +633,7 @@ footer h4{color:#fff;margin:0 0 12px;font-size:12px;letter-spacing:.12em;text-tr
         </div>
       </div>
       <div class="hero-photo reveal" role="button" tabindex="0" aria-label="開く：毎朝、つくりたて" data-open="story-chef">
-        <img src="https://sushiyokoatl.com/images/chef_tuna.jpeg" alt="SushiYOKOでまぐろを一本さばきながら笑顔を見せるシェフ・トモ" width="1750" height="2187" fetchpriority="high">
+        <picture><source type="image/webp" srcset="../images/chef-tuna-640.webp 640w, ../images/chef-tuna-1100.webp 1100w" sizes="(max-width:760px) 92vw, 560px"><img src="../images/chef-tuna-1100.jpg" alt="SushiYOKOでまぐろを一本さばきながら笑顔を見せるシェフ・トモ" width="1100" height="1375" fetchpriority="high" decoding="async"></picture>
         <div class="badge"><span><b>シェフ・トモ · 1996年から</b>日本料理ひとすじ35年以上</span><span class="plus" aria-hidden="true">+</span></div>
       </div>
     </div>
@@ -627,11 +679,11 @@ footer h4{color:#fff;margin:0 0 12px;font-size:12px;letter-spacing:.12em;text-tr
           <h2 id="raffle-h"><span class="ev-jp">ガラポン抽選会</span><span class="ev-en">12/4スタート</span></h2>
           <div class="prize"><span class="pz-label">特賞</span><b>$500</b><span class="pz-what">デルタ航空ギフトカード</span></div>
           <ol class="steps">
-            <li>お店で<b>申し込みカードに記入</b>いただいた方には、補助券1枚プレゼント。</li>
+            <li>お店で<b>応募カードにご記入</b>いただいた方には、補助券1枚プレゼント。</li>
             <li><b>12/4から、お買い上げ$10につき補助券1枚</b>進呈。</li>
             <li><b>補助券10枚で1回</b>ガラポンができます。抽選は<b>12/20〜12/31</b>、トマト2にて。</li>
           </ol>
-          <p class="fine">購入は必須ではありません。購入により当選確率が上がることはありません。無料での参加方法はカスタマーサービスでご案内しています。</p>
+          <p class="fine">ご購入がなくてもご参加いただけます。購入により当選確率が上がることはありません。無料での参加方法はカスタマーサービスでご案内しています。</p>
           <div class="cta-row"><a class="btn btn-red" href="https://www.instagram.com/sushiyoko_tomato2/" target="_blank" rel="noopener">最新情報はInstagramで</a></div>
         </div>
       </div>
@@ -652,7 +704,7 @@ footer h4{color:#fff;margin:0 0 12px;font-size:12px;letter-spacing:.12em;text-tr
           <p class="os-price"><small>三段重</small><b>$375</b></p>
           <ul class="os-notes">
             <li>数に限りがございますので、お早めにご予約ください。</li>
-            <li><b>引渡しは12月31日 10時より18時まで</b></li>
+            <li><b>お受け取り：12月31日 10:00〜18:00</b></li>
           </ul>
           <a class="btn btn-red" href="tel:7702637838">電話で予約 · (770) 263-7838</a>
         </div>
@@ -665,8 +717,8 @@ footer h4{color:#fff;margin:0 0 12px;font-size:12px;letter-spacing:.12em;text-tr
     <nav class="quick reveal" aria-label="クイックメニュー">
       <a class="q red" href="tel:7702637838"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg></span><b>電話で注文</b><small>(770) 263-7838</small></a>
       <a class="q" href="#party"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg></span><b>パーティー寿司</b><small>盛り合わせ $40〜$200</small></a>
-      <a class="q" href="https://www.google.com/maps/search/?api=1&amp;query=8560+Holcomb+Bridge+Rd+Ste+108+Alpharetta+GA+30022" target="_blank" rel="noopener"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span><b>道順</b><small>Alpharetta, GA</small></a>
-      <a class="q" href="#visit"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><b>営業時間</b><small id="qHours">年中無休</small></a>
+      <a class="q" href="https://www.google.com/maps/search/?api=1&amp;query=8560+Holcomb+Bridge+Rd+Ste+108+Alpharetta+GA+30022" target="_blank" rel="noopener"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span><b>地図・行き方</b><small>Alpharetta, GA</small></a>
+      <a class="q" href="#visit"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><b>営業時間</b><small id="qHours">毎日営業</small></a>
       <a class="q" href="https://www.instagram.com/sushiyoko_tomato2/" target="_blank" rel="noopener"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></span><b>Instagram</b><small>今日の入荷情報</small></a>
       <a class="q" href="https://sushiyokoatl.com/menu"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3v8a3 3 0 0 0 3 3v7M7 3v8M10 3v8a3 3 0 0 1-3 3M17 21V3c-2 0-4 3-4 7s2 4 4 4"/></svg></span><b>レストランメニュー</b><small>SushiYOKO</small></a>
     </nav>
@@ -675,7 +727,7 @@ footer h4{color:#fff;margin:0 0 12px;font-size:12px;letter-spacing:.12em;text-tr
   <!-- INTRO -->
   <section class="block">
     <div class="wrap reveal">
-      <p class="lead">トマト2は、アトランタからすぐ、ロズウェルやジョンズクリークにも近いアルファレッタの日本食スーパー・日本食料品店です。同じ建物の日本食レストランSushiYOKOの日常版として、<em>気軽に買って帰れる本物の日本の味</em>をそろえています。</p>
+      <p class="lead">トマト2は、アトランタからすぐ、ロズウェルやジョンズクリークにも近いアルファレッタの日本食スーパー・日本食料品店です。同じ建物にある日本食レストランSushiYOKOの味をご家庭でも楽しんでいただけるよう、<em>気軽に買って帰れる本物の日本の味</em>をそろえています。</p>
     </div>
   </section>
 
@@ -692,21 +744,21 @@ footer h4{color:#fff;margin:0 0 12px;font-size:12px;letter-spacing:.12em;text-tr
         <article class="card reveal" data-group="items" tabindex="0" role="button" aria-haspopup="dialog">
           <div class="photo"><picture><source type="image/webp" srcset="../images/onigiri-720.webp 720w, ../images/onigiri-1400.webp 1400w" sizes="(max-width:760px) 50vw, (max-width:1000px) 33vw, 290px"><img src="../images/onigiri-1400.jpg" alt="トマト2の棚に並ぶおにぎり（スパイシーツナマヨ、明太子、うな玉など）" width="1400" height="1050" style="object-position:50% 60%" loading="lazy" decoding="async"></picture></div>
           <div class="body"><span class="kicker">アトランタのおにぎり</span><h3>おにぎり</h3><p>定番の具を手で握ったおにぎり。毎朝つくりたてです。</p><span class="more">詳しく見る</span></div>
-          <div class="detail"><p>定番の具を手で握ったおにぎり。毎朝つくりたてです。アトランタで本物のおにぎりをお探しなら、ここです。</p></div>
+          <div class="detail"><p>定番の具を手で握ったおにぎり。毎朝つくりたてです。アトランタで本物のおにぎりをお探しなら、ぜひトマト2へ。</p></div>
         </article>
         <article class="card reveal" data-group="items" tabindex="0" role="button" aria-haspopup="dialog">
           <div class="photo"><picture><source type="image/webp" srcset="../images/bento-720.webp 720w, ../images/bento-1400.webp 1400w" sizes="(max-width:760px) 50vw, (max-width:1000px) 33vw, 290px"><img src="../images/bento-1400.jpg" alt="トマト2の棚に並ぶお弁当（カレー弁当、焼き鮭弁当など）" width="1400" height="1050" style="object-position:55% 62%" loading="lazy" decoding="async"></picture></div>
-          <div class="body"><span class="kicker">テイクアウト</span><h3>お弁当</h3><p>レストランと同じ調理、同じ自家製ソースでつくるお弁当。</p><span class="more">詳しく見る</span></div>
-          <div class="detail"><p>レストランと同じ調理、同じ自家製ソースでつくるお弁当。日本のランチをそのままお持ち帰りいただけます。</p></div>
+          <div class="body"><span class="kicker">テイクアウト</span><h3>お弁当</h3><p>レストランと同じレシピ、同じ自家製ソースでつくるお弁当。</p><span class="more">詳しく見る</span></div>
+          <div class="detail"><p>レストランと同じレシピ、同じ自家製ソースでつくるお弁当。しっかりランチをそのままお持ち帰りいただけます。</p></div>
         </article>
         <article class="card reveal" data-group="items" tabindex="0" role="button" aria-haspopup="dialog">
           <div class="photo"><picture><source type="image/webp" srcset="../images/egg-sando-720.webp 720w, ../images/egg-sando-1400.webp 1400w" sizes="(max-width:760px) 50vw, (max-width:1000px) 33vw, 290px"><img src="../images/egg-sando-1400.jpg" alt="やわらかいミルクパンの玉子サンド" width="1400" height="933" loading="lazy" decoding="async"></picture></div>
-          <div class="body"><span class="kicker">日本のサンドイッチ</span><h3>玉子サンド</h3><p>ふわふわのミルクパンに、濃厚な玉子サラダをはさんだ本格的な玉子サンド。</p><span class="more">詳しく見る</span></div>
+          <div class="body"><span class="kicker">サンドイッチ</span><h3>玉子サンド</h3><p>ふわふわのミルクパンに、濃厚な玉子サラダをはさんだ本格的な玉子サンド。</p><span class="more">詳しく見る</span></div>
           <div class="detail"><p>ふわふわのミルクパンに、濃厚な玉子サラダをはさんだ本格的な玉子サンド。アトランタ周辺でも指折りの玉子サンドです。</p></div>
         </article>
         <article class="card reveal" data-group="items" tabindex="0" role="button" aria-haspopup="dialog">
           <div class="photo"><picture><source type="image/webp" srcset="../images/fruit-sando-720.webp 720w, ../images/fruit-sando-1400.webp 1400w" sizes="(max-width:760px) 50vw, (max-width:1000px) 33vw, 290px"><img src="../images/fruit-sando-1400.jpg" alt="いちご・みかん・キウイのフルーツサンド" width="1400" height="933" loading="lazy" decoding="async"></picture></div>
-          <div class="body"><span class="kicker">日本のサンドイッチ</span><h3>フルーツサンド</h3><p>ふんわりした食パンに、新鮮なフルーツと甘さ控えめのクリーム。</p><span class="more">詳しく見る</span></div>
+          <div class="body"><span class="kicker">サンドイッチ</span><h3>フルーツサンド</h3><p>ふんわりした食パンに、新鮮なフルーツと甘さ控えめのクリーム。</p><span class="more">詳しく見る</span></div>
           <div class="detail"><p>ふんわりした食パンに、新鮮なフルーツと甘さ控えめのクリーム。アルファレッタでつくる本格的なフルーツサンドです。</p></div>
         </article>
         <article class="card reveal" data-group="items" tabindex="0" role="button" aria-haspopup="dialog">
@@ -731,8 +783,8 @@ footer h4{color:#fff;margin:0 0 12px;font-size:12px;letter-spacing:.12em;text-tr
         </article>
         <article class="card reveal" data-group="items" tabindex="0" role="button" aria-haspopup="dialog">
           <div class="photo"><picture><source type="image/webp" srcset="../images/bread-720.webp 720w, ../images/bread-1400.webp 1400w" sizes="(max-width:760px) 50vw, 380px"><img src="../images/bread-1400.jpg" alt="La Petite Cuisine Bakeryの食パンとロールパン" width="1400" height="1050" loading="lazy" decoding="async"></picture></div>
-          <div class="body"><span class="kicker">ベーカリー</span><h3>食パン・パン</h3><p>La Petite Cuisine Bakeryの日本式食パン。やわらかく、ほんのり甘い味わいです。</p><span class="more">詳しく見る</span></div>
-          <div class="detail"><p>La Petite Cuisine Bakeryの日本式食パン。やわらかくほんのり甘く、毎日のトーストやサンドイッチにぴったりです。ふんわりしたロールパンもあります。</p></div>
+          <div class="body"><span class="kicker">ベーカリー</span><h3>食パン・パン</h3><p>La Petite Cuisine Bakeryの食パン。やわらかく、ほんのり甘い味わいです。</p><span class="more">詳しく見る</span></div>
+          <div class="detail"><p>La Petite Cuisine Bakeryの食パン。やわらかくほんのり甘く、毎日のトーストやサンドイッチにぴったりです。ふんわりしたロールパンもあります。</p></div>
         </article>
       </div>
     </div>
@@ -745,37 +797,37 @@ footer h4{color:#fff;margin:0 0 12px;font-size:12px;letter-spacing:.12em;text-tr
       <div class="head reveal"><div><span class="eyebrow">ご注文受付中</span><h2 id="party-h">パーティー寿司・盛り合わせ</h2><p>アルファレッタのお店で受け取れるパーティー寿司。盛り合わせを選んで、お電話でご注文ください。</p></div></div>
       <div class="grid three">
           <article class="card pcard reveal" data-group="party" data-add="p40" data-name="盛り合わせ 1" data-price="40" tabindex="0" role="button" aria-haspopup="dialog">
-            <div class="photo round"><picture><source type="image/webp" srcset="../images/party-40.webp?v=3"><img src="../images/party-40.jpg?v=3" alt="パーティー寿司 盛り合わせ P" width="1050" height="900" loading="lazy" decoding="async"></picture></div>
+            <div class="photo round"><picture><source type="image/webp" srcset="../images/party-40.webp?v=3"><img src="../images/party-40.jpg?v=3" alt="パーティー寿司 盛り合わせ 1：いなり、細巻き、玉子の握り" width="1050" height="900" loading="lazy" decoding="async"></picture></div>
             <div class="body"><span class="kicker">いなり・巻物</span><h3>盛り合わせ 1</h3><span class="price">$40</span><button class="add" type="button" data-quick="p40" aria-label="盛り合わせ 1 を注文に追加">追加</button></div>
             <div class="detail"><p class="price-lg">$40</p><p>いなり、細巻き、玉子の握り。</p></div>
           </article>
           <article class="card pcard reveal" data-group="party" data-add="p60" data-name="盛り合わせ 2" data-price="60" tabindex="0" role="button" aria-haspopup="dialog">
-            <div class="photo round"><picture><source type="image/webp" srcset="../images/party-60.webp?v=2"><img src="../images/party-60.jpg?v=2" alt="パーティー寿司 盛り合わせ P" width="1050" height="900" loading="lazy" decoding="async"></picture></div>
+            <div class="photo round"><picture><source type="image/webp" srcset="../images/party-60.webp?v=2"><img src="../images/party-60.jpg?v=2" alt="パーティー寿司 盛り合わせ 2：玉子・えび・サーモン・まぐろの握りと鉄火巻き" width="1050" height="900" loading="lazy" decoding="async"></picture></div>
             <div class="body"><span class="kicker">握り・巻物</span><h3>盛り合わせ 2</h3><span class="price">$60</span><button class="add" type="button" data-quick="p60" aria-label="盛り合わせ 2 を注文に追加">追加</button></div>
             <div class="detail"><p class="price-lg">$60</p><p>玉子・えび・サーモン・まぐろの握りと鉄火巻き。</p></div>
           </article>
           <article class="card pcard reveal" data-group="party" data-add="p75" data-name="盛り合わせ 3" data-price="75" tabindex="0" role="button" aria-haspopup="dialog">
-            <div class="photo round"><picture><source type="image/webp" srcset="../images/party-75.webp?v=2"><img src="../images/party-75.jpg?v=2" alt="パーティー寿司 盛り合わせ P" width="1050" height="900" loading="lazy" decoding="async"></picture></div>
+            <div class="photo round"><picture><source type="image/webp" srcset="../images/party-75.webp?v=2"><img src="../images/party-75.jpg?v=2" alt="パーティー寿司 盛り合わせ 3：まぐろ・サーモン・白身・玉子の握りと鉄火巻き" width="1050" height="900" loading="lazy" decoding="async"></picture></div>
             <div class="body"><span class="kicker">握り・巻物</span><h3>盛り合わせ 3</h3><span class="price">$75</span><button class="add" type="button" data-quick="p75" aria-label="盛り合わせ 3 を注文に追加">追加</button></div>
             <div class="detail"><p class="price-lg">$75</p><p>まぐろ・サーモン・白身・玉子の握りと鉄火巻き。</p></div>
           </article>
       </div>
       <div class="grid two" style="margin-top:var(--gap)">
           <article class="card pcard reveal" data-group="party" data-add="p185" data-name="盛り合わせ 4" data-price="185" tabindex="0" role="button" aria-haspopup="dialog">
-            <div class="photo box"><picture><source type="image/webp" srcset="../images/party-185.webp?v=2"><img src="../images/party-185.jpg?v=2" alt="パーティー寿司 盛り合わせ P" width="900" height="900" loading="lazy" decoding="async"></picture></div>
+            <div class="photo box"><picture><source type="image/webp" srcset="../images/party-185.webp?v=2"><img src="../images/party-185.jpg?v=2" alt="パーティー寿司 盛り合わせ 4：まぐろ・サーモン・えびなど、特上握りの大皿盛り合わせ" width="900" height="900" loading="lazy" decoding="async"></picture></div>
             <div class="body"><span class="kicker">特上握り</span><h3>盛り合わせ 4</h3><span class="price">$185</span><button class="add" type="button" data-quick="p185" aria-label="盛り合わせ 4 を注文に追加">追加</button></div>
-            <div class="detail"><p class="price-lg">$185</p><p>まぐろ・サーモン・えびなど、特上握りの大きな箱。</p></div>
+            <div class="detail"><p class="price-lg">$185</p><p>まぐろ・サーモン・えびなど、特上握りの大皿盛り合わせ。</p></div>
           </article>
           <article class="card pcard reveal" data-group="party" data-add="p200" data-name="盛り合わせ 5" data-price="200" tabindex="0" role="button" aria-haspopup="dialog">
-            <div class="photo box"><picture><source type="image/webp" srcset="../images/party-200.webp?v=2"><img src="../images/party-200.jpg?v=2" alt="パーティー寿司 盛り合わせ P" width="900" height="900" loading="lazy" decoding="async"></picture></div>
+            <div class="photo box"><picture><source type="image/webp" srcset="../images/party-200.webp?v=2"><img src="../images/party-200.jpg?v=2" alt="パーティー寿司 盛り合わせ 5：まぐろ・甘えび・うになど、特上握りの大皿盛り合わせ" width="900" height="900" loading="lazy" decoding="async"></picture></div>
             <div class="body"><span class="kicker">特上握り</span><h3>盛り合わせ 5</h3><span class="price">$200</span><button class="add" type="button" data-quick="p200" aria-label="盛り合わせ 5 を注文に追加">追加</button></div>
-            <div class="detail"><p class="price-lg">$200</p><p>まぐろ・甘えび・うになど、特上握りの大きな箱。</p></div>
+            <div class="detail"><p class="price-lg">$200</p><p>まぐろ・甘えび・うになど、特上握りの大皿盛り合わせ。</p></div>
           </article>
       </div>
       <div class="order panel reveal" id="order" aria-live="polite">
         <div class="order-head"><h3>ご注文内容</h3><span class="muted" id="oCount"></span></div>
         <ul class="olist" id="oList"></ul>
-        <p class="oempty" id="oEmpty">まだ選ばれていません。盛り合わせの<b>追加</b>を押してください。</p>
+        <p class="oempty" id="oEmpty">まだ選択されていません。<b>追加</b>を押してお選びください。</p>
         <div class="ototal" id="oTotal" hidden><span>小計</span><b id="oSum"></b></div>
         <p class="muted" id="oNote" style="margin:0 0 16px">この内容をお電話でお伝えください。</p>
         <div class="cta-row" id="oBtns" hidden>
@@ -801,14 +853,14 @@ footer h4{color:#fff;margin:0 0 12px;font-size:12px;letter-spacing:.12em;text-tr
           </div>
           <div class="detail" data-title="毎朝、つくりたて">
             <p>シェフ・トモは35年以上にわたり日本料理をつくり続け、1996年からSushiYOKOと日本食料品店トマト2を営んでいます。今も毎朝早起きして、店頭に並ぶお惣菜を手づくりし、棚のおにぎりやお弁当もこしらえています。</p>
-            <p>トマト2は、それ自体が目的地になるお店です。ランチのテイクアウトに、食材の買い置きに、帰り道の夕食に。</p>
+            <p>お買い物だけのご来店も大歓迎です。ランチのテイクアウトに、食材の買い置きに、帰り道の夕食に。</p>
             <p class="pull">おにぎり、お弁当、サンド。SushiYOKOと同じキッチンで、毎朝つくりたてをご用意しています。</p>
           </div>
         </article>
         <article class="card feature sy reveal" data-group="story" tabindex="0" role="button" aria-haspopup="dialog">
             <div class="ph"><picture><source type="image/webp" srcset="../images/sale-720.webp 720w, ../images/sale-1400.webp 1400w" sizes="(max-width:760px) 100vw, 640px"><img src="../images/sale-1400.jpg" alt="お〜いお茶、ポッキー、KIMINOゆずスパークリングなどのセール売り場" width="1400" height="933" loading="lazy" decoding="async" style="object-position:50% 50%"></picture></div>
-            <div class="body"><span class="kicker">ご案内</span><h3>地域にやさしい価格</h3><p>問屋さんで在庫が余ったときは、その分をお客様に還元しています。</p><span class="more">詳しく見る</span></div>
-            <div class="detail"><p>問屋さんで在庫が余ったときは、値上げをせず、その分をそのままお客様に還元しています。通ってくださる皆さんへの、ささやかな恩返しです。</p></div>
+            <div class="body"><span class="kicker">ご案内</span><h3>うれしいお値打ち価格</h3><p>問屋さんから安く仕入れられたときは、その分お値打ち価格でご提供しています。</p><span class="more">詳しく見る</span></div>
+            <div class="detail"><p>問屋さんから安く仕入れられたときは、その分お値打ち価格でご提供しています。通ってくださる皆さんへの、ささやかな恩返しです。</p></div>
           </article>
       </div>
     </div>
@@ -826,7 +878,7 @@ footer h4{color:#fff;margin:0 0 12px;font-size:12px;letter-spacing:.12em;text-tr
         <div class="panel reveal">
           <h3>店舗情報</h3>
           <dl class="info">
-            <div><dt>住所</dt><dd>8560 Holcomb Bridge Rd Ste 108<br>Alpharetta, GA 30022<br><a href="https://www.google.com/maps/search/?api=1&amp;query=8560+Holcomb+Bridge+Rd+Ste+108+Alpharetta+GA+30022" target="_blank" rel="noopener">道順を見る</a></dd></div>
+            <div><dt>住所</dt><dd>8560 Holcomb Bridge Rd Ste 108<br>Alpharetta, GA 30022<br><a href="https://www.google.com/maps/search/?api=1&amp;query=8560+Holcomb+Bridge+Rd+Ste+108+Alpharetta+GA+30022" target="_blank" rel="noopener">地図を見る</a></dd></div>
             <div><dt>営業時間</dt><dd><table class="hrs"><tr><th>月〜土</th><td>10:00〜20:00</td></tr><tr><th>日曜</th><td>10:00〜18:00</td></tr></table><span class="openbadge sm" data-open-badge hidden><i></i><span></span></span></dd></div>
             <div><dt>電話</dt><dd><a href="tel:7702637838">(770) 263-7838</a></dd></div>
             <div><dt>SNS</dt><dd><a href="https://www.instagram.com/sushiyoko_tomato2/" target="_blank" rel="noopener">@sushiyoko_tomato2</a></dd></div>
@@ -834,9 +886,10 @@ footer h4{color:#fff;margin:0 0 12px;font-size:12px;letter-spacing:.12em;text-tr
         </div>
         <div class="panel dark reveal">
           <h3>ランチのテイクアウトに、帰り道の夕食に。</h3>
-          <p>トマト2は、それ自体が目的地になるお店です。ランチのテイクアウトに、食材の買い置きに、帰り道の夕食に。</p>
+          <p>お買い物だけのご来店も大歓迎です。ランチのテイクアウトに、食材の買い置きに、帰り道の夕食に。</p>
           <div class="cta-row">
             <a class="btn btn-red" href="tel:7702637838">電話で注文</a>
+            <a class="btn btn-light" href="https://www.google.com/search?q=Tomato+2+Japanese+Grocery+Alpharetta#lrd=0x88f5a0acca932907:0xff9e0543a05e5204,3" target="_blank" rel="noopener">★ Googleで口コミを書く</a>
           </div>
         </div>
       </div>
@@ -891,13 +944,14 @@ footer h4{color:#fff;margin:0 0 12px;font-size:12px;letter-spacing:.12em;text-tr
         <h4>Tomato2</h4>
         <ul>
           <li><a href="tel:7702637838">電話で注文</a></li>
+          <li><a href="https://www.google.com/search?q=Tomato+2+Japanese+Grocery+Alpharetta#lrd=0x88f5a0acca932907:0xff9e0543a05e5204,3" target="_blank" rel="noopener">Googleで口コミを書く</a></li>
           <li><a href="https://www.instagram.com/sushiyoko_tomato2/" target="_blank" rel="noopener">Instagram</a></li>
           <li><a href="#visit">アクセス</a></li>
           <li><a href="https://sushiyokoatl.com/accessibility">アクセシビリティ</a></li>
         </ul>
       </div>
     </div>
-    <div class="copy"><span>© 2026 SushiYOKO · Tomato2 · 1996年からアトランタ都市圏の皆さまへ</span><span class="credit">Website designed &amp; developed by <a href="https://silverfoxpro.com/" target="_blank" rel="noopener"><span class="nw">Silver Fox Production ATL</span>, Inc.</a></span></div>
+    <div class="copy"><span>© 2026 SushiYOKO · Tomato2 · 1996年からアトランタの皆さまとともに</span><span class="credit">Website designed &amp; developed by <a href="https://silverfoxpro.com/" target="_blank" rel="noopener"><span class="nw">Silver Fox Production ATL</span>, Inc.</a></span></div>
   </div>
 </footer>
 
@@ -932,11 +986,12 @@ footer h4{color:#fff;margin:0 0 12px;font-size:12px;letter-spacing:.12em;text-tr
     if(root.classList.contains('no-intro')){intro.remove()}
     else{
       try{sessionStorage.setItem('t2intro','1')}catch(e){}
+      const gp=root.classList.contains('gp-intro');
       root.style.overflow='hidden';
       const end=()=>{if(!intro.isConnected)return;intro.remove();root.style.overflow=''};
       intro.addEventListener('click',()=>{intro.classList.add('skip');setTimeout(end,380)});
       addEventListener('keydown',function k(e){if(e.key==='Escape'||e.key==='Enter'||e.key===' '){intro.classList.add('skip');setTimeout(end,380);removeEventListener('keydown',k)}});
-      setTimeout(end,3000);
+      setTimeout(end,gp?4100:3000);
     }
   }
 

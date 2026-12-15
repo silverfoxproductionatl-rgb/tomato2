@@ -57,7 +57,7 @@
 }
 </script>
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Where is Tomato2, the Japanese grocery in Atlanta?", "acceptedAnswer": {"@type": "Answer", "text": "We are at 8560 Holcomb Bridge Rd, Suite 108, Alpharetta, GA 30022, in North Atlanta. It is an easy drive from Roswell, Johns Creek, and the rest of metro Atlanta, right next to SushiYOKO."}}, {"@type": "Question", "name": "What are your hours?", "acceptedAnswer": {"@type": "Answer", "text": "Monday through Saturday, 10 AM to 8 PM. Sunday, 10 AM to 6 PM."}}, {"@type": "Question", "name": "What can I buy at Tomato2?", "acceptedAnswer": {"@type": "Answer", "text": "Onigiri, bento boxes, egg sando, fruit sando, osozai side dishes, sashimi and sushi, Japanese bread, sake, and imported Japanese snacks and pantry staples. Fresh items are made every morning by the chef behind SushiYOKO."}}, {"@type": "Question", "name": "Can I order party sushi platters?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Choose a platter in the Party Sushi section and call us at (770) 263-7838 to place your order for pickup."}}, {"@type": "Question", "name": "Do you deliver or take online orders?", "acceptedAnswer": {"@type": "Answer", "text": "Online ordering is not available yet. Please call (770) 263-7838 to order, then pick up at the store."}}, {"@type": "Question", "name": "Is there a Japanese restaurant at Tomato2?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. SushiYOKO, our Japanese restaurant in Alpharetta, is under the same roof and serves lunch sets, katsu, bowls, noodles, and sushi. Lunch is 11:30 AM to 2 PM Tuesday through Sunday, dinner is 5:30 PM to 8:30 PM Tuesday through Saturday and until 8 PM on Sunday. Closed Monday."}}]}
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Where is Tomato2, the Japanese grocery in Atlanta?", "acceptedAnswer": {"@type": "Answer", "text": "We are at 8560 Holcomb Bridge Rd, Suite 108, Alpharetta, GA 30022, in North Atlanta. It is an easy drive from Roswell, Johns Creek, and the rest of metro Atlanta, right next to SushiYOKO."}}, {"@type": "Question", "name": "What are your hours?", "acceptedAnswer": {"@type": "Answer", "text": "Monday through Saturday, 10 AM to 8 PM. Sunday, 10 AM to 6 PM."}}, {"@type": "Question", "name": "What can I buy at Tomato2?", "acceptedAnswer": {"@type": "Answer", "text": "Onigiri, bento boxes, egg sando, fruit sando, Japanese side dishes (osozai), sashimi and sushi, Japanese bread, sake, and imported Japanese snacks and pantry staples. Fresh items are made every morning by the chef behind SushiYOKO."}}, {"@type": "Question", "name": "Can I order sushi party platters?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Choose a platter in the Sushi Party Platters section and call us at (770) 263-7838 to place your order for pickup."}}, {"@type": "Question", "name": "Do you deliver or take online orders?", "acceptedAnswer": {"@type": "Answer", "text": "Online ordering is not available yet. Please call (770) 263-7838 to order, then pick up at the store."}}, {"@type": "Question", "name": "Is there a Japanese restaurant at Tomato2?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. SushiYOKO, our Japanese restaurant in Alpharetta, is under the same roof and serves lunch sets, katsu, bowls, noodles, and sushi. Lunch is 11:30 AM to 2 PM Tuesday through Sunday, dinner is 5:30 PM to 8:30 PM Tuesday through Saturday and until 8 PM on Sunday. Closed Monday."}}]}
 </script>
 <style>
 :root{
@@ -147,6 +147,7 @@ h1,.brandmark{font-family:var(--serif);font-weight:600}
 .meta-row{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:22px;font-size:14px;color:var(--muted)}
 .meta-row b{color:var(--ink);font-weight:600}
 .hero-photo{position:relative;border-radius:28px;overflow:hidden;aspect-ratio:4/5;background:#e9e3d9;box-shadow:0 30px 60px -30px rgba(28,26,25,.45);cursor:pointer}
+.hero-photo picture{display:block;width:100%;height:100%}
 .hero-photo img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
 .hero-photo:hover img{transform:scale(1.03)}
 .badge{position:absolute;left:16px;bottom:16px;right:16px;display:flex;align-items:center;justify-content:space-between;gap:10px;background:rgba(255,255,255,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-radius:16px;padding:12px 14px;font-size:14px}
@@ -266,6 +267,9 @@ h2{font-family:var(--serif);font-size:clamp(34px,5vw,58px);line-height:1.02;lett
 .info dd{margin:0}
 .info a{font-weight:600}
 .panel.dark p{color:rgba(251,246,238,.78);margin:0 0 22px}
+.panel.dark .btn-red{background:var(--red);color:#fff}
+.panel.dark .btn-red:hover{background:#b81f16}
+.panel.dark .cta-row{display:flex;flex-wrap:wrap;gap:10px}
 @media (max-width:760px){.visit{grid-template-columns:1fr}.info div{grid-template-columns:76px 1fr}}
 
 .storefront{position:relative;margin:0 0 var(--gap);border-radius:var(--radius);overflow:hidden;aspect-ratio:2/1;background:#e4ddd2;box-shadow:0 1px 0 var(--line),0 10px 30px -22px rgba(28,26,25,.4)}
@@ -432,6 +436,25 @@ footer h4{color:#fff;margin:0 0 12px;font-size:12px;letter-spacing:.12em;text-tr
 @media (prefers-reduced-motion:reduce){.card .photo img,.tomato,.brand:hover img,.progress .rice.run{animation:none!important}.sparkle{display:none}}
 
 
+/* ---- seasonal garapon cover (first visit, until 12/31) ---- */
+.intro .gp-c{display:none}
+.gp-intro .intro{animation-delay:4s}
+.gp-intro .intro .half{animation-delay:3.2s}
+.gp-intro .intro .intro-c.std{display:none}
+.gp-intro .intro .gp-c{display:grid;animation-delay:2.95s}
+.gp-intro .intro .intro-skip{animation-delay:2.95s}
+.gpi{width:min(64vmin,400px);aspect-ratio:1;border-radius:50%;background:#fffaf3;display:grid;place-items:center;box-shadow:0 20px 50px -18px rgba(0,0,0,.55);animation:gi-pop .45s cubic-bezier(.2,.9,.3,1.3) both}
+.gpi svg{width:86%;height:auto;display:block;overflow:visible}
+.gpi .idrum{transform-box:view-box;transform-origin:160px 120px;animation:gi-spin 1.7s cubic-bezier(.3,0,.2,1) .15s both}
+.gpi .iball{transform-box:view-box;fill:var(--gpb,#f0c24b);animation:gi-ball 1.1s linear 1.7s both}
+.gpi .iconf rect{transform-box:fill-box;animation:gi-conf 1.3s ease-out 1.95s both}
+.gpi .iconf rect:nth-child(2n){animation-delay:2.05s}.gpi .iconf rect:nth-child(3n){animation-delay:2.15s}
+.gp-c .intro-name{font-size:clamp(20px,3.8vmin,32px);animation-delay:2.1s}
+@keyframes gi-pop{from{transform:scale(.3);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes gi-spin{from{transform:rotate(0)}to{transform:rotate(1080deg)}}
+@keyframes gi-ball{0%{opacity:0;transform:translate(0,-6px)}10%{opacity:1;transform:translate(0,0)}45%{opacity:1;transform:translate(6px,58px)}60%{transform:translate(14px,44px)}75%{transform:translate(22px,60px)}87%{transform:translate(31px,54px)}100%{opacity:1;transform:translate(40px,62px)}}
+@keyframes gi-conf{0%{opacity:0;transform:translateY(-14px) rotate(0)}15%{opacity:1}100%{opacity:1;transform:translateY(46px) rotate(220deg)}}
+
 /* ---- opening cover ---- */
 .intro{position:fixed;inset:0;z-index:300;display:grid;place-items:center;overflow:hidden;cursor:pointer;animation:i-end .01s linear 2.9s forwards}
 .no-intro .intro{display:none}
@@ -516,14 +539,43 @@ footer h4{color:#fff;margin:0 0 12px;font-size:12px;letter-spacing:.12em;text-tr
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
 </style>
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-JVD32K25NZ"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-JVD32K25NZ");</script>
 </head>
 <body>
-<script>try{if((sessionStorage.getItem('t2intro')&&!/[?&]scroll\b/.test(location.search))||matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('no-intro')}catch(e){}</script>
+<script>try{var _d=document.documentElement,_rm=matchMedia('(prefers-reduced-motion: reduce)').matches,_g=/[?&]garapon\b/.test(location.search),_on=Date.now()<Date.parse('2027-01-01T00:00:00-05:00');if(_rm&&!_g)_d.classList.add('no-intro');else if(_on){var _n=parseInt(localStorage.getItem('t2gara'),10)||0;if(_g||_n%2===0){_d.classList.add('gp-intro');_d.style.setProperty('--gpb',['#f0c24b','#d42a1f','#2e7d5b','#3b5bdb','#ffffff'][Math.floor(Math.random()*5)])}if(!_g)localStorage.setItem('t2gara',String(_n+1))}else if(sessionStorage.getItem('t2intro')&&!/[?&]scroll\b/.test(location.search))_d.classList.add('no-intro')}catch(e){}</script>
 <div class="intro" id="intro" aria-hidden="true">
   <div class="half l"></div><div class="half r"></div>
-  <div class="intro-c">
+  <div class="intro-c std">
     <img src="images/logo-512.webp" alt="" width="400" height="400" fetchpriority="high">
     <div class="intro-name">Tomato2<span>.</span></div>
+  </div>
+  <div class="intro-c gp-c">
+    <div class="gpi">
+      <svg viewBox="0 0 320 300" aria-hidden="true">
+        <defs>
+          <linearGradient id="igold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3d27a"/><stop offset=".55" stop-color="#d9a441"/><stop offset="1" stop-color="#b37d22"/></linearGradient>
+          <linearGradient id="iwood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e7b862"/><stop offset="1" stop-color="#c48b33"/></linearGradient>
+        </defs>
+        <path d="M160 140 L128 262 L146 262 L160 196 L174 262 L192 262 Z" fill="#e9e4da" stroke="#bdb4a6" stroke-width="2"/>
+        <path d="M40 262 L280 262 L262 288 L58 288 Z" fill="url(#iwood)"/>
+        <rect x="70" y="246" width="150" height="18" rx="4" fill="#f6efe4" stroke="#c48b33" stroke-width="3"/>
+        <circle cx="178" cy="255" r="7" fill="#c0392b"/><circle cx="196" cy="256" r="7" fill="#2e7d5b"/>
+        <g class="idrum">
+          <polygon points="160,40 217,63 240,120 217,177 160,200 103,177 80,120 103,63" fill="url(#igold)" stroke="#9a6a1a" stroke-width="3"/>
+          <polygon points="160,62 201,79 218,120 201,161 160,178 119,161 102,120 119,79" fill="none" stroke="#fff3c9" stroke-opacity=".55" stroke-width="3"/>
+          <g stroke="#9a6a1a" stroke-opacity=".35" stroke-width="2"><line x1="160" y1="40" x2="160" y2="200"/><line x1="80" y1="120" x2="240" y2="120"/><line x1="103" y1="63" x2="217" y2="177"/><line x1="217" y1="63" x2="103" y2="177"/></g>
+          <circle cx="160" cy="120" r="14" fill="#f6efe4" stroke="#9a6a1a" stroke-width="3"/>
+          <rect x="160" y="114" width="78" height="12" rx="6" fill="#8a5a17"/>
+          <rect x="230" y="96" width="14" height="40" rx="7" fill="#5b3a0e"/>
+          <rect x="88" y="168" width="22" height="12" rx="4" fill="#9a6a1a"/>
+        </g>
+        <circle class="iball" cx="99" cy="182" r="12" stroke="#7a5312" stroke-width="2"/>
+        <g class="iconf"><rect x="52" y="36" width="8" height="13" fill="#c0392b"/><rect x="256" y="26" width="8" height="13" fill="#d9a441"/><rect x="30" y="104" width="7" height="11" fill="#2e7d5b"/><rect x="278" y="140" width="7" height="11" fill="#c0392b"/><rect x="108" y="10" width="7" height="11" fill="#3b5bdb"/><rect x="204" y="6" width="7" height="11" fill="#2e7d5b"/><rect x="14" y="60" width="7" height="11" fill="#d9a441"/><rect x="296" y="70" width="7" height="11" fill="#3b5bdb"/><rect x="150" y="-6" width="8" height="13" fill="#c0392b"/><rect x="284" y="200" width="7" height="11" fill="#d9a441"/><rect x="24" y="170" width="7" height="11" fill="#3b5bdb"/></g>
+      </svg>
+    </div>
+    <div class="intro-name">Garapon Raffle <span>·</span> Dec 20–31</div>
   </div>
   <div class="intro-skip">Tap to skip</div>
 </div>
@@ -538,14 +590,14 @@ footer h4{color:#fff;margin:0 0 12px;font-size:12px;letter-spacing:.12em;text-tr
     </a>
     <ul class="links">
       <li><a href="#raffle" class="nav-event">Raffle</a></li>
-      <li><a href="#find">What's Here</a></li>
-      <li><a href="#party">Party Sushi</a></li>
+      <li><a href="#find">In the Store</a></li>
+      <li><a href="#party">Sushi Platters</a></li>
       <li><a href="#story">Our Kitchen</a></li>
       <li><a href="#visit">Visit</a></li>
       <li><a href="#sushiyoko">SushiYOKO</a></li>
     </ul>
     <div class="actions">
-      <div class="lang" aria-label="Language"><a href="./" aria-current="true" lang="en">ENG</a><span aria-hidden="true">/</span><a href="ja/" lang="ja" hreflang="ja">JAP</a></div>
+      <div class="lang" aria-label="Language"><a href="./" aria-current="true" lang="en">EN</a><span aria-hidden="true">/</span><a href="ja/" lang="ja" hreflang="ja">JP</a></div>
             <a class="btn btn-red" href="tel:7702637838">Call to Order</a>
       <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></svg></button>
     </div>
@@ -553,8 +605,8 @@ footer h4{color:#fff;margin:0 0 12px;font-size:12px;letter-spacing:.12em;text-tr
 </header>
 <nav class="drawer" id="drawer" aria-label="Mobile">
   <a href="#raffle">Year-End Raffle 🎉</a>
-  <a href="#find">What's Here</a>
-  <a href="#party">Party Sushi</a>
+  <a href="#find">In the Store</a>
+  <a href="#party">Sushi Platters</a>
   <a href="#story">Our Kitchen</a>
   <a href="#visit">Visit &amp; Hours</a>
   <a href="#sushiyoko">SushiYOKO Restaurant</a>
@@ -573,7 +625,7 @@ footer h4{color:#fff;margin:0 0 12px;font-size:12px;letter-spacing:.12em;text-tr
         <p class="sub">Atlanta's home for fresh onigiri, bento boxes, and Japanese sandos. Made every morning by the chef behind SushiYOKO.</p>
         <div class="cta-row">
           <a class="btn btn-red" href="tel:7702637838">Call to Order</a>
-          <a class="btn btn-ghost" href="#find">See what's here</a>
+          <a class="btn btn-ghost" href="#find">See what's in store</a>
         </div>
         <div class="meta-row">
           <span class="openbadge" id="openBadge" hidden><i></i><span></span></span><span><b>Mon–Sat</b> 10 AM–8 PM · <b>Sun</b> 10 AM–6 PM</span>
@@ -581,7 +633,7 @@ footer h4{color:#fff;margin:0 0 12px;font-size:12px;letter-spacing:.12em;text-tr
         </div>
       </div>
       <div class="hero-photo reveal" role="button" tabindex="0" aria-label="Open: Made fresh, every morning" data-open="story-chef">
-        <img src="https://sushiyokoatl.com/images/chef_tuna.jpeg" alt="Chef Tomo smiling while breaking down a whole tuna at SushiYOKO" width="1750" height="2187" fetchpriority="high">
+        <picture><source type="image/webp" srcset="images/chef-tuna-640.webp 640w, images/chef-tuna-1100.webp 1100w" sizes="(max-width:760px) 92vw, 560px"><img src="images/chef-tuna-1100.jpg" alt="Chef Tomo smiling while breaking down a whole tuna at SushiYOKO" width="1100" height="1375" fetchpriority="high" decoding="async"></picture>
         <div class="badge"><span><b>Chef Tomo · Since 1996</b>35+ years of Japanese cooking</span><span class="plus" aria-hidden="true">+</span></div>
       </div>
     </div>
@@ -623,13 +675,13 @@ footer h4{color:#fff;margin:0 0 12px;font-size:12px;letter-spacing:.12em;text-tr
           </div>
         </div>
         <div class="ev-text">
-          <p class="ev-eyebrow">Our Traditional Year-End Big Sale!!</p>
+          <p class="ev-eyebrow">Our Annual Year-End Sale!</p>
           <h2 id="raffle-h"><span class="ev-jp">Garapon Raffle</span><span class="ev-en">From December 4</span></h2>
           <div class="prize"><span class="pz-label">Grand Prize</span><b>$500</b><span class="pz-what">Delta Gift Card</span></div>
           <ol class="steps">
-            <li><b>For every $10 purchase</b>, you will receive 1 raffle stamp.</li>
-            <li><b>Collect 10 stamps</b> to play one Garapon draw.</li>
-            <li><b>Drawing period: December 20 – 31</b> at Tomato2.</li>
+            <li><b>Fill out an entry card</b> in store and get 1 raffle stamp.</li>
+            <li><b>Get 1 raffle stamp</b> for every $10 you spend, starting December 4.</li>
+            <li><b>Collect 10 stamps</b> for one spin of the Garapon, a traditional Japanese raffle drum. Spin at Tomato2 from <b>December 20 to 31</b>.</li>
           </ol>
           <p class="fine">No purchase necessary. Purchase does not increase chances of winning. Free entry method available at customer service.</p>
           <div class="cta-row"><a class="btn btn-red" href="https://www.instagram.com/sushiyoko_tomato2/" target="_blank" rel="noopener">Check Instagram for updates</a></div>
@@ -651,7 +703,7 @@ footer h4{color:#fff;margin:0 0 12px;font-size:12px;letter-spacing:.12em;text-tr
         <div class="os-info">
           <p class="os-price"><small>Three-tier box (sandanjū)</small><b>$375</b></p>
           <ul class="os-notes">
-            <li>Limited quantity. Please reserve early.</li>
+            <li>Limited quantities. Please reserve early.</li>
             <li><b>Pickup: December 31, 10 AM – 6 PM</b></li>
           </ul>
           <a class="btn btn-red" href="tel:7702637838">Call to Reserve · (770) 263-7838</a>
@@ -664,7 +716,7 @@ footer h4{color:#fff;margin:0 0 12px;font-size:12px;letter-spacing:.12em;text-tr
   <div class="wrap">
     <nav class="quick reveal" aria-label="Quick actions">
       <a class="q red" href="tel:7702637838"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg></span><b>Call to Order</b><small>(770) 263-7838</small></a>
-      <a class="q" href="#party"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg></span><b>Party Sushi</b><small>Platters $40–$200</small></a>
+      <a class="q" href="#party"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg></span><b>Sushi Platters</b><small>$40–$200</small></a>
       <a class="q" href="https://www.google.com/maps/search/?api=1&amp;query=8560+Holcomb+Bridge+Rd+Ste+108+Alpharetta+GA+30022" target="_blank" rel="noopener"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span><b>Directions</b><small>Alpharetta, GA</small></a>
       <a class="q" href="#visit"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><b>Hours</b><small id="qHours">Open 7 days</small></a>
       <a class="q" href="https://www.instagram.com/sushiyoko_tomato2/" target="_blank" rel="noopener"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></span><b>Instagram</b><small>What's fresh today</small></a>
@@ -696,8 +748,8 @@ footer h4{color:#fff;margin:0 0 12px;font-size:12px;letter-spacing:.12em;text-tr
         </article>
         <article class="card reveal" data-group="items" tabindex="0" role="button" aria-haspopup="dialog">
           <div class="photo"><picture><source type="image/webp" srcset="images/bento-720.webp 720w, images/bento-1400.webp 1400w" sizes="(max-width:760px) 50vw, (max-width:1000px) 33vw, 290px"><img src="images/bento-1400.jpg" alt="Bento boxes on the Tomato2 shelf, including Japanese curry and grilled salmon bento" width="1400" height="1050" style="object-position:55% 62%" loading="lazy" decoding="async"></picture></div>
-          <div class="body"><span class="kicker">Grab &amp; Go</span><h3>Bento Boxes</h3><p>House-made bento boxes with the same cooking, and the same homemade sauces, as the restaurant.</p><span class="more">Read more</span></div>
-          <div class="detail"><p>House-made bento boxes with the same cooking, and the same homemade sauces, as the restaurant. A full Japanese lunch, ready to take with you.</p></div>
+          <div class="body"><span class="kicker">Grab &amp; Go</span><h3>Bento Boxes</h3><p>House-made bento boxes made with the same recipes and house sauces as the restaurant.</p><span class="more">Read more</span></div>
+          <div class="detail"><p>House-made bento boxes made with the same recipes and house sauces as the restaurant. A full Japanese lunch, ready to take with you.</p></div>
         </article>
         <article class="card reveal" data-group="items" tabindex="0" role="button" aria-haspopup="dialog">
           <div class="photo"><picture><source type="image/webp" srcset="images/egg-sando-720.webp 720w, images/egg-sando-1400.webp 1400w" sizes="(max-width:760px) 50vw, (max-width:1000px) 33vw, 290px"><img src="images/egg-sando-1400.jpg" alt="Japanese egg sandos (tamago sando) on soft milk bread" width="1400" height="933" loading="lazy" decoding="async"></picture></div>
@@ -707,17 +759,17 @@ footer h4{color:#fff;margin:0 0 12px;font-size:12px;letter-spacing:.12em;text-tr
         <article class="card reveal" data-group="items" tabindex="0" role="button" aria-haspopup="dialog">
           <div class="photo"><picture><source type="image/webp" srcset="images/fruit-sando-720.webp 720w, images/fruit-sando-1400.webp 1400w" sizes="(max-width:760px) 50vw, (max-width:1000px) 33vw, 290px"><img src="images/fruit-sando-1400.jpg" alt="Fruit sandos with strawberry, mandarin and kiwi in whipped cream" width="1400" height="933" loading="lazy" decoding="async"></picture></div>
           <div class="body"><span class="kicker">Japanese Sandwich</span><h3>Fruit Sando</h3><p>Fresh fruit and lightly sweet cream between pillowy shokupan.</p><span class="more">Read more</span></div>
-          <div class="detail"><p>Fresh fruit and lightly sweet cream between pillowy shokupan. A proper Japanese fruits sando, made in Alpharetta.</p></div>
+          <div class="detail"><p>Fresh fruit and lightly sweet cream between pillowy shokupan. A proper Japanese fruit sando, made in Alpharetta.</p></div>
         </article>
         <article class="card reveal" data-group="items" tabindex="0" role="button" aria-haspopup="dialog">
-          <div class="photo"><picture><source type="image/webp" srcset="images/osozai-720.webp 720w, images/osozai-1400.webp 1400w" sizes="(max-width:760px) 50vw, (max-width:1000px) 33vw, 290px"><img src="images/osozai-1400.jpg" alt="Packaged Japanese small dishes including kinpira gobo and spinach shiraae" width="1400" height="933" loading="lazy" decoding="async"></picture></div>
-          <div class="body"><span class="kicker">Made by Hand</span><h3>Small Dishes</h3><p>The daily home-style sides Chef Tomo prepares each morning.</p><span class="more">Read more</span></div>
+          <div class="photo"><picture><source type="image/webp" srcset="images/osozai-720.webp 720w, images/osozai-1400.webp 1400w" sizes="(max-width:760px) 50vw, (max-width:1000px) 33vw, 290px"><img src="images/osozai-1400.jpg" alt="Packaged Japanese side dishes including kinpira gobo and spinach shiraae" width="1400" height="933" loading="lazy" decoding="async"></picture></div>
+          <div class="body"><span class="kicker">Made by Hand</span><h3>Side Dishes</h3><p>The daily home-style sides Chef Tomo prepares each morning.</p><span class="more">Read more</span></div>
           <div class="detail"><p>The daily home-style sides Chef Tomo prepares each morning. They change with what is good that day.</p></div>
         </article>
         <article class="card reveal" data-group="items" tabindex="0" role="button" aria-haspopup="dialog">
           <div class="photo"><picture><source type="image/webp" srcset="images/sushi-720.webp 720w, images/sushi-1400.webp 1400w" sizes="(max-width:760px) 50vw, (max-width:1000px) 33vw, 290px"><img src="images/sushi-1400.jpg" alt="Assorted nigiri sushi and mini chirashi sushi boxes in the Tomato2 case" width="1400" height="1050" style="object-position:50% 62%" loading="lazy" decoding="async"></picture></div>
-          <div class="body"><span class="kicker">Fresh Fish</span><h3>Sashimi &amp; Sushi</h3><p>Fresh sashimi and sushi to take home, cut from the same quality fish we serve at the SushiYOKO counter.</p><span class="more">Read more</span></div>
-          <div class="detail"><p>Fresh sashimi and sushi to take home, cut from the same quality fish we serve at the SushiYOKO counter.</p></div>
+          <div class="body"><span class="kicker">Fresh Fish</span><h3>Sashimi &amp; Sushi</h3><p>Fresh sashimi and sushi to take home, cut from the same quality of fish we serve at the SushiYOKO counter.</p><span class="more">Read more</span></div>
+          <div class="detail"><p>Fresh sashimi and sushi to take home, cut from the same quality of fish we serve at the SushiYOKO counter.</p></div>
         </article>
         <article class="card reveal" data-group="items" tabindex="0" role="button" aria-haspopup="dialog">
           <div class="photo"><picture><source type="image/webp" srcset="images/sake-720.webp 720w, images/sake-1400.webp 1400w" sizes="(max-width:760px) 50vw, (max-width:1000px) 33vw, 290px"><img src="images/sake-1400.jpg" alt="Shelf of Dassai Blue junmai daiginjo sake bottles" width="1400" height="933" loading="lazy" decoding="async"></picture></div>
@@ -742,7 +794,7 @@ footer h4{color:#fff;margin:0 0 12px;font-size:12px;letter-spacing:.12em;text-tr
   <!-- PARTY SUSHI -->
   <section class="block" id="party" aria-labelledby="party-h">
     <div class="wrap">
-      <div class="head reveal"><div><span class="eyebrow">Now accepting orders</span><h2 id="party-h">Sushi Party Platters</h2><p>Party sushi platters for pickup in Alpharetta, an easy drive from Roswell. Choose your platters, then call us to place the order.</p></div></div>
+      <div class="head reveal"><div><span class="eyebrow">Now accepting orders</span><h2 id="party-h">Sushi Party Platters</h2><p>Sushi party platters for pickup in Alpharetta, an easy drive from Roswell. Choose your platters, then call us to place the order.</p></div></div>
       <div class="grid three">
           <article class="card pcard reveal" data-group="party" data-add="p40" data-name="Platter 1" data-price="40" tabindex="0" role="button" aria-haspopup="dialog">
             <div class="photo round"><picture><source type="image/webp" srcset="images/party-40.webp?v=3"><img src="images/party-40.jpg?v=3" alt="Party sushi Platter 1: Inari, maki rolls and tamago nigiri." width="1050" height="900" loading="lazy" decoding="async"></picture></div>
@@ -795,13 +847,13 @@ footer h4{color:#fff;margin:0 0 12px;font-size:12px;letter-spacing:.12em;text-tr
           <div class="body">
             <span class="kicker">Since 1996</span>
             <h3>Chef Tomo</h3>
-            <p>Chef Tomo has cooked Japanese food for more than 35 years, and has run SushiYOKO and Tomato2, our Japanese grocery, since 1996. He still wakes up every morning to make the small dishes sold in the shop by hand, along with the onigiri and bentos on the grocery shelves.</p>
+            <p>Chef Tomo has cooked Japanese food for more than 35 years, and has run SushiYOKO and Tomato2, our Japanese grocery, since 1996. He still gets up early every morning to hand-make the side dishes sold in the shop, along with the onigiri and bentos on the grocery shelves.</p>
             <p class="pull">Onigiri, bento, and sandos, made fresh every morning by the same kitchen that runs SushiYOKO.</p>
             <span class="more">Read more</span>
           </div>
           <div class="detail" data-title="Made fresh, every morning">
-            <p>Chef Tomo has cooked Japanese food for more than 35 years, and has run SushiYOKO and Tomato2, our Japanese grocery, since 1996. He still wakes up every morning to make the small dishes sold in the shop by hand, along with the onigiri and bentos on the grocery shelves.</p>
-            <p>Tomato2 is a destination of its own. Come for lunch to go, stock the pantry, or pick up dinner on the way home.</p>
+            <p>Chef Tomo has cooked Japanese food for more than 35 years, and has run SushiYOKO and Tomato2, our Japanese grocery, since 1996. He still gets up early every morning to hand-make the side dishes sold in the shop, along with the onigiri and bentos on the grocery shelves.</p>
+            <p>Tomato2 is a destination in its own right. Come for lunch to go, stock the pantry, or pick up dinner on the way home.</p>
             <p class="pull">Onigiri, bento, and sandos, made fresh every morning by the same kitchen that runs SushiYOKO.</p>
           </div>
         </article>
@@ -834,9 +886,10 @@ footer h4{color:#fff;margin:0 0 12px;font-size:12px;letter-spacing:.12em;text-tr
         </div>
         <div class="panel dark reveal">
           <h3>Lunch to go, or dinner on the way home.</h3>
-          <p>Tomato2 is a destination of its own. Come for lunch to go, stock the pantry, or pick up dinner on the way home.</p>
+          <p>Tomato2 is a destination in its own right. Come for lunch to go, stock the pantry, or pick up dinner on the way home.</p>
           <div class="cta-row">
             <a class="btn btn-red" href="tel:7702637838">Call to Order</a>
+            <a class="btn btn-light" href="https://www.google.com/search?q=Tomato+2+Japanese+Grocery+Alpharetta#lrd=0x88f5a0acca932907:0xff9e0543a05e5204,3" target="_blank" rel="noopener">★ Review us on Google</a>
           </div>
         </div>
       </div>
@@ -849,7 +902,7 @@ footer h4{color:#fff;margin:0 0 12px;font-size:12px;letter-spacing:.12em;text-tr
       <div class="head reveal"><div><h2 id="sy-h">Japanese Restaurant in Alpharetta: SushiYOKO</h2></div></div>
       <article class="card feature sy reveal" data-group="sy" tabindex="0" role="button" aria-haspopup="dialog" data-link="https://sushiyokoatl.com/menu" data-link-label="See the full menu">
           <div class="ph"><picture><source type="image/webp" srcset="images/sushiyoko-720.webp 720w, images/sushiyoko-1400.webp 1400w" sizes="(max-width:760px) 100vw, 640px"><img src="images/sushiyoko-1400.jpg" alt="SushiYOKO dining room with the sushi counter and the Tomato2 grocery behind it" width="1400" height="1050" loading="lazy" decoding="async" style="object-position:50% 60%"></picture><span class="ph-title" lang="ja" aria-hidden="true">寿司横</span></div>
-          <div class="body"><span class="kicker">Sit Down</span><h3>SushiYOKO Restaurant</h3><p>Lunch sets, katsu, bowls, noodles, and sushi. Tue–Sun, lunch &amp; dinner.</p><span class="more">Read more</span></div>
+          <div class="body"><span class="kicker">Dine In</span><h3>SushiYOKO Restaurant</h3><p>Lunch sets, katsu, bowls, noodles, and sushi. Tue–Sun, lunch &amp; dinner.</p><span class="more">Read more</span></div>
           <div class="detail"><p>Lunch sets, katsu, bowls, noodles, and sushi. See the full menu.</p><p><b>SushiYOKO hours</b></p><table class="hrs"><tr><th>Tue – Sat</th><td>Lunch 11:30 AM – 2:00 PM<br>Dinner 5:30 PM – 8:30 PM</td></tr><tr><th>Sunday</th><td>Lunch 11:30 AM – 2:00 PM<br>Dinner 5:30 PM – 8:00 PM</td></tr><tr><th>Monday</th><td>Closed</td></tr></table></div>
         </article>
     </div>
@@ -861,8 +914,8 @@ footer h4{color:#fff;margin:0 0 12px;font-size:12px;letter-spacing:.12em;text-tr
       <div class="faq reveal">
         <details><summary>Where is Tomato2, the Japanese grocery in Atlanta?</summary><p>We are at 8560 Holcomb Bridge Rd, Suite 108, Alpharetta, GA 30022, in North Atlanta. It is an easy drive from Roswell, Johns Creek, and the rest of metro Atlanta, right next to SushiYOKO.</p></details>
         <details><summary>What are your hours?</summary><p>Monday through Saturday, 10 AM to 8 PM. Sunday, 10 AM to 6 PM.</p></details>
-        <details><summary>What can I buy at Tomato2?</summary><p>Onigiri, bento boxes, egg sando, fruit sando, osozai side dishes, sashimi and sushi, Japanese bread, sake, and imported Japanese snacks and pantry staples. Fresh items are made every morning by the chef behind SushiYOKO.</p></details>
-        <details><summary>Can I order party sushi platters?</summary><p>Yes. Choose a platter in the Party Sushi section and call us at (770) 263-7838 to place your order for pickup.</p></details>
+        <details><summary>What can I buy at Tomato2?</summary><p>Onigiri, bento boxes, egg sando, fruit sando, Japanese side dishes (osozai), sashimi and sushi, Japanese bread, sake, and imported Japanese snacks and pantry staples. Fresh items are made every morning by the chef behind SushiYOKO.</p></details>
+        <details><summary>Can I order sushi party platters?</summary><p>Yes. Choose a platter in the Sushi Party Platters section and call us at (770) 263-7838 to place your order for pickup.</p></details>
         <details><summary>Do you deliver or take online orders?</summary><p>Online ordering is not available yet. Please call (770) 263-7838 to order, then pick up at the store.</p></details>
         <details><summary>Is there a Japanese restaurant at Tomato2?</summary><p>Yes. SushiYOKO, our Japanese restaurant in Alpharetta, is under the same roof and serves lunch sets, katsu, bowls, noodles, and sushi. Lunch is 11:30 AM to 2 PM Tuesday through Sunday, dinner is 5:30 PM to 8:30 PM Tuesday through Saturday and until 8 PM on Sunday. Closed Monday.</p></details>
       </div>
@@ -891,6 +944,7 @@ footer h4{color:#fff;margin:0 0 12px;font-size:12px;letter-spacing:.12em;text-tr
         <h4>Tomato2</h4>
         <ul>
           <li><a href="tel:7702637838">Call to Order</a></li>
+          <li><a href="https://www.google.com/search?q=Tomato+2+Japanese+Grocery+Alpharetta#lrd=0x88f5a0acca932907:0xff9e0543a05e5204,3" target="_blank" rel="noopener">Write a Google review</a></li>
           <li><a href="https://www.instagram.com/sushiyoko_tomato2/" target="_blank" rel="noopener">Instagram</a></li>
           <li><a href="#visit">Visit</a></li>
           <li><a href="https://sushiyokoatl.com/accessibility">Accessibility</a></li>
@@ -932,11 +986,12 @@ footer h4{color:#fff;margin:0 0 12px;font-size:12px;letter-spacing:.12em;text-tr
     if(root.classList.contains('no-intro')){intro.remove()}
     else{
       try{sessionStorage.setItem('t2intro','1')}catch(e){}
+      const gp=root.classList.contains('gp-intro');
       root.style.overflow='hidden';
       const end=()=>{if(!intro.isConnected)return;intro.remove();root.style.overflow=''};
       intro.addEventListener('click',()=>{intro.classList.add('skip');setTimeout(end,380)});
       addEventListener('keydown',function k(e){if(e.key==='Escape'||e.key==='Enter'||e.key===' '){intro.classList.add('skip');setTimeout(end,380);removeEventListener('keydown',k)}});
-      setTimeout(end,3000);
+      setTimeout(end,gp?4100:3000);
     }
   }
 
