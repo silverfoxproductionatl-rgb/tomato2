@@ -9,7 +9,7 @@
   var TEL = 'tel:7702637838';
   var T = JA
     ? { events: 'イベント・お知らせ', eventsLead: 'トマト2の最新のイベントです。', sales: '今週のセール', salesLead: '店頭でのお値段です。数に限りがあります。', arrivals: '新入荷', arrivalsLead: '入ったばかりの商品です。', call: '電話で問い合わせ', was: '通常' }
-    : { events: 'Events & News', eventsLead: "What's happening at Tomato2.", sales: "This Week's Specials", salesLead: 'In store prices while supplies last.', arrivals: 'New Arrivals', arrivalsLead: 'Recently added to the shelves.', call: 'Call the store', was: 'Reg.' };
+    : { events: 'Events & News', eventsLead: "What's happening at Tomato2.", sales: "This Week's Specials", salesLead: 'In-store prices, while supplies last.', arrivals: 'New Arrivals', arrivalsLead: 'Recently added to the shelves.', call: 'Call the store', was: 'Reg.' };
 
   var today = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
   var live = function (x) { return x && x.on && (!x.start || x.start <= today) && (!x.end || today <= x.end); };
