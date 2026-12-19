@@ -32,7 +32,7 @@
   "@context": "https://schema.org",
   "@type": "GroceryStore",
   "name": "Tomato2",
-  "description": "アルファレッタの家族経営の日本食料品店。SushiYOKOのシェフ・トモが毎朝つくるおにぎり、お弁当、玉子サンド、フルーツサンド、刺身、日本酒、日本からの輸入食材。",
+  "description": "アルファレッタの日本食料品店。SushiYOKOのシェフ・トモが毎朝つくるおにぎり、お弁当、玉子サンド、フルーツサンド、刺身、日本酒、日本からの輸入食材。",
   "image": ["https://tomato-2.com/images/storefront-1800.jpg","https://tomato-2.com/images/onigiri-1400.jpg","https://tomato-2.com/images/bento-1400.jpg"],
   "logo": "https://tomato-2.com/images/logo-512.png",
   "hasMap": "https://www.google.com/maps/search/?api=1&query=8560+Holcomb+Bridge+Rd+Ste+108+Alpharetta+GA+30022",
@@ -57,7 +57,7 @@
 }
 </script>
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "トマト2はアトランタのどこにありますか？", "acceptedAnswer": {"@type": "Answer", "text": "8560 Holcomb Bridge Rd, Suite 108, Alpharetta, GA 30022。ノースアトランタのアルファレッタ、SushiYOKOのとなりです。ロズウェルやジョンズクリークからも車ですぐです。"}}, {"@type": "Question", "name": "営業時間は？", "acceptedAnswer": {"@type": "Answer", "text": "月〜土 10:00〜20:00、日 10:00〜18:00です。"}}, {"@type": "Question", "name": "どんな商品がありますか？", "acceptedAnswer": {"@type": "Answer", "text": "おにぎり、お弁当、玉子サンド、フルーツサンド、お惣菜、刺身・寿司、パン、日本酒、日本からのお菓子や食材。できたての商品はSushiYOKOのシェフが毎朝つくっています。"}}, {"@type": "Question", "name": "パーティー寿司は注文できますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい。パーティー寿司のコーナーで盛り合わせを選び、(770) 263-7838 までお電話でご注文ください。お店でのお受け取りです。"}}, {"@type": "Question", "name": "配達やオンライン注文はありますか？", "acceptedAnswer": {"@type": "Answer", "text": "オンライン注文はまだご用意していません。(770) 263-7838 にお電話でご注文のうえ、お店でお受け取りください。"}}, {"@type": "Question", "name": "日本食レストランもありますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい。同じ建物に日本食レストランSushiYOKOがあり、ランチセット、カツ、丼、麺類、寿司をお召し上がりいただけます。ランチは火〜日 11:30〜14:00、ディナーは火〜土 17:30〜20:30、日曜 17:30〜20:00。月曜定休です。"}}]}
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "トマト2はアトランタのどこにありますか？", "acceptedAnswer": {"@type": "Answer", "text": "8560 Holcomb Bridge Rd, Suite 108, Alpharetta, GA 30022。ノースアトランタのアルファレッタ、SushiYOKOと同じ店内です。ロズウェルやジョンズクリークからも車ですぐです。"}}, {"@type": "Question", "name": "営業時間は？", "acceptedAnswer": {"@type": "Answer", "text": "月〜土 10:00〜20:00、日 10:00〜18:00です。"}}, {"@type": "Question", "name": "どんな商品がありますか？", "acceptedAnswer": {"@type": "Answer", "text": "おにぎり、お弁当、玉子サンド、フルーツサンド、お惣菜、刺身・寿司、パン、日本酒、日本からのお菓子や食材。できたての商品はSushiYOKOのシェフが毎朝つくっています。"}}, {"@type": "Question", "name": "パーティー寿司は注文できますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい。パーティー寿司のコーナーで盛り合わせを選び、(770) 263-7838 までお電話でご注文ください。お店でのお受け取りです。"}}, {"@type": "Question", "name": "配達やオンライン注文はありますか？", "acceptedAnswer": {"@type": "Answer", "text": "オンライン注文はまだご用意していません。(770) 263-7838 にお電話でご注文のうえ、お店でお受け取りください。"}}, {"@type": "Question", "name": "日本食レストランもありますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい。同じ建物に日本食レストランSushiYOKOがあり、ランチセット、カツ、丼、麺類、寿司をお召し上がりいただけます。ランチは火〜日 11:30〜14:00、ディナーは火〜土 17:30〜20:30、日曜 17:30〜20:00。月曜定休です。"}}]}
 </script>
 <style>
 :root{
@@ -614,6 +614,7 @@ footer h4{color:#fff;margin:0 0 12px;font-size:12px;letter-spacing:.12em;text-tr
 </nav>
 
 <main id="main">
+  <div id="t2-notice" role="status" hidden></div>
   <!-- HERO -->
   <section class="hero" id="top">
     <canvas class="sparkle" id="sparkle" aria-hidden="true" data-ends="2027-01-01T00:00:00-05:00"></canvas>
@@ -712,6 +713,8 @@ footer h4{color:#fff;margin:0 0 12px;font-size:12px;letter-spacing:.12em;text-tr
     </div>
   </section>
 
+  <section class="block t2-sec" id="t2-events" aria-label="Events" hidden></section>
+
   <!-- QUICK ACTIONS -->
   <div class="wrap">
     <nav class="quick reveal" aria-label="クイックメニュー">
@@ -727,24 +730,26 @@ footer h4{color:#fff;margin:0 0 12px;font-size:12px;letter-spacing:.12em;text-tr
   <!-- INTRO -->
   <section class="block">
     <div class="wrap reveal">
-      <p class="lead">トマト2は、アトランタからすぐ、ロズウェルやジョンズクリークにも近いアルファレッタの日本食スーパー・日本食料品店です。同じ建物にある日本食レストランSushiYOKOの味をご家庭でも楽しんでいただけるよう、<em>気軽に買って帰れる本物の日本の味</em>をそろえています。</p>
+      <p class="lead">トマト2は、アトランタからすぐ、ロズウェルやジョンズクリークにも近いアルファレッタの日本食スーパー・日本食料品店です。同じ建物にある日本食レストランSushiYOKOの味をご家庭でも楽しんでいただけるよう、<em>気軽に買って帰れる日本の味</em>をそろえています。</p>
     </div>
   </section>
 
   <!-- WHAT YOU WILL FIND -->
+  <section class="block t2-sec" id="t2-sales" aria-label="Specials" hidden></section>
+
   <section class="block" id="find" aria-labelledby="find-h">
     <div class="wrap">
       <div class="head reveal">
         <div>
           <h2 id="find-h">トマト2の取り扱い商品</h2>
-          <p>すぐ食べられる日本のお惣菜やお弁当、厳選した日本酒とワイン、そして普通のスーパーでは手に入らない輸入食材。リピーターに人気の品々をご紹介します。</p>
+          <p>すぐ食べられるお惣菜やお弁当、日本酒と日本ワイン、そして普通のスーパーにはない日本からの食材がそろっています。</p>
         </div>
       </div>
       <div class="grid items">
         <article class="card reveal" data-group="items" tabindex="0" role="button" aria-haspopup="dialog">
           <div class="photo"><picture><source type="image/webp" srcset="../images/onigiri-720.webp 720w, ../images/onigiri-1400.webp 1400w" sizes="(max-width:760px) 50vw, (max-width:1000px) 33vw, 290px"><img src="../images/onigiri-1400.jpg" alt="トマト2の棚に並ぶおにぎり（スパイシーツナマヨ、明太子、うな玉など）" width="1400" height="1050" style="object-position:50% 60%" loading="lazy" decoding="async"></picture></div>
-          <div class="body"><span class="kicker">アトランタのおにぎり</span><h3>おにぎり</h3><p>定番の具を手で握ったおにぎり。毎朝つくりたてです。</p><span class="more">詳しく見る</span></div>
-          <div class="detail"><p>定番の具を手で握ったおにぎり。毎朝つくりたてです。アトランタで本物のおにぎりをお探しなら、ぜひトマト2へ。</p></div>
+          <div class="body"><span class="kicker">おにぎり</span><h3>おにぎり</h3><p>定番の具を手で握ったおにぎり。毎朝つくりたてです。</p><span class="more">詳しく見る</span></div>
+          <div class="detail"><p>定番の具を手で握ったおにぎり。毎朝つくりたてです。</p></div>
         </article>
         <article class="card reveal" data-group="items" tabindex="0" role="button" aria-haspopup="dialog">
           <div class="photo"><picture><source type="image/webp" srcset="../images/bento-720.webp 720w, ../images/bento-1400.webp 1400w" sizes="(max-width:760px) 50vw, (max-width:1000px) 33vw, 290px"><img src="../images/bento-1400.jpg" alt="トマト2の棚に並ぶお弁当（カレー弁当、焼き鮭弁当など）" width="1400" height="1050" style="object-position:55% 62%" loading="lazy" decoding="async"></picture></div>
@@ -753,13 +758,13 @@ footer h4{color:#fff;margin:0 0 12px;font-size:12px;letter-spacing:.12em;text-tr
         </article>
         <article class="card reveal" data-group="items" tabindex="0" role="button" aria-haspopup="dialog">
           <div class="photo"><picture><source type="image/webp" srcset="../images/egg-sando-720.webp 720w, ../images/egg-sando-1400.webp 1400w" sizes="(max-width:760px) 50vw, (max-width:1000px) 33vw, 290px"><img src="../images/egg-sando-1400.jpg" alt="やわらかいミルクパンの玉子サンド" width="1400" height="933" loading="lazy" decoding="async"></picture></div>
-          <div class="body"><span class="kicker">サンドイッチ</span><h3>玉子サンド</h3><p>ふわふわのミルクパンに、濃厚な玉子サラダをはさんだ本格的な玉子サンド。</p><span class="more">詳しく見る</span></div>
-          <div class="detail"><p>ふわふわのミルクパンに、濃厚な玉子サラダをはさんだ本格的な玉子サンド。アトランタ周辺でも指折りの玉子サンドです。</p></div>
+          <div class="body"><span class="kicker">サンドイッチ</span><h3>玉子サンド</h3><p>やわらかいミルクパンに玉子サラダをはさんだ玉子サンド。</p><span class="more">詳しく見る</span></div>
+          <div class="detail"><p>やわらかいミルクパンに、なめらかな玉子サラダをはさんだ玉子サンドです。</p></div>
         </article>
         <article class="card reveal" data-group="items" tabindex="0" role="button" aria-haspopup="dialog">
           <div class="photo"><picture><source type="image/webp" srcset="../images/fruit-sando-720.webp 720w, ../images/fruit-sando-1400.webp 1400w" sizes="(max-width:760px) 50vw, (max-width:1000px) 33vw, 290px"><img src="../images/fruit-sando-1400.jpg" alt="いちご・みかん・キウイのフルーツサンド" width="1400" height="933" loading="lazy" decoding="async"></picture></div>
           <div class="body"><span class="kicker">サンドイッチ</span><h3>フルーツサンド</h3><p>ふんわりした食パンに、新鮮なフルーツと甘さ控えめのクリーム。</p><span class="more">詳しく見る</span></div>
-          <div class="detail"><p>ふんわりした食パンに、新鮮なフルーツと甘さ控えめのクリーム。アルファレッタでつくる本格的なフルーツサンドです。</p></div>
+          <div class="detail"><p>ふんわりした食パンに、新鮮なフルーツと甘さ控えめの生クリーム。いちご、みかん、キウイなどをはさんでいます。</p></div>
         </article>
         <article class="card reveal" data-group="items" tabindex="0" role="button" aria-haspopup="dialog">
           <div class="photo"><picture><source type="image/webp" srcset="../images/osozai-720.webp 720w, ../images/osozai-1400.webp 1400w" sizes="(max-width:760px) 50vw, (max-width:1000px) 33vw, 290px"><img src="../images/osozai-1400.jpg" alt="きんぴらごぼう、ほうれん草の白和えなどのお惣菜" width="1400" height="933" loading="lazy" decoding="async"></picture></div>
@@ -773,13 +778,13 @@ footer h4{color:#fff;margin:0 0 12px;font-size:12px;letter-spacing:.12em;text-tr
         </article>
         <article class="card reveal" data-group="items" tabindex="0" role="button" aria-haspopup="dialog">
           <div class="photo"><picture><source type="image/webp" srcset="../images/sake-720.webp 720w, ../images/sake-1400.webp 1400w" sizes="(max-width:760px) 50vw, (max-width:1000px) 33vw, 290px"><img src="../images/sake-1400.jpg" alt="獺祭ブルー 純米大吟醸の棚" width="1400" height="933" loading="lazy" decoding="async"></picture></div>
-          <div class="body"><span class="kicker">お酒</span><h3>日本酒・日本ワイン</h3><p>夕食に合わせたい日本酒と日本ワインを厳選しています。</p><span class="more">詳しく見る</span></div>
-          <div class="detail"><p>夕食に合わせたい日本酒と日本ワインを、お酒好きのスタッフが厳選しています。</p></div>
+          <div class="body"><span class="kicker">お酒</span><h3>日本酒・日本ワイン</h3><p>夕食に合わせる日本酒と日本ワイン。</p><span class="more">詳しく見る</span></div>
+          <div class="detail"><p>夕食に合わせる日本酒と日本ワイン。普段飲みの一本から、獺祭などの銘柄まで。</p></div>
         </article>
         <article class="card reveal" data-group="items" tabindex="0" role="button" aria-haspopup="dialog">
           <div class="photo"><picture><source type="image/webp" srcset="../images/pantry-720.webp 720w, ../images/pantry-1400.webp 1400w" sizes="(max-width:760px) 50vw, (max-width:1000px) 33vw, 290px"><img src="../images/pantry-1400.jpg" alt="トマト2の輸入食材とお菓子の売り場" width="1400" height="933" loading="lazy" decoding="async"></picture></div>
           <div class="body"><span class="kicker">日本から</span><h3>日本の食材・お菓子</h3><p>日本からの輸入食材、お菓子、季節の品。</p><span class="more">詳しく見る</span></div>
-          <div class="detail"><p>日本からの輸入食材やお菓子、季節の品。家で日本料理をつくるのに欠かせない定番がそろいます。</p></div>
+          <div class="detail"><p>日本からの輸入食材やお菓子、季節の品。おうちで日本の味を楽しむための食材やお菓子です。</p></div>
         </article>
         <article class="card reveal" data-group="items" tabindex="0" role="button" aria-haspopup="dialog">
           <div class="photo"><picture><source type="image/webp" srcset="../images/bread-720.webp 720w, ../images/bread-1400.webp 1400w" sizes="(max-width:760px) 50vw, 380px"><img src="../images/bread-1400.jpg" alt="La Petite Cuisine Bakeryの食パンとロールパン" width="1400" height="1050" loading="lazy" decoding="async"></picture></div>
@@ -792,6 +797,8 @@ footer h4{color:#fff;margin:0 0 12px;font-size:12px;letter-spacing:.12em;text-tr
 
 
   <!-- PARTY SUSHI -->
+  <section class="block t2-sec" id="t2-arrivals" aria-label="New arrivals" hidden></section>
+
   <section class="block" id="party" aria-labelledby="party-h">
     <div class="wrap">
       <div class="head reveal"><div><span class="eyebrow">ご注文受付中</span><h2 id="party-h">パーティー寿司・盛り合わせ</h2><p>アルファレッタのお店で受け取れるパーティー寿司。盛り合わせを選んで、お電話でご注文ください。</p></div></div>
@@ -848,19 +855,19 @@ footer h4{color:#fff;margin:0 0 12px;font-size:12px;letter-spacing:.12em;text-tr
             <span class="kicker">1996年から</span>
             <h3>シェフ・トモ</h3>
             <p>シェフ・トモは35年以上にわたり日本料理をつくり続け、1996年からSushiYOKOと日本食料品店トマト2を営んでいます。今も毎朝早起きして、店頭に並ぶお惣菜を手づくりし、棚のおにぎりやお弁当もこしらえています。</p>
-            <p class="pull">おにぎり、お弁当、サンド。SushiYOKOと同じキッチンで、毎朝つくりたてをご用意しています。</p>
+            <p class="pull">トマト2とSushiYOKOは、同じキッチンでつくっています。</p>
             <span class="more">詳しく見る</span>
           </div>
           <div class="detail" data-title="毎朝、つくりたて">
             <p>シェフ・トモは35年以上にわたり日本料理をつくり続け、1996年からSushiYOKOと日本食料品店トマト2を営んでいます。今も毎朝早起きして、店頭に並ぶお惣菜を手づくりし、棚のおにぎりやお弁当もこしらえています。</p>
             <p>お買い物だけのご来店も大歓迎です。ランチのテイクアウトに、食材の買い置きに、帰り道の夕食に。</p>
-            <p class="pull">おにぎり、お弁当、サンド。SushiYOKOと同じキッチンで、毎朝つくりたてをご用意しています。</p>
+            <p class="pull">トマト2とSushiYOKOは、同じキッチンでつくっています。</p>
           </div>
         </article>
         <article class="card feature sy reveal" data-group="story" tabindex="0" role="button" aria-haspopup="dialog">
             <div class="ph"><picture><source type="image/webp" srcset="../images/sale-720.webp 720w, ../images/sale-1400.webp 1400w" sizes="(max-width:760px) 100vw, 640px"><img src="../images/sale-1400.jpg" alt="お〜いお茶、ポッキー、KIMINOゆずスパークリングなどのセール売り場" width="1400" height="933" loading="lazy" decoding="async" style="object-position:50% 50%"></picture></div>
             <div class="body"><span class="kicker">ご案内</span><h3>うれしいお値打ち価格</h3><p>問屋さんから安く仕入れられたときは、その分お値打ち価格でご提供しています。</p><span class="more">詳しく見る</span></div>
-            <div class="detail"><p>問屋さんから安く仕入れられたときは、その分お値打ち価格でご提供しています。通ってくださる皆さんへの、ささやかな恩返しです。</p></div>
+            <div class="detail"><p>問屋さんから安く仕入れられたときは、その分お値打ち価格でご提供しています。</p></div>
           </article>
       </div>
     </div>
@@ -912,7 +919,7 @@ footer h4{color:#fff;margin:0 0 12px;font-size:12px;letter-spacing:.12em;text-tr
     <div class="wrap">
       <div class="head reveal"><div><h2 id="faq-h">アトランタの日本食スーパー トマト2 よくあるご質問</h2></div></div>
       <div class="faq reveal">
-        <details><summary>トマト2はアトランタのどこにありますか？</summary><p>8560 Holcomb Bridge Rd, Suite 108, Alpharetta, GA 30022。ノースアトランタのアルファレッタ、SushiYOKOのとなりです。ロズウェルやジョンズクリークからも車ですぐです。</p></details>
+        <details><summary>トマト2はアトランタのどこにありますか？</summary><p>8560 Holcomb Bridge Rd, Suite 108, Alpharetta, GA 30022。ノースアトランタのアルファレッタ、SushiYOKOと同じ店内です。ロズウェルやジョンズクリークからも車ですぐです。</p></details>
         <details><summary>営業時間は？</summary><p>月〜土 10:00〜20:00、日 10:00〜18:00です。</p></details>
         <details><summary>どんな商品がありますか？</summary><p>おにぎり、お弁当、玉子サンド、フルーツサンド、お惣菜、刺身・寿司、パン、日本酒、日本からのお菓子や食材。できたての商品はSushiYOKOのシェフが毎朝つくっています。</p></details>
         <details><summary>パーティー寿司は注文できますか？</summary><p>はい。パーティー寿司のコーナーで盛り合わせを選び、(770) 263-7838 までお電話でご注文ください。お店でのお受け取りです。</p></details>
@@ -1311,5 +1318,7 @@ footer h4{color:#fff;margin:0 0 12px;font-size:12px;letter-spacing:.12em;text-tr
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',begin);else begin();
 })();
 </script>
+<script src="../t2-config.js"></script>
+<script src="../t2-content.js" defer></script>
 </body>
 </html>

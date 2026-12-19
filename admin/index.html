@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Tomato2 管理画面</title>
+<link rel="icon" type="image/png" href="../images/logo-96.png">
+<style>
+:root{--red:#a3322a;--ink:#1f1d1b;--rice:#f4efe7;--line:rgba(28,26,25,.12);--muted:#77706a;--ok:#2f6b3a}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic",Inter,system-ui,sans-serif;background:var(--rice);color:var(--ink);font-size:16px;line-height:1.5}
+header{position:sticky;top:0;z-index:10;background:#fffaf3;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;padding:10px 16px}
+header img{width:36px;height:36px}
+header b{font-size:17px;white-space:nowrap}
+header .btn{white-space:nowrap;text-decoration:none}
+@media (max-width:420px){header b{font-size:15px}header img{width:30px;height:30px}}
+header .sp{flex:1}
+main{max-width:860px;margin:0 auto;padding:16px 16px 120px}
+.btn{appearance:none;border:0;border-radius:999px;padding:11px 18px;font:inherit;font-weight:700;cursor:pointer;background:var(--ink);color:#fff;min-height:44px}
+.btn.red{background:var(--red)}.btn.ghost{background:rgba(28,26,25,.08);color:var(--ink)}.btn.sm{padding:7px 12px;min-height:34px;font-size:14px}
+.btn:disabled{opacity:.5;cursor:default}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin:6px 0 16px;padding-bottom:4px}
+.tabs button{flex:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 16px;font:inherit;font-weight:700;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.card{background:#fff;border-radius:18px;padding:16px;margin:0 0 14px;box-shadow:0 1px 0 var(--line)}
+.card.off{opacity:.6}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:620px){.row{grid-template-columns:1fr}}
+label{display:block;font-size:13px;font-weight:700;color:#4a4541;margin:10px 0 4px}
+label small{font-weight:500;color:var(--muted)}
+input[type=text],input[type=date],textarea,select{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#fffdf9}
+textarea{min-height:76px;resize:vertical}
+.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.top .grow{flex:1;font-weight:800;font-size:17px;min-width:150px}
+.sw{display:inline-flex;align-items:center;gap:8px;font-weight:700;cursor:pointer;user-select:none}
+.sw input{width:22px;height:22px;accent-color:var(--ok)}
+.status{font-size:12px;font-weight:800;padding:3px 9px;border-radius:999px;background:#eee;color:#555}
+.status.live{background:#dcefdf;color:var(--ok)}.status.wait{background:#fff1d6;color:#8a5a00}.status.done{background:#eee;color:#888}
+.img{display:flex;gap:12px;align-items:center;margin-top:10px;flex-wrap:wrap}
+.img .ph{width:120px;height:90px;border-radius:12px;background:#efe8dd center/cover no-repeat;flex:none;border:1px dashed var(--line)}
+.hint{font-size:13px;color:var(--muted);margin:4px 0 12px}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#fffaf3;border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom));display:flex;gap:10px;align-items:center;justify-content:center;z-index:20}
+.bar .msg{font-size:14px;font-weight:700;color:var(--muted)}
+.bar .msg.ok{color:var(--ok)}.bar .msg.err{color:var(--red)}
+#login{max-width:380px;margin:12vh auto;text-align:center}
+#login img{width:84px}
+#login input{text-align:center;margin:14px 0}
+.empty{text-align:center;color:var(--muted);padding:26px 10px}
+.danger{color:var(--red)}
+</style>
+</head>
+<body>
+<section id="login" hidden>
+  <img src="../images/logo-512.webp" alt="">
+  <h1 style="font-size:22px;margin:12px 0 4px">Tomato2 管理画面</h1>
+  <p class="hint">スタッフ用のパスワードを入れてください。<br>Enter the staff password.</p>
+  <form id="loginForm">
+    <input type="password" id="pw" autocomplete="current-password" placeholder="パスワード / Password" required>
+    <button class="btn red" style="width:100%">ログイン / Log in</button>
+  </form>
+  <p class="hint" id="loginMsg"></p>
+</section>
+
+<div id="app" hidden>
+  <header>
+    <img src="../images/logo-96.png" alt="">
+    <b>Tomato2 管理</b>
+    <span class="sp"></span>
+    <a class="btn ghost sm" href="../" target="_blank" rel="noopener">サイトを見る</a>
+    <button class="btn ghost sm" id="logout">ログアウト</button>
+  </header>
+  <main>
+    <div class="tabs" role="tablist">
+      <button role="tab" data-tab="notice" aria-selected="true">お知らせバー</button>
+      <button role="tab" data-tab="events">イベント</button>
+      <button role="tab" data-tab="sales">セール</button>
+      <button role="tab" data-tab="arrivals">新入荷</button>
+    </div>
+    <div id="pane"></div>
+  </main>
+  <div class="bar">
+    <span class="msg" id="msg">変更はまだ保存されていません</span>
+    <button class="btn red" id="save">保存してサイトに反映</button>
+  </div>
+</div>
+
+<script src="../t2-config.js"></script>
+<script>
+(function(){
+  var API=(window.T2_API||'').replace(/\/+$/,'');
+  var $=function(s,r){return (r||document).querySelector(s)};
+  var token=null, data=null, tab='notice', dirty=false;
+  try{token=sessionStorage.getItem('t2admin')}catch(e){}
+  var today=new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+  var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+
+  function api(path,opt){
+    opt=opt||{};opt.headers=opt.headers||{};
+    if(token)opt.headers.Authorization='Bearer '+token;
+    return fetch(API+path,opt).then(function(r){
+      if(r.status===401&&path!=='/login'){logout();throw new Error('ログインし直してください')}
+      return r.json().then(function(j){if(!r.ok)throw new Error(j.error||('HTTP '+r.status));return j});
+    });
+  }
+  function showLogin(m){$('#app').hidden=true;$('#login').hidden=false;$('#loginMsg').textContent=m||'';$('#pw').focus()}
+  function logout(){token=null;try{sessionStorage.removeItem('t2admin')}catch(e){};showLogin()}
+  $('#logout').onclick=function(){if(dirty&&!confirm('保存していない変更があります。ログアウトしますか？'))return;logout()};
+
+  if(!API){showLogin('まだ設定中です（t2-config.js にサービスのアドレスが入っていません）。');$('#loginForm').querySelector('button').disabled=true;return}
+
+  $('#loginForm').onsubmit=function(e){
+    e.preventDefault();$('#loginMsg').textContent='確認中…';
+    api('/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:$('#pw').value})})
+      .then(function(j){token=j.token;try{sessionStorage.setItem('t2admin',token)}catch(e){};$('#pw').value='';start()})
+      .catch(function(err){$('#loginMsg').textContent=err.message==='wrong_password'?'パスワードが違います。':err.message==='too_many_attempts'?'失敗が続いたので15分待ってください。':'エラー: '+err.message});
+  };
+
+  function start(){
+    $('#login').hidden=true;$('#app').hidden=false;
+    fetch(API+'/content',{cache:'no-store'}).then(function(r){return r.json()}).then(function(c){data=c;draw()}).catch(function(){setMsg('読み込みに失敗しました','err')});
+  }
+  if(token)start();else showLogin();
+
+  document.querySelectorAll('.tabs button').forEach(function(b){b.onclick=function(){
+    document.querySelectorAll('.tabs button').forEach(function(x){x.setAttribute('aria-selected',x===b)});tab=b.dataset.tab;draw()}});
+
+  function setMsg(t,c){var m=$('#msg');m.textContent=t;m.className='msg '+(c||'')}
+  function touch(){dirty=true;setMsg('保存していない変更があります','')}
+  addEventListener('beforeunload',function(e){if(dirty){e.preventDefault();e.returnValue=''}});
+
+  function state(x){
+    if(!x.on)return '<span class="status">非表示</span>';
+    if(x.start&&x.start>today)return '<span class="status wait">'+esc(x.start)+' から表示</span>';
+    if(x.end&&x.end<today)return '<span class="status done">期間終了</span>';
+    return '<span class="status live">表示中</span>';
+  }
+  var DEF={
+    events:{label:'イベント',hint:'トップのイベント枠に出ます（ガラポン・おせちの下）。終了日を過ぎると自動で消えます。',
+      fields:[['title_ja','タイトル（日本語）'],['title_en','Title (English)'],['when_ja','日にち・時間（日本語）','例: 1月10日（土）11時から'],['when_en','Date / time (English)','e.g. Sat, Jan 10 from 11 AM'],['text_ja','説明（日本語）',null,1],['text_en','Description (English)',null,1]],extra:'btn'},
+    sales:{label:'セール商品',hint:'「今週のセール」に出ます（商品紹介の上）。',
+      fields:[['name_ja','商品名（日本語）'],['name_en','Item name (English)'],['price','セール価格','例: $3.99'],['was','通常価格（あれば）','例: $5.49'],['note_ja','ひとこと（日本語）'],['note_en','Short note (English)']]},
+    arrivals:{label:'新入荷',hint:'「新入荷」に出ます（商品紹介の下）。',
+      fields:[['name_ja','商品名（日本語）'],['name_en','Item name (English)'],['price','価格（あれば）','例: $6.99'],['text_ja','説明（日本語）',null,1],['text_en','Description (English)',null,1]]}
+  };
+
+  function draw(){
+    var p=$('#pane');
+    if(tab==='notice'){
+      var n=data.notice||(data.notice={});
+      p.innerHTML='<p class="hint">サイトの一番上に細い帯で出ます。臨時休業、年末年始の営業時間、入荷のお知らせなどに。</p>'+
+      '<div class="card'+(n.on?'':' off')+'"><div class="top"><span class="grow">お知らせバー</span>'+state(n)+
+      '<label class="sw"><input type="checkbox" data-k="on" '+(n.on?'checked':'')+'>表示する</label></div>'+
+      '<label>お知らせ（日本語） <small>日本語ページに出ます</small></label><input type="text" data-k="ja" value="'+esc(n.ja)+'" maxlength="200">'+
+      '<label>Notice (English) <small>英語ページに出ます</small></label><input type="text" data-k="en" value="'+esc(n.en)+'" maxlength="200">'+
+      '<div class="row"><div><label>表示開始日 <small>空なら今すぐ</small></label><input type="date" data-k="start" value="'+esc(n.start)+'"></div>'+
+      '<div><label>表示終了日 <small>空ならずっと</small></label><input type="date" data-k="end" value="'+esc(n.end)+'"></div></div>'+
+      '<div class="row"><div><label>色</label><select data-k="style"><option value="red"'+(n.style!=='ink'?' selected':'')+'>赤</option><option value="ink"'+(n.style==='ink'?' selected':'')+'>黒</option></select></div>'+
+      '<div><label>リンク <small>なくてOK（https:// か tel:）</small></label><input type="text" data-k="link" value="'+esc(n.link)+'" placeholder="tel:7702637838"></div></div></div>';
+      bind(p.querySelector('.card'),n);return;
+    }
+    var d=DEF[tab],list=data[tab]||(data[tab]=[]);
+    p.innerHTML='<p class="hint">'+d.hint+' 写真はスマホのカメラ・写真からそのまま選べます。</p>'+
+      (list.length?'':'<div class="empty">まだありません。下のボタンで追加してください。</div>')+
+      list.map(function(x,i){
+        return '<div class="card'+(x.on?'':' off')+'" data-i="'+i+'"><div class="top"><span class="grow">'+esc(x.title_ja||x.name_ja||x.title_en||x.name_en||('新しい'+d.label))+'</span>'+state(x)+
+        '<label class="sw"><input type="checkbox" data-k="on" '+(x.on?'checked':'')+'>表示する</label></div>'+
+        '<div class="img"><div class="ph" style="'+(x.img?'background-image:url('+esc(API+x.img)+')':'')+'"></div>'+
+        '<label class="btn ghost sm" style="margin:0">写真を選ぶ<input type="file" accept="image/*" data-up hidden></label>'+
+        (x.img?'<button class="btn ghost sm" data-noimg>写真を外す</button>':'')+'</div>'+
+        d.fields.map(function(f){var v=esc(x[f[0]]);
+          return '<label>'+f[1]+'</label>'+(f[3]?'<textarea data-k="'+f[0]+'" placeholder="'+(f[2]||'')+'">'+v+'</textarea>':'<input type="text" data-k="'+f[0]+'" value="'+v+'" placeholder="'+esc(f[2]||'')+'">')}).join('')+
+        (d.extra==='btn'?'<label>ボタン</label><select data-k="btn"><option value="call"'+(x.btn!=='none'?' selected':'')+'>「電話で問い合わせ」ボタンを出す</option><option value="none"'+(x.btn==='none'?' selected':'')+'>ボタンなし</option></select>':'')+
+        '<div class="row"><div><label>表示開始日 <small>空なら今すぐ</small></label><input type="date" data-k="start" value="'+esc(x.start)+'"></div>'+
+        '<div><label>表示終了日 <small>この日まで表示。空ならずっと</small></label><input type="date" data-k="end" value="'+esc(x.end)+'"></div></div>'+
+        '<div class="top" style="margin-top:14px"><button class="btn ghost sm" data-mv="-1"'+(i?'':' disabled')+'>↑ 上へ</button><button class="btn ghost sm" data-mv="1"'+(i<list.length-1?'':' disabled')+'>↓ 下へ</button><span class="grow"></span><button class="btn ghost sm danger" data-del>削除</button></div></div>';
+      }).join('')+
+      '<button class="btn" id="add" style="width:100%;margin-top:6px">＋ '+d.label+'を追加</button>';
+    p.querySelectorAll('.card').forEach(function(card){
+      var i=+card.dataset.i,x=list[i];bind(card,x);
+      card.querySelector('[data-up]').onchange=function(e){upload(e.target.files[0],x)};
+      var ni=card.querySelector('[data-noimg]');if(ni)ni.onclick=function(){x.img='';touch();draw()};
+      card.querySelectorAll('[data-mv]').forEach(function(b){b.onclick=function(){var j=i+(+b.dataset.mv);list.splice(j,0,list.splice(i,1)[0]);touch();draw()}});
+      card.querySelector('[data-del]').onclick=function(){if(confirm('「'+(x.title_ja||x.name_ja||d.label)+'」を削除しますか？（保存するまでサイトには反映されません）')){list.splice(i,1);touch();draw()}};
+    });
+    $('#add').onclick=function(){list.push({id:Math.random().toString(36).slice(2,10),on:true,start:'',end:'',img:'',btn:'call'});touch();draw();scrollTo({top:document.body.scrollHeight,behavior:'smooth'})};
+  }
+  function bind(card,x){
+    card.querySelectorAll('[data-k]').forEach(function(el){
+      el.addEventListener(el.type==='checkbox'||el.tagName==='SELECT'||el.type==='date'?'change':'input',function(){
+        x[el.dataset.k]=el.type==='checkbox'?el.checked:el.value;touch();
+        if(el.type==='checkbox'||el.type==='date'){var y=window.scrollY;draw();window.scrollTo(0,y)}
+      });
+    });
+  }
+  function upload(file,x){
+    if(!file)return;setMsg('写真をアップロード中…','');
+    var img=new Image(),url=URL.createObjectURL(file);
+    img.onload=function(){
+      var max=1400,s=Math.min(1,max/Math.max(img.naturalWidth,img.naturalHeight));
+      var c=document.createElement('canvas');c.width=Math.round(img.naturalWidth*s);c.height=Math.round(img.naturalHeight*s);
+      c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);
+      var send=function(b){
+        api('/upload',{method:'POST',headers:{'Content-Type':b.type||'image/jpeg'},body:b})
+          .then(function(j){x.img=j.img;touch();var y=window.scrollY;draw();window.scrollTo(0,y);setMsg('写真を追加しました。最後に「保存」を押してください','')})
+          .catch(function(err){setMsg('写真のアップロードに失敗: '+err.message,'err')});
+      };
+      c.toBlob(function(b){if(b&&b.type==='image/webp')send(b);else c.toBlob(send,'image/jpeg',0.85)},'image/webp',0.84);
+    };
+    img.onerror=function(){setMsg('この写真は読み込めませんでした（JPEG/PNGでお試しください）','err')};
+    img.src=url;
+  }
+  $('#save').onclick=function(){
+    var b=this;b.disabled=true;setMsg('保存中…','');
+    api('/content',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
+      .then(function(c){data=c;dirty=false;draw();setMsg('保存しました。1分ほどでサイトに出ます ✓','ok')})
+      .catch(function(err){setMsg('保存できませんでした: '+err.message,'err')})
+      .then(function(){b.disabled=false});
+  };
+})();
+</script>
+</body>
+</html>
