@@ -59,6 +59,9 @@
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Where is Tomato2, the Japanese grocery in Atlanta?", "acceptedAnswer": {"@type": "Answer", "text": "We share a space with SushiYOKO at 8560 Holcomb Bridge Rd, Suite 108, Alpharetta, GA 30022, in North Atlanta. It's an easy drive from Roswell, Johns Creek, and the rest of metro Atlanta."}}, {"@type": "Question", "name": "What are your hours?", "acceptedAnswer": {"@type": "Answer", "text": "Monday through Saturday, 10 AM to 8 PM. Sunday, 10 AM to 6 PM."}}, {"@type": "Question", "name": "What can I buy at Tomato2?", "acceptedAnswer": {"@type": "Answer", "text": "Onigiri, bento boxes, egg sando, fruit sando, Japanese side dishes (osozai), sashimi and sushi, Japanese bread, sake, and imported Japanese snacks and pantry staples. Fresh items are made every morning by the chef behind SushiYOKO."}}, {"@type": "Question", "name": "Can I order sushi party platters?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Choose a platter in the Sushi Party Platters section and call us at (770) 263-7838 to place your order for pickup."}}, {"@type": "Question", "name": "Do you deliver or take online orders?", "acceptedAnswer": {"@type": "Answer", "text": "Not yet. For now, call (770) 263-7838 to order and pick it up at the store."}}, {"@type": "Question", "name": "Is there a Japanese restaurant at Tomato2?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. SushiYOKO, our Japanese restaurant, shares the space and serves lunch sets, katsu, rice bowls, noodles, and sushi. Lunch is 11:30 AM to 2 PM, Tuesday through Sunday. Dinner is 5:30 PM to 8:30 PM, Tuesday through Saturday, and until 8 PM on Sunday. Closed Mondays."}}]}
 </script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Event", "name": "Bluefin Tuna Live Cutting Show at SushiYOKO & Tomato2", "description": "Watch a whole bluefin tuna broken down live. Free admission, free tuna and Dassai sake samples, and fresh-cut tuna for sale after the show.", "startDate": "2027-01-02T12:00:00-05:00", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "isAccessibleForFree": true, "image": ["https://tomato-2.com/images/tuna-show-1600.jpg", "https://tomato-2.com/images/tuna-show-flyer.jpg"], "location": {"@type": "Place", "name": "SushiYOKO & Tomato2", "address": {"@type": "PostalAddress", "streetAddress": "8560 Holcomb Bridge Rd Ste 108", "addressLocality": "Alpharetta", "addressRegion": "GA", "postalCode": "30022", "addressCountry": "US"}}, "organizer": {"@type": "Organization", "name": "Tomato2", "url": "https://tomato-2.com/"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://tomato-2.com/#tuna"}}
+</script>
 <style>
 :root{
   --red:#a3322a;          /* deep tomato / 朱 */
@@ -385,6 +388,24 @@ footer h4{color:#fff;margin:0 0 12px;font-size:12px;letter-spacing:.12em;text-tr
 .faq summary::after{content:"+";font-size:24px;line-height:1;color:var(--red);transition:transform .25s var(--ease)}
 .faq details[open] summary::after{transform:rotate(45deg)}
 .faq details p{margin:0 0 18px;color:#3b3734;max-width:46em}
+/* ---------- tuna cutting show (seasonal) ---------- */
+.tuna-wrap{padding-bottom:clamp(24px,4vw,40px)}
+.tuna{display:grid;grid-template-columns:1.15fr .85fr;border-radius:28px;overflow:hidden;background:#24180f;color:#f7efe3;box-shadow:0 30px 60px -34px rgba(40,20,5,.6)}
+.tuna .tp{position:relative;min-height:100%;background:#3a2716}
+.tuna .tp img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 8%}
+.tuna .tx{padding:clamp(22px,3.6vw,44px);display:flex;flex-direction:column;gap:12px;justify-content:center}
+.tuna .tk{margin:0;font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#f0b65e}
+.tuna h2{margin:0;font-family:var(--serif);font-weight:600;font-size:clamp(32px,4.2vw,50px);line-height:1.05;color:#fff;letter-spacing:.01em}
+.tuna .when{margin:0;font-size:clamp(17px,1.8vw,20px);font-weight:700;color:#fff}
+.tuna .where{margin:-6px 0 0;color:rgba(247,239,227,.75)}
+.tuna ul{margin:4px 0 6px;padding:0;list-style:none;display:grid;gap:7px}
+.tuna li{position:relative;padding-left:22px}
+.tuna li::before{content:"";position:absolute;left:0;top:.55em;width:9px;height:9px;border-radius:50%;background:#e0261c}
+.tuna .cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+.tuna .btn-red{background:#d4271c;color:#fff}.tuna .btn-red:hover{background:#b81f16}
+.tuna h2{word-break:keep-all;overflow-wrap:anywhere}
+.tuna .btn-light{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.28)}
+@media (max-width:860px){.tuna{grid-template-columns:1fr}.tuna .tp{aspect-ratio:1600/826}}
 /* ---------- osechi (seasonal) ---------- */
 .osechi-wrap{padding-bottom:clamp(24px,4vw,40px)}
 .osechi{position:relative;overflow:hidden;border-radius:28px;background:#fff4ea;padding:clamp(22px,4vw,48px) clamp(18px,4vw,56px) clamp(22px,3.5vw,40px);box-shadow:0 1px 0 var(--line),0 30px 60px -34px rgba(120,20,10,.45)}
@@ -708,6 +729,24 @@ footer h4{color:#fff;margin:0 0 12px;font-size:12px;letter-spacing:.12em;text-tr
             <li><b>Pickup: December 31, 10 AM – 6 PM</b></li>
           </ul>
           <a class="btn btn-red" href="tel:7702637838">Call to Reserve · (770) 263-7838</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TUNA CUTTING SHOW (seasonal: hides itself after Jan 2, 2027) -->
+  <section class="tuna-wrap" id="tuna" aria-labelledby="tuna-h" data-ends="2027-01-02T15:00:00-05:00">
+    <div class="wrap">
+      <div class="tuna reveal">
+        <div class="tp"><picture><source type="image/webp" srcset="images/tuna-show-900.webp 900w, images/tuna-show-1600.webp 1600w" sizes="(max-width:860px) 92vw, 640px"><img src="images/tuna-show-1600.jpg" alt="A whole bluefin tuna on the cutting board at SushiYOKO, ready for the live cutting show" width="1600" height="826" loading="lazy" decoding="async"></picture></div>
+        <div class="tx">
+          <p class="tk">Live event · Free admission</p>
+          <h2 id="tuna-h">Bluefin Tuna Cutting Show</h2>
+          <p class="when"><time datetime="2027-01-02T12:00-05:00">Saturday, January 2, 2027 at 12:00 PM (noon)</time></p>
+          <p class="where">At SushiYOKO &amp; Tomato2</p>
+          <p style="margin:0">Watch a whole bluefin tuna broken down live.</p>
+          <ul><li>Free admission</li><li>Free tuna and Dassai sake samples</li><li>Fresh-cut tuna for sale after the show</li></ul>
+          <div class="cta-row"><a class="btn btn-red" href="https://www.google.com/maps/search/?api=1&query=8560+Holcomb+Bridge+Rd+Ste+108+Alpharetta+GA+30022" target="_blank" rel="noopener">Get directions</a><a class="btn btn-light" href="images/tuna-show-flyer.jpg" target="_blank" rel="noopener">See the flyer</a></div>
         </div>
       </div>
     </div>
