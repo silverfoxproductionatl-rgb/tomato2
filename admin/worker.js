@@ -7,7 +7,8 @@
 const SITE = 'https://tomato-2.com';
 const ALLOWED_ORIGINS = [SITE, 'https://www.tomato-2.com', 'https://tomato-sushiyoko.github.io', 'http://localhost:8765'];
 const MAX_IMG = 3 * 1024 * 1024; // 3 MB after browser-side resize
-const EMPTY = { notice: { on: false, style: 'red', en: '', ja: '', link: '', start: '', end: '' }, events: [], sales: [], arrivals: [], updated: '' };
+const SLOTS = ['hero','onigiri','bento','egg-sando','fruit-sando','osozai','sushi','sake','pantry','bread','party-40','party-60','party-75','party-185','party-200','chef','sale','storefront','sushiyoko'];
+const EMPTY = { photos: {}, notice: { on: false, style: 'red', en: '', ja: '', link: '', start: '', end: '' }, events: [], sales: [], arrivals: [], updated: '' };
 
 function cors(req) {
   const o = req.headers.get('Origin') || '';
@@ -64,7 +65,10 @@ function clean(c) {
   const n = c.notice || {};
   const list = (a, f) => (Array.isArray(a) ? a.slice(0, 24).map(f) : []);
   const base = x => ({ id: str(x.id, 40) || crypto.randomUUID().slice(0, 8), on: !!x.on, start: day(x.start), end: day(x.end), img: img(x.img) });
+  const ph = {};
+  if (c.photos && typeof c.photos === 'object') for (const k of SLOTS) { const v = img(c.photos[k]); if (v) ph[k] = v; }
   return {
+    photos: ph,
     notice: { on: !!n.on, style: n.style === 'ink' ? 'ink' : 'red', en: str(n.en, 200), ja: str(n.ja, 200), link: link(n.link), start: day(n.start), end: day(n.end) },
     events: list(c.events, x => ({ ...base(x), title_en: str(x.title_en, 120), title_ja: str(x.title_ja, 120), text_en: str(x.text_en, 600), text_ja: str(x.text_ja, 600), when_en: str(x.when_en, 80), when_ja: str(x.when_ja, 80), btn: x.btn === 'none' ? 'none' : 'call' })),
     sales: list(c.sales, x => ({ ...base(x), name_en: str(x.name_en, 100), name_ja: str(x.name_ja, 100), price: str(x.price, 30), was: str(x.was, 30), note_en: str(x.note_en, 160), note_ja: str(x.note_ja, 160) })),

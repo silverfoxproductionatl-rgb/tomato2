@@ -43,6 +43,18 @@
   function render(c) {
     var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
+    // photos replaced by staff: swap the picture in place (the card viewer picks it up too)
+    var ph = c.photos || {};
+    Object.keys(ph).forEach(function (k) {
+      if (!/^\/img\//.test(ph[k] || '')) return;
+      document.querySelectorAll('img[data-slot="' + k + '"]').forEach(function (im) {
+        var pic = im.parentNode;
+        if (pic && pic.tagName === 'PICTURE') pic.querySelectorAll('source').forEach(function (s) { s.remove(); });
+        im.removeAttribute('srcset'); im.removeAttribute('sizes');
+        im.src = API + ph[k];
+      });
+    });
+
     var n = c.notice, box = document.getElementById('t2-notice');
     if (box && live(n) && (n.en || n.ja)) {
       var txt = esc(JA ? n.ja || n.en : n.en || n.ja);
