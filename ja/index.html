@@ -581,7 +581,7 @@ footer h4{color:#fff;margin:0 0 12px;font-size:12px;letter-spacing:.12em;text-tr
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-JVD32K25NZ");</script>
 </head>
 <body>
-<script>try{var _d=document.documentElement,_rm=matchMedia('(prefers-reduced-motion: reduce)').matches,_g=/[?&]garapon\b/.test(location.search),_on=Date.now()<Date.parse('2027-01-01T00:00:00-05:00');if(_rm&&!_g)_d.classList.add('no-intro');else if(_on){var _n=parseInt(localStorage.getItem('t2gara'),10)||0;if(_g||_n%2===0){_d.classList.add('gp-intro');_d.style.setProperty('--gpb',['#f0c24b','#d42a1f','#2e7d5b','#3b5bdb','#ffffff'][Math.floor(Math.random()*5)])}if(!_g)localStorage.setItem('t2gara',String(_n+1))}else if(sessionStorage.getItem('t2intro')&&!/[?&]scroll\b/.test(location.search))_d.classList.add('no-intro')}catch(e){}</script>
+<script>try{var _d=document.documentElement,_rm=matchMedia('(prefers-reduced-motion: reduce)').matches,_q=location.search,_g=/[?&]garapon\b/.test(_q),_s=/[?&]scroll\b/.test(_q),_on=Date.now()<Date.parse('2027-01-01T00:00:00-05:00');/* cover shows once a day per visitor (Atlanta date) */window.T2DAY=new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York'}).format(new Date());var _seen=localStorage.getItem('t2introDay')===window.T2DAY;if(_rm&&!_g)_d.classList.add('no-intro');else if(_seen&&!_g&&!_s)_d.classList.add('no-intro');else if(_on){_d.classList.add('gp-intro');_d.style.setProperty('--gpb',['#f0c24b','#d42a1f','#2e7d5b','#3b5bdb','#ffffff'][Math.floor(Math.random()*5)])}}catch(e){}</script>
 <div class="intro" id="intro" aria-hidden="true">
   <div class="half l"></div><div class="half r"></div>
   <div class="intro-c std">
@@ -1047,7 +1047,7 @@ footer h4{color:#fff;margin:0 0 12px;font-size:12px;letter-spacing:.12em;text-tr
   if(intro){
     if(root.classList.contains('no-intro')){intro.remove()}
     else{
-      try{sessionStorage.setItem('t2intro','1')}catch(e){}
+      try{if(!/[?&](garapon|scroll)\b/.test(location.search))localStorage.setItem('t2introDay',window.T2DAY)}catch(e){}
       const gp=root.classList.contains('gp-intro');
       root.style.overflow='hidden';
       const end=()=>{if(!intro.isConnected)return;intro.remove();root.style.overflow=''};
