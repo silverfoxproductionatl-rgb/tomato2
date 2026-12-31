@@ -997,7 +997,7 @@ footer h4{color:#fff;margin:0 0 12px;font-size:12px;letter-spacing:.12em;text-tr
         </ul>
       </div>
     </div>
-    <div class="copy"><span>© 2026 SushiYOKO · Tomato2 · 1996年からアトランタの皆さまとともに</span><span class="credit">Website designed &amp; developed by <a href="https://silverfoxpro.com/" target="_blank" rel="noopener"><span class="nw">Silver Fox Production ATL</span>, Inc.</a></span></div>
+    <div class="copy"><span>© <span class="cy">2026</span> SushiYOKO · Tomato2 · 1996年からアトランタの皆さまとともに</span><span class="credit">Website designed &amp; developed by <a href="https://silverfoxpro.com/" target="_blank" rel="noopener"><span class="nw">Silver Fox Production ATL</span>, Inc.</a></span></div>
   </div>
 </footer>
 
@@ -1359,5 +1359,6 @@ footer h4{color:#fff;margin:0 0 12px;font-size:12px;letter-spacing:.12em;text-tr
 </script>
 <script src="../t2-config.js"></script>
 <script src="../t2-content.js" defer></script>
+<script>/* footer year: always the current year in Atlanta time */(function(){try{var y=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',year:'numeric'}).format(new Date());document.querySelectorAll('.cy').forEach(function(e){e.textContent=y})}catch(e){}})();</script>
 </body>
 </html>
