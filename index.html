@@ -213,15 +213,31 @@ h2{font-family:var(--serif);font-size:clamp(34px,5vw,58px);line-height:1.02;lett
 .kicker{font-size:10.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--red)}
 .card h3{margin:0;font-size:19px;line-height:1.2;letter-spacing:-.02em}
 .card .body p{margin:0;font-size:14.5px;color:#57514c;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.card .more{margin-top:auto;padding-top:10px;font-size:13px;font-weight:600;color:var(--ink);display:flex;align-items:center;gap:6px}
-.card .more::after{content:"";width:18px;height:18px;border-radius:50%;background:var(--rice) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231c1a19' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M12 6v12M6 12h12'/%3E%3C/svg%3E") center/11px no-repeat}
+.card .more{position:absolute;top:12px;right:12px;z-index:2;width:34px;height:34px;margin:0;padding:0;border-radius:50%;background:rgba(255,253,248,.94);box-shadow:0 4px 14px -6px rgba(28,26,25,.45);font-size:0;line-height:0;color:transparent;display:grid;place-items:center;transition:transform .35s var(--ease)}
+.card .more::after{content:"";width:14px;height:14px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231c1a19' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M12 6v12M6 12h12'/%3E%3C/svg%3E") center/14px no-repeat}
+@media (hover:hover){.card:hover .more{transform:rotate(90deg)}}
 .detail{display:none}
+/* menu grid: two lead cards up top, one wide card, tags only where they mean something */
+.grid.items{grid-template-columns:repeat(4,1fr)}
+.grid.items .card.lead{grid-column:span 2}
+.grid.items .card.lead .photo{aspect-ratio:16/10}
+.grid.items .card.lead h3{font-family:var(--serif);font-weight:600;font-size:clamp(24px,2.6vw,32px);letter-spacing:-.01em}
+.grid.items .card.lead .body{padding:22px 24px 24px}
+.grid.items .card.lead .body p{font-size:15.5px}
+.grid.items .card.wide{grid-column:span 2;flex-direction:row}
+.grid.items .card.wide .photo{aspect-ratio:auto;flex:0 0 52%;min-height:220px}
+.grid.items .card.wide .body{justify-content:center;padding:22px 24px}
+.grid.items .card.wide h3{font-family:var(--serif);font-weight:600;font-size:clamp(22px,2.2vw,28px)}
+.grid.items .card.wide .body p{-webkit-line-clamp:4}
+.grid.items .kicker{align-self:flex-start;background:#f7e4df;padding:4px 9px;border-radius:999px;letter-spacing:.1em}
+@media (max-width:1000px){.grid.items{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.grid.items .card.lead .body,.grid.items .card.wide .body{padding:14px 15px 16px}.grid.items .card.wide .photo{min-height:170px}.grid.items .card.lead h3{font-size:22px}.grid.items .card.wide h3{font-size:19px}}
 @media (max-width:560px){
   .card .body{padding:12px 13px 14px;gap:4px}
   .card h3{font-size:15.5px}
   .card .body p{font-size:13px}
   .kicker{font-size:9.5px}
-  .card .more{font-size:12px;padding-top:6px}
+  .card .more{width:30px;height:30px;top:8px;right:8px}
 }
 
 /* typographic "art" panels (the shop has no product photos online yet) */
@@ -785,40 +801,40 @@ footer h4{color:#fff;margin:0 0 12px;font-size:12px;letter-spacing:.12em;text-tr
         </div>
       </div>
       <div class="grid items">
-        <article class="card reveal" data-group="items" tabindex="0" role="button" aria-haspopup="dialog">
-          <div class="photo"><picture><source type="image/webp" srcset="images/onigiri-720.webp 720w, images/onigiri-1400.webp 1400w" sizes="(max-width:760px) 50vw, (max-width:1000px) 33vw, 290px"><img data-slot="onigiri" src="images/onigiri-1400.jpg" alt="Row of onigiri on the Tomato2 shelf, including spicy tuna mayo, mentaiko and una tama" width="1400" height="1050" style="object-position:50% 60%" loading="lazy" decoding="async"></picture></div>
-          <div class="body"><span class="kicker">Rice Balls</span><h3>Onigiri</h3><p>Hand-pressed Japanese rice balls with classic fillings, made fresh each morning.</p><span class="more">Read more</span></div>
+        <article class="card lead reveal" data-group="items" tabindex="0" role="button" aria-haspopup="dialog">
+          <div class="photo"><picture><source type="image/webp" srcset="images/onigiri-720.webp 720w, images/onigiri-1400.webp 1400w" sizes="(max-width:1000px) 100vw, 560px"><img data-slot="onigiri" src="images/onigiri-1400.jpg" alt="Row of onigiri on the Tomato2 shelf, including spicy tuna mayo, mentaiko and una tama" width="1400" height="1050" style="object-position:50% 60%" loading="lazy" decoding="async"></picture></div>
+          <div class="body"><span class="kicker">Made every morning</span><h3>Onigiri</h3><p>Hand-pressed Japanese rice balls with classic fillings, made fresh each morning.</p><span class="more">Read more</span></div>
           <div class="detail"><p>Hand-pressed Japanese rice balls with classic fillings, made fresh each morning.</p></div>
         </article>
-        <article class="card reveal" data-group="items" tabindex="0" role="button" aria-haspopup="dialog">
-          <div class="photo"><picture><source type="image/webp" srcset="images/bento-720.webp 720w, images/bento-1400.webp 1400w" sizes="(max-width:760px) 50vw, (max-width:1000px) 33vw, 290px"><img data-slot="bento" src="images/bento-1400.jpg" alt="Bento boxes on the Tomato2 shelf, including Japanese curry and grilled salmon bento" width="1400" height="1050" style="object-position:55% 62%" loading="lazy" decoding="async"></picture></div>
-          <div class="body"><span class="kicker">Grab &amp; Go</span><h3>Bento Boxes</h3><p>Bento boxes made with the restaurant's own recipes and sauces.</p><span class="more">Read more</span></div>
+        <article class="card lead reveal" data-group="items" tabindex="0" role="button" aria-haspopup="dialog">
+          <div class="photo"><picture><source type="image/webp" srcset="images/bento-720.webp 720w, images/bento-1400.webp 1400w" sizes="(max-width:1000px) 100vw, 560px"><img data-slot="bento" src="images/bento-1400.jpg" alt="Bento boxes on the Tomato2 shelf, including Japanese curry and grilled salmon bento" width="1400" height="1050" style="object-position:55% 62%" loading="lazy" decoding="async"></picture></div>
+          <div class="body"><span class="kicker">Made every morning</span><h3>Bento Boxes</h3><p>Bento boxes made with the restaurant's own recipes and sauces.</p><span class="more">Read more</span></div>
           <div class="detail"><p>Bento boxes made with the restaurant's own recipes and sauces. A full Japanese lunch to go.</p></div>
         </article>
         <article class="card reveal" data-group="items" tabindex="0" role="button" aria-haspopup="dialog">
           <div class="photo"><picture><source type="image/webp" srcset="images/egg-sando-720.webp 720w, images/egg-sando-1400.webp 1400w" sizes="(max-width:760px) 50vw, (max-width:1000px) 33vw, 290px"><img data-slot="egg-sando" src="images/egg-sando-1400.jpg" alt="Japanese egg sandos (tamago sando) on soft milk bread" width="1400" height="933" loading="lazy" decoding="async"></picture></div>
-          <div class="body"><span class="kicker">Japanese Sandwich</span><h3>Egg Sando</h3><p>Japanese egg salad on soft milk bread.</p><span class="more">Read more</span></div>
+          <div class="body"><h3>Egg Sando</h3><p>Japanese egg salad on soft milk bread.</p><span class="more">Read more</span></div>
           <div class="detail"><p>Tamago sando: creamy Japanese egg salad on soft milk bread.</p></div>
         </article>
         <article class="card reveal" data-group="items" tabindex="0" role="button" aria-haspopup="dialog">
           <div class="photo"><picture><source type="image/webp" srcset="images/fruit-sando-720.webp 720w, images/fruit-sando-1400.webp 1400w" sizes="(max-width:760px) 50vw, (max-width:1000px) 33vw, 290px"><img data-slot="fruit-sando" src="images/fruit-sando-1400.jpg" alt="Fruit sandos with strawberry, mandarin and kiwi in whipped cream" width="1400" height="933" loading="lazy" decoding="async"></picture></div>
-          <div class="body"><span class="kicker">Japanese Sandwich</span><h3>Fruit Sando</h3><p>Fresh fruit and lightly sweet cream on soft shokupan.</p><span class="more">Read more</span></div>
+          <div class="body"><h3>Fruit Sando</h3><p>Fresh fruit and lightly sweet cream on soft shokupan.</p><span class="more">Read more</span></div>
           <div class="detail"><p>Strawberry, mandarin, and kiwi with lightly sweet whipped cream on soft shokupan.</p></div>
         </article>
         <article class="card reveal" data-group="items" tabindex="0" role="button" aria-haspopup="dialog">
           <div class="photo"><picture><source type="image/webp" srcset="images/osozai-720.webp 720w, images/osozai-1400.webp 1400w" sizes="(max-width:760px) 50vw, (max-width:1000px) 33vw, 290px"><img data-slot="osozai" src="images/osozai-1400.jpg" alt="Packaged Japanese side dishes including kinpira gobo and spinach shiraae" width="1400" height="933" loading="lazy" decoding="async"></picture></div>
-          <div class="body"><span class="kicker">Made by Hand</span><h3>Side Dishes</h3><p>Home-style side dishes Chef Tomo makes every morning.</p><span class="more">Read more</span></div>
+          <div class="body"><span class="kicker">Made every morning</span><h3>Side Dishes</h3><p>Home-style side dishes Chef Tomo makes every morning.</p><span class="more">Read more</span></div>
           <div class="detail"><p>Home-style side dishes Chef Tomo makes every morning. The lineup changes from day to day.</p></div>
         </article>
         <article class="card reveal" data-group="items" tabindex="0" role="button" aria-haspopup="dialog">
-          <div class="photo"><picture><source type="image/webp" srcset="images/sushi-720.webp 720w, images/sushi-1400.webp 1400w" sizes="(max-width:760px) 50vw, (max-width:1000px) 33vw, 290px"><img data-slot="sushi" src="images/sushi-1400.jpg" alt="Assorted nigiri sushi and mini chirashi sushi boxes in the Tomato2 case" width="1400" height="1050" style="object-position:50% 62%" loading="lazy" decoding="async"></picture></div>
-          <div class="body"><span class="kicker">Fresh Fish</span><h3>Sashimi &amp; Sushi</h3><p>Fresh sashimi and sushi to take home, cut from the same fish we serve at the SushiYOKO sushi bar.</p><span class="more">Read more</span></div>
-          <div class="detail"><p>Fresh sashimi and sushi to take home, cut from the same fish we serve at the SushiYOKO sushi bar.</p></div>
-        </article>
-        <article class="card reveal" data-group="items" tabindex="0" role="button" aria-haspopup="dialog">
           <div class="photo"><picture><source type="image/webp" srcset="images/sake-720.webp 720w, images/sake-1400.webp 1400w" sizes="(max-width:760px) 50vw, (max-width:1000px) 33vw, 290px"><img data-slot="sake" src="images/sake-1400.jpg" alt="Shelf of Dassai Blue junmai daiginjo sake bottles" width="1400" height="933" loading="lazy" decoding="async"></picture></div>
-          <div class="body"><span class="kicker">Drinks</span><h3>Sake &amp; Japanese Wine</h3><p>Sake and Japanese wine to go with dinner.</p><span class="more">Read more</span></div>
+          <div class="body"><h3>Sake &amp; Japanese Wine</h3><p>Sake and Japanese wine to go with dinner.</p><span class="more">Read more</span></div>
           <div class="detail"><p>Sake and Japanese wine to go with dinner, from everyday bottles to labels like Dassai.</p></div>
+        </article>
+        <article class="card wide reveal" data-group="items" tabindex="0" role="button" aria-haspopup="dialog">
+          <div class="photo"><picture><source type="image/webp" srcset="images/sushi-720.webp 720w, images/sushi-1400.webp 1400w" sizes="(max-width:1000px) 100vw, 560px"><img data-slot="sushi" src="images/sushi-1400.jpg" alt="Assorted nigiri sushi and mini chirashi sushi boxes in the Tomato2 case" width="1400" height="1050" style="object-position:50% 62%" loading="lazy" decoding="async"></picture></div>
+          <div class="body"><h3>Sashimi &amp; Sushi</h3><p>Fresh sashimi and sushi to take home, cut from the same fish we serve at the SushiYOKO sushi bar.</p><span class="more">Read more</span></div>
+          <div class="detail"><p>Fresh sashimi and sushi to take home, cut from the same fish we serve at the SushiYOKO sushi bar.</p></div>
         </article>
         <article class="card reveal" data-group="items" tabindex="0" role="button" aria-haspopup="dialog">
           <div class="photo"><picture><source type="image/webp" srcset="images/pantry-720.webp 720w, images/pantry-1400.webp 1400w" sizes="(max-width:760px) 50vw, (max-width:1000px) 33vw, 290px"><img data-slot="pantry" src="images/pantry-1400.jpg" alt="Aisles of imported Japanese pantry goods and snacks at Tomato2" width="1400" height="933" loading="lazy" decoding="async"></picture></div>
@@ -827,7 +843,7 @@ footer h4{color:#fff;margin:0 0 12px;font-size:12px;letter-spacing:.12em;text-tr
         </article>
         <article class="card reveal" data-group="items" tabindex="0" role="button" aria-haspopup="dialog">
           <div class="photo"><picture><source type="image/webp" srcset="images/bread-720.webp 720w, images/bread-1400.webp 1400w" sizes="(max-width:760px) 50vw, 380px"><img data-slot="bread" src="images/bread-1400.jpg" alt="Japanese shokupan loaves and soft bread rolls from La Petite Cuisine Bakery" width="1400" height="1050" loading="lazy" decoding="async"></picture></div>
-          <div class="body"><span class="kicker">Bakery</span><h3>Shokupan &amp; Bread</h3><p>Japanese shokupan from La Petite Cuisine Bakery, soft and lightly sweet.</p><span class="more">Read more</span></div>
+          <div class="body"><h3>Shokupan &amp; Bread</h3><p>Japanese shokupan from La Petite Cuisine Bakery, soft and lightly sweet.</p><span class="more">Read more</span></div>
           <div class="detail"><p>Japanese shokupan from La Petite Cuisine Bakery: soft and lightly sweet, great for toast and sandwiches. We carry soft dinner rolls, too.</p></div>
         </article>
       </div>
@@ -905,7 +921,7 @@ footer h4{color:#fff;margin:0 0 12px;font-size:12px;letter-spacing:.12em;text-tr
         </article>
         <article class="card feature sy reveal" data-group="story" tabindex="0" role="button" aria-haspopup="dialog">
             <div class="ph"><picture><source type="image/webp" srcset="images/sale-720.webp 720w, images/sale-1400.webp 1400w" sizes="(max-width:760px) 100vw, 640px"><img data-slot="sale" src="images/sale-1400.jpg" alt="Sale display of Japanese drinks and snacks, including Oi Ocha, Pocky and Kimino yuzu sparkling water" width="1400" height="933" loading="lazy" decoding="async" style="object-position:50% 50%"></picture></div>
-            <div class="body"><span class="kicker">Good to know</span><h3>Good deals</h3><p>When a supplier gives us a good price, we lower ours too.</p><span class="more">Read more</span></div>
+            <div class="body"><h3>Good deals</h3><p>When a supplier gives us a good price, we lower ours too.</p><span class="more">Read more</span></div>
             <div class="detail"><p>When a supplier gives us a good price, we lower ours too.</p></div>
           </article>
       </div>
